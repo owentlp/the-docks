@@ -1,0 +1,7 @@
+# site
+
+The assembled Docks website: every finished piece (header, landing intro, events, community photos, hairline focus map, persona cards, Key button) laid out to the QQE-website Figma file, plus the East Quay Market visitor map and commission planner. Self-contained, no build step; this folder can be published on its own.
+
+Entry points: `index.html` (home), `about.html`, `vendors.html`, `planner.html`, `in-the-area.html`, `contact.html`, `sign-in.html`.
+
+Notes: files under `header/`, `events/`, `community-photos/`, `landing/`, `map/`, `persona-cards/`, `buttons/` and `shared/` are copies of the originals in the repo root, so changes there need copying across. The contact and sign-up forms send and store nothing.

@@ -1,0 +1,14 @@
+<svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="51.9253" height="5.0068" viewBox="0 0 51.9253 5.0068" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="Mask group">
+<mask id="mask0_0_9" style="mask-type:luminance" maskUnits="userSpaceOnUse" x="0" y="0" width="52" height="6">
+<g id="Group">
+<g id="Group_2">
+<path id="path-3_1_" d="M0 0H51.9253V5.0068H0V0Z" fill="white"/>
+</g>
+</g>
+</mask>
+<g mask="url(#mask0_0_9)">
+<path id="Fill-16" d="M51.9253 5.0068V4.79819C45.6223 0.834467 41.2701 0 33.1662 0H0V3.12925H44.7218C47.7233 3.12925 49.9744 4.17234 51.9253 5.0068Z" fill="#032A3E"/>
+</g>
+</g>
+</svg>

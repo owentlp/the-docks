@@ -1,0 +1,8 @@
+/* Site-wide names for type and colour. New features should use these. */
+:root {
+  --docks-font-sans: "PP Neue Montreal", "Helvetica Neue", Helvetica, Arial, sans-serif;
+  --docks-font-serif: "PP Editorial New", Georgia, serif;
+  --docks-ink: #000;
+  --docks-paper: #fff;
+  --docks-accent: #e9611c;
+}

@@ -1,0 +1,67 @@
+/* Landing intro on the home page. Values from landing/shared.css and landing/reference.html.
+   Changed for the site: the reset is kept inside .runway, the stage sits under the header,
+   the runway is shorter, and the sheet carries the "Check out our vendors" button. */
+
+.runway {
+  --paper: #ffffff;
+  --ink: #000000;
+  --accent: #e9611c;
+  --font-display: "PP Neue Montreal", "Neue Montreal", "Helvetica Neue", Helvetica, Arial, sans-serif;
+  --sheet-height: clamp(232px, 32dvh, 324px);
+  --stage-h: calc(100dvh - var(--hh, 95px));
+  position: relative;
+  height: calc(var(--stage-h) + 45dvh);
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--font-display);
+  text-rendering: optimizeLegibility;
+}
+.runway, .runway *, .runway *::before, .runway *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+.runway .stage {
+  position: sticky; top: 0; width: 100%; height: var(--stage-h);
+  overflow: hidden; background: var(--paper); isolation: isolate;
+}
+.runway .art-viewport { position: absolute; inset: 0; overflow: hidden; will-change: transform; transform-origin: center 42%; }
+.runway .art-canvas {
+  position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%);
+  width: max(100%, calc(var(--stage-h) * 1728 / 800));
+  height: max(100%, calc(100vw * 800 / 1728));
+  aspect-ratio: 1728 / 800;
+}
+.runway .layer-svg, .runway .layer-render { position: absolute; inset: 0; pointer-events: none; }
+.runway .layer-svg { z-index: 2; will-change: opacity, transform; mix-blend-mode: multiply; }
+.runway .vendor-svg { display: block; width: 100%; height: 100%; }
+.runway .layer-render { z-index: 3; opacity: 0; will-change: opacity, transform, filter, clip-path; }
+.runway .layer-render img {
+  position: absolute; left: 0; top: -13.25%; width: 99.942%; height: 123.25%;
+  max-width: none; object-fit: cover; display: block; user-select: none; -webkit-user-drag: none;
+}
+
+.runway .white-sheet {
+  position: absolute; left: 0; right: 0; bottom: 0; z-index: 10;
+  min-height: var(--sheet-height); background: var(--paper);
+  transform: translate3d(0, 102%, 0); will-change: transform;
+  border-top: 1px solid rgba(0, 0, 0, 0.04);
+}
+.runway .sheet-inner {
+  width: 100%; height: 100%;
+  padding: clamp(22px, 3.1dvh, 34px) clamp(24px, 3.7vw, 64px) clamp(24px, 3.4dvh, 36px);
+  display: grid; grid-template-columns: minmax(220px, 37.5%) minmax(0, 1fr);
+  column-gap: clamp(20px, 3.2vw, 56px); row-gap: 14px; align-items: start;
+}
+.runway .sheet-title {
+  font-weight: 400; font-size: clamp(2rem, 3.7vw, 4rem); line-height: 1.194; letter-spacing: -0.015em;
+  opacity: 0; will-change: transform, opacity, filter;
+}
+.runway .sheet-body-wrap { max-width: 961px; padding-top: clamp(0px, 0.7dvh, 7px); }
+.runway .sheet-body {
+  font-weight: 400; font-size: clamp(0.95rem, 1.389vw, 1.5rem); line-height: 1.25;
+  text-wrap: pretty; opacity: 0; will-change: transform, opacity, filter;
+}
+.runway .sheet-action { margin-top: clamp(14px, 2dvh, 22px); }
+.runway .sheet-action .key { padding: calc(var(--key-d) * 2px) 2.25em 0; font-size: 18px; }   /* the reset above clears the key's own padding */
+
+@media (max-width: 700px) {
+  .runway .sheet-inner { grid-template-columns: 1fr; }
+}

@@ -1,0 +1,483 @@
+/* ==========================================================================
+   Events — "This Month" Silk Wave Section (Final Production Stylesheet)
+   Scoped strictly to .events — affects nothing outside <section class="events">.
+   Reference: Figma node 126:159 (Queens Quay East · The Docks)
+   ========================================================================== */
+
+.events {
+  --events-font-sans: "PP Neue Montreal", "Neue Montreal", "Helvetica Neue", Helvetica, Arial, sans-serif;
+  --events-bg: #ffffff;
+  --events-ink: #000000;
+  --events-ink-muted: #666664;
+  --events-ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+
+  /* Card & badge geometry from Figma 126:159 */
+  --events-card-w: min(557px, 42vw);
+  --events-card-h: 289px;
+  --events-card-img-h: 171px;
+  --events-badge-size: 100px;
+  --events-card-overhang: 28px;
+
+  position: relative;
+  width: 100%;
+  max-width: 1728px;
+  margin: 0 auto;
+  height: 100vh;
+  height: 100svh;
+  min-height: 760px;
+  max-height: 1040px;
+  display: grid;
+  grid-template-columns: minmax(320px, 43%) 1fr;
+  background: var(--events-bg);
+  color: var(--events-ink);
+  font-family: var(--events-font-sans);
+  overflow: hidden;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+}
+
+.events,
+.events *,
+.events *::before,
+.events *::after {
+  box-sizing: border-box;
+}
+
+/* Left Column: normal page-scroll zone on desktop */
+.events-left {
+  position: relative;
+  padding: 78px 48px 56px 64px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  z-index: 5;
+  background: var(--events-bg);
+}
+
+.events-heading {
+  margin: 0;
+  padding: 0;
+  font-size: clamp(44px, 4.4vw, 64px);
+  font-weight: 400;
+  line-height: 1.194;
+  letter-spacing: -0.015em;
+  color: var(--events-ink);
+}
+
+.events-subtitle {
+  margin: 14px 0 0 4px;
+  padding: 0;
+  font-size: clamp(18px, 1.55vw, 24px);
+  font-weight: 400;
+  line-height: 1.28;
+  color: var(--events-ink);
+  max-width: 378px;
+}
+
+.events-controls {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.events-nav-btn {
+  appearance: none;
+  margin: 0;
+  padding: 0;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  border: 1px solid rgba(0, 0, 0, 0.14);
+  background: #ffffff;
+  color: var(--events-ink);
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  user-select: none;
+  transition:
+    transform 120ms var(--events-ease-out),
+    background-color 160ms ease,
+    border-color 160ms ease;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .events-nav-btn:hover:not(:disabled) {
+    background: #f5f5f4;
+    border-color: rgba(0, 0, 0, 0.28);
+  }
+}
+
+.events-nav-btn:active:not(:disabled) {
+  transform: scale(0.93);
+}
+
+.events-nav-btn:disabled {
+  opacity: 0.3;
+  cursor: default;
+}
+
+.events-counter {
+  font-size: 13px;
+  font-variant-numeric: tabular-nums;
+  color: var(--events-ink-muted);
+  margin-left: 4px;
+  user-select: none;
+}
+
+/* Right Column: isolated Silk Wave semicircle stage */
+.events-right {
+  position: relative;
+  height: 100%;
+  overflow: hidden;
+  overscroll-behavior: contain;
+  cursor: ns-resize;
+  -webkit-tap-highlight-color: transparent;
+  touch-action: pan-x;
+}
+
+.events-month {
+  position: absolute;
+  top: 78px;
+  left: 56px;
+  z-index: 30;
+  font-size: clamp(44px, 4.4vw, 64px);
+  font-weight: 400;
+  line-height: 1.194;
+  letter-spacing: -0.015em;
+  color: var(--events-ink);
+  pointer-events: none;
+  user-select: none;
+}
+
+.events-stage {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+}
+
+.events-arc-guide {
+  position: absolute;
+  border-radius: 50%;
+  border: 1px dashed rgba(0, 0, 0, 0.085);
+  pointer-events: none;
+  z-index: 1;
+}
+
+.events-item {
+  position: absolute;
+  top: 0;
+  left: 0;
+  will-change: transform, opacity;
+  z-index: 5;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.events-item--active {
+  z-index: 18;
+}
+
+/* Circular Date Bubble (100x100 on desktop from Figma 126:159) */
+.events-bubble-wrap {
+  position: absolute;
+  top: calc(var(--events-badge-size) * -0.5);
+  left: calc(var(--events-badge-size) * -0.5);
+  z-index: 8;
+  will-change: transform;
+}
+
+.events-bubble {
+  width: var(--events-badge-size);
+  height: var(--events-badge-size);
+  border-radius: 50%;
+  background: var(--events-color);
+  color: #ffffff;
+  display: grid;
+  place-items: center;
+  font-size: clamp(22px, 2vw, 31px);
+  font-weight: 400;
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.025em;
+  flex-shrink: 0;
+  box-shadow: 0 10px 26px -8px rgba(0, 0, 0, 0.24);
+  transition: box-shadow 260ms var(--events-ease-out);
+  user-select: none;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .events-item:not(.events-item--active):hover .events-bubble {
+    box-shadow: 0 14px 30px -8px rgba(0, 0, 0, 0.3);
+  }
+}
+
+/* Collapsed Event Label beside inactive date bubbles */
+.events-collapsed {
+  position: absolute;
+  right: calc(var(--events-badge-size) * 0.5 + 18px);
+  top: 0;
+  transform: translateY(-50%);
+  transform-origin: right center;
+  white-space: nowrap;
+  text-align: right;
+  pointer-events: none;
+  will-change: transform, opacity;
+}
+
+.events-collapsed-title {
+  font-size: clamp(20px, 2vw, 30px);
+  font-weight: 600;
+  line-height: 1.08;
+  letter-spacing: -0.018em;
+  color: var(--events-ink);
+}
+
+.events-collapsed-meta {
+  font-size: 13px;
+  font-weight: 400;
+  color: var(--events-ink-muted);
+  margin-top: 3px;
+}
+
+/* Expanded Card Shell (Silk Wave scroll bloom) + Inner Reactive Layer (Liquid Cushion) */
+.events-card-shell {
+  position: absolute;
+  top: 0;
+  right: calc(var(--events-card-overhang) * -1);
+  width: var(--events-card-w);
+  height: var(--events-card-h);
+  transform-origin: calc(100% - var(--events-card-overhang)) 0px;
+  will-change: transform, opacity, clip-path;
+  pointer-events: none;
+}
+
+.events-item--active .events-card-shell {
+  pointer-events: auto;
+}
+
+.events-card-reactive {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  transform-origin: center center;
+  will-change: transform;
+}
+
+.events-card {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  background: var(--events-color);
+  color: #ffffff;
+  user-select: none;
+  overflow: hidden;
+  box-shadow:
+    0 1px 2px rgba(0, 0, 0, 0.04),
+    0 22px 48px -18px rgba(0, 0, 0, 0.18);
+  transition: box-shadow 220ms var(--events-ease-out);
+}
+
+.events-item--pressed .events-card {
+  box-shadow:
+    0 1px 2px rgba(0, 0, 0, 0.05),
+    0 16px 34px -15px rgba(0, 0, 0, 0.21);
+}
+
+.events-photo-wrap {
+  position: relative;
+  width: 100%;
+  height: var(--events-card-img-h);
+  overflow: hidden;
+  background: var(--events-color);
+}
+
+.events-photo {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  will-change: transform;
+}
+
+.events-card-body {
+  height: calc(var(--events-card-h) - var(--events-card-img-h));
+  padding: 13px 24px 14px 24px;
+  display: grid;
+  grid-template-columns: minmax(145px, 34%) 1fr;
+  gap: 18px;
+  align-items: start;
+  background: var(--events-color);
+  will-change: transform, opacity;
+}
+
+.events-card-title {
+  font-size: clamp(24px, 2.25vw, 34px);
+  font-weight: 600;
+  line-height: 1.04;
+  letter-spacing: -0.015em;
+  color: #ffffff;
+}
+
+.events-card-copy {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.events-card-desc {
+  margin: 0;
+  padding: 0;
+  font-size: clamp(13px, 1vw, 15.5px);
+  font-weight: 400;
+  line-height: 1.28;
+  color: #ffffff;
+}
+
+.events-card-rsvp {
+  margin: 0;
+  padding: 0;
+  font-size: 15px;
+  font-weight: 400;
+  color: #ffffff;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  width: fit-content;
+  cursor: pointer;
+  background: none;
+  border: 0;
+  font-family: inherit;
+  -webkit-tap-highlight-color: transparent;
+  transition: opacity 150ms ease, transform 120ms var(--events-ease-out);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .events-card-rsvp:hover {
+    opacity: 0.82;
+  }
+}
+
+.events-card-rsvp:active {
+  transform: scale(0.95);
+}
+
+/* Reduced motion: gentle opacity feedback only */
+@media (prefers-reduced-motion: reduce) {
+  .events-item--pressed .events-card,
+  .events-item--pressed .events-bubble {
+    opacity: 0.92;
+  }
+
+  .events *,
+  .events *::before,
+  .events *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* Tablet breakpoint */
+@media (max-width: 1120px) {
+  .events {
+    --events-card-w: min(460px, 48vw);
+    --events-card-h: 264px;
+    --events-card-img-h: 152px;
+    --events-badge-size: 84px;
+  }
+
+  .events-left {
+    padding: 72px 28px 40px 36px;
+  }
+
+  .events-month {
+    left: 28px;
+    top: 72px;
+  }
+}
+
+/* Phone / Touch breakpoint: vertical stack so card & arc fit comfortably */
+@media (max-width: 768px) {
+  .events {
+    --events-card-w: min(312px, calc(100vw - 56px));
+    --events-card-h: 256px;
+    --events-card-img-h: 132px;
+    --events-badge-size: 68px;
+    --events-card-overhang: 18px;
+
+    height: auto;
+    min-height: 100svh;
+    max-height: none;
+    grid-template-columns: 1fr;
+    grid-template-rows: auto 1fr;
+  }
+
+  .events-left {
+    padding: 36px 20px 18px 20px;
+    gap: 18px;
+  }
+
+  .events-heading {
+    font-size: 40px;
+  }
+
+  .events-subtitle {
+    margin-left: 0;
+    margin-top: 8px;
+    font-size: 17px;
+  }
+
+  .events-nav-btn {
+    width: 42px;
+    height: 42px;
+  }
+
+  .events-right {
+    height: 64svh;
+    min-height: 500px;
+    max-height: 640px;
+    cursor: grab;
+  }
+
+  .events-month {
+    top: 12px;
+    left: 20px;
+    font-size: 32px;
+  }
+
+  .events-bubble {
+    font-size: 20px;
+  }
+
+  .events-collapsed {
+    right: calc(var(--events-badge-size) * 0.5 + 14px);
+  }
+
+  .events-collapsed-title {
+    font-size: 19px;
+  }
+
+  .events-collapsed-meta {
+    font-size: 12px;
+  }
+
+  .events-card-body {
+    padding: 11px 16px 12px 16px;
+    grid-template-columns: minmax(96px, 36%) 1fr;
+    gap: 12px;
+  }
+
+  .events-card-title {
+    font-size: 20px;
+  }
+
+  .events-card-desc {
+    font-size: 12.5px;
+    line-height: 1.26;
+  }
+
+  .events-card-rsvp {
+    font-size: 13.5px;
+  }
+}

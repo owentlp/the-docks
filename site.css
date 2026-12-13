@@ -1,0 +1,155 @@
+/* The Docks: page layout, footer and the pages that have no feature folder of their own.
+   Sizes follow the Figma file "QQE-website" (1728 wide). One Figma px = var(--u). */
+
+html { background: #fff; color: #000; -webkit-font-smoothing: antialiased; scroll-behavior: smooth; }
+body {
+  margin: 0;
+  font-family: "PP Neue Montreal", "Helvetica Neue", Helvetica, Arial, sans-serif;
+  font-weight: 400;
+  overflow-x: clip;
+  --u: calc(min(100vw, 1728px) / 1728);
+}
+.site-wrap { max-width: 1728px; margin: 0 auto; }
+.site-h1 { font-size: calc(var(--u) * 64); line-height: 1.194; font-weight: 400; margin: 0; }
+.site-body { font-size: calc(var(--u) * 24); line-height: 1.25; margin: 0; }
+.site-body + .site-body { margin-top: 1.25em; }
+.key { --key-surface: #fff; }
+
+/* a Figma frame: children placed with --x --y --w --h in Figma px */
+.frame { position: relative; height: calc(var(--u) * var(--fh)); overflow: clip; }
+.at {
+  position: absolute; box-sizing: border-box;
+  left: calc(var(--u) * var(--x)); top: calc(var(--u) * var(--y));
+  width: calc(var(--u) * var(--w)); height: calc(var(--u) * var(--h));
+}
+.at.pic { overflow: hidden; margin: 0; }
+.at.pic img { display: block; width: 100%; height: 100%; object-fit: cover; }
+
+/* ---------- footer (Figma 102:269) ---------- */
+.footer { background: #ff562c; color: #fff; }
+.footer a { color: inherit; }
+.footer-in {
+  max-width: 1728px; margin: 0 auto; box-sizing: border-box;
+  padding: calc(var(--u) * 64);
+  display: flex; flex-direction: column; gap: calc(var(--u) * 411);
+  font-size: calc(var(--u) * 24); line-height: 1.25;
+}
+.footer-top { display: flex; justify-content: space-between; align-items: flex-start; }
+.footer-brand {
+  font-family: "PP Editorial New", Georgia, serif; font-weight: 700;
+  font-size: calc(var(--u) * 64); line-height: 1.194; white-space: nowrap;
+  text-decoration: none;
+}
+.footer-cols { display: flex; gap: calc(var(--u) * 100); align-items: flex-start; }
+.footer-col { display: flex; flex-direction: column; gap: calc(var(--u) * 24); }
+.footer-col h2 { font-size: calc(var(--u) * 36); line-height: 1.194; font-weight: 600; margin: 0 0 calc(var(--u) * 8); }
+.footer-col p, .footer-col ul { margin: 0; padding: 0; list-style: none; }
+.footer-col ul { display: flex; flex-direction: column; gap: calc(var(--u) * 24); }
+.footer-col ul a { text-decoration: none; }
+.footer-col ul a:hover { text-decoration: underline; }
+.footer-c1 { width: calc(var(--u) * 342); }
+.footer-c2 { width: calc(var(--u) * 267); }
+.footer-c3 { width: calc(var(--u) * 141); }
+.footer-social { display: block; width: calc(var(--u) * 204.978); height: calc(var(--u) * 46.745); margin-top: calc(var(--u) * 8); }
+.footer-bottom { display: flex; justify-content: space-between; align-items: flex-end; }
+.footer-copy { width: calc(var(--u) * 447); margin: 0; }
+.footer-land { width: calc(var(--u) * 946); margin: 0; }
+.footer-note { display: block; margin-top: .9em; font-size: max(11px, .58em); line-height: 1.35; opacity: .92; }
+
+/* ---------- home ---------- */
+.home .header { position: relative; z-index: 20; }
+.events { margin: 0 auto; }
+
+/* ---------- vendors ---------- */
+.market { padding: 0 calc(var(--u) * 64); }
+.market-frame {
+  display: block; width: 100%; border: 0; background: #fff;
+  height: clamp(520px, calc(100dvh - 150px), 940px);
+}
+.rent {
+  display: grid; grid-template-columns: 1fr 1fr; gap: calc(var(--u) * 64);
+  padding: calc(var(--u) * 96) calc(var(--u) * 64) calc(var(--u) * 140);
+  align-items: start;
+}
+.rent-copy { display: flex; flex-direction: column; gap: calc(var(--u) * 36); align-items: flex-start; max-width: calc(var(--u) * 640); }
+.planner-frame { display: block; width: 100%; border: 0; height: calc(100dvh - 96px); min-height: 560px; background: #fff; }
+
+/* ---------- in the area ---------- */
+.area-head { padding: calc(var(--u) * 42) calc(var(--u) * 64) 0; }
+.area-head .site-body { margin-top: calc(var(--u) * 36); max-width: calc(var(--u) * 520); }
+.area-map { max-width: 1280px; margin: 0 auto; padding: 24px clamp(16px, 3vw, 40px) calc(var(--u) * 120); }
+.area-map .scroll, .area-map .crop { overflow: visible; }
+.area-map .crop { position: relative; aspect-ratio: 400 / 166; }
+.area-map #stage { position: absolute; left: 0; width: 100%; top: -50.6%; aspect-ratio: 400 / 320; }
+.area-map .paths { display: none; }
+.area-map .hint { text-align: center; color: #83838b; font-size: 13px; line-height: 1.5; margin: 32px 0 0; position: relative; }
+
+/* ---------- contact ---------- */
+.contact-form { display: flex; flex-direction: column; gap: 18px; font-size: 16px; line-height: 20px; }
+.contact-form fieldset { border: 0; margin: 0; padding: 0; min-width: 0; }
+.contact-form legend { padding: 0; margin-bottom: 8px; }
+.contact-form label { display: flex; flex-direction: column; gap: 6px; }
+.contact-form .row { display: flex; gap: 16px; }
+.contact-form .row label { flex: 1 1 0; min-width: 0; font-size: 14px; line-height: 18px; }
+.contact-form small { font-size: 12px; color: #666; margin-left: 4px; }
+.contact-form input[type=text], .contact-form input[type=email], .contact-form select, .contact-form textarea {
+  box-sizing: border-box; width: 100%; height: 44px; padding: 0 14px;
+  border: 1px solid #000; border-radius: 0; background: #fff; color: #000;
+  font: inherit; font-size: 15px;
+}
+.contact-form textarea { height: 112px; padding: 12px 14px; resize: vertical; }
+.contact-form select:invalid { color: #666; }
+.contact-form .check { flex-direction: row; align-items: center; gap: 10px; font-size: 14px; line-height: 18px; margin-top: -8px; }
+.contact-form .check input { appearance: none; width: 18px; height: 18px; margin: 0; border: 1px solid #000; border-radius: 50%; background: #fff; }
+.contact-form .check input:checked { background: radial-gradient(#000 0 45%, #fff 50%); }
+.contact-form :focus-visible { outline: 1.5px solid #ff562c; outline-offset: 2px; }
+.contact-form .send { margin-top: 12px; display: flex; align-items: center; gap: 20px; min-height: 54px; }
+.contact-form .key { font-size: 18px; }
+.form-note { font-size: 14px; line-height: 1.35; color: #666664; margin: 0; }
+
+.board { overflow-x: clip; padding: calc(var(--u) * 64) calc(var(--u) * 64) calc(var(--u) * 80); }
+.board .persona-deck { margin-top: calc(var(--u) * 48); }
+.partners { padding: calc(var(--u) * 64) calc(var(--u) * 64) calc(var(--u) * 164); }
+.partners-row {
+  border-top: 1px solid rgba(0,0,0,.14); padding-top: calc(var(--u) * 110);
+  display: flex; align-items: center; justify-content: space-between; gap: 24px;
+}
+.partners-docks { font-family: "PP Editorial New", Georgia, serif; font-weight: 700; color: #ff562c; font-size: calc(var(--u) * 64); line-height: .88; }
+.partners-row > img, .partners-toronto { display: block; flex: none; }
+.partners-toronto { position: relative; }
+.partners-toronto img { position: absolute; display: block; width: 100%; height: 100%; }
+.partners-toronto span { position: absolute; display: block; }
+
+/* ---------- sign in ---------- */
+.join-list { margin: 0; padding-left: 1.5em; font-size: calc(var(--u) * 24); line-height: 1.25; }
+.join-form { display: flex; flex-direction: column; gap: 18px; align-items: flex-start; }
+.join-form .contact-form { width: 100%; }
+
+/* ---------- narrow screens: Figma has no mobile frames, so the frames stack ---------- */
+@media (max-width: 900px) {
+  .site-h1 { font-size: 36px; }
+  .site-body, .join-list { font-size: 17px; }
+  .frame { height: auto; padding: 28px 20px; display: flex; flex-direction: column; gap: 22px; overflow: visible; }
+  .frame.flush { padding: 0; }
+  .at { position: static; width: auto; height: auto; }
+  .at.pic img { height: auto; max-height: 70vh; }
+  .at.wide { order: -1; }
+  .about-big { font-size: 64px !important; padding: 0 20px; }
+  .market, .rent, .area-head, .board, .partners { padding-left: 20px; padding-right: 20px; }
+  .rent { grid-template-columns: 1fr; padding-top: 40px; padding-bottom: 56px; gap: 28px; }
+  .rent-copy { max-width: none; gap: 22px; }
+  .area-head { padding-top: 24px; } .area-head .site-body { margin-top: 14px; max-width: none; }
+  .board { padding-top: 40px; padding-bottom: 40px; }
+  .partners { padding-top: 24px; padding-bottom: 56px; }
+  .partners-row { padding-top: 40px; flex-wrap: wrap; justify-content: center; gap: 32px 40px; }
+  .partners-docks { font-size: 44px; }
+  .contact-form .row { flex-direction: column; gap: 18px; }
+  .footer-in { padding: 36px 20px; gap: 56px; font-size: 16px; }
+  .footer-top, .footer-bottom { flex-direction: column; align-items: flex-start; gap: 32px; }
+  .footer-brand { font-size: 44px; }
+  .footer-cols { flex-direction: column; gap: 32px; }
+  .footer-col, .footer-col ul { gap: 12px; }
+  .footer-col h2 { font-size: 24px; margin: 0; }
+  .footer-c1, .footer-c2, .footer-c3, .footer-copy, .footer-land { width: auto; }
+  .footer-social { width: 180px; height: 41px; }
+}

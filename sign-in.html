@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<meta name="description" content="The Docks, Toronto's floating market at Queens Quay East. Student concept site.">
+<title>Sign in: The Docks</title>
+<link rel="stylesheet" href="shared/fonts.css">
+<link rel="stylesheet" href="buttons/key.css">
+<link rel="stylesheet" href="header/header.css">
+<link rel="stylesheet" href="site.css">
+</head>
+<body>
+<section class="header" role="banner">
+  <div class="header-bar">
+    <a class="header-brand" href="index.html" draggable="false">The Docks</a>
+    <nav class="header-nav" aria-label="Main">
+      <ul class="header-list">
+        <li class="header-item"><a class="header-link" href="about.html" draggable="false"><span class="header-label">About</span></a></li>
+        <li class="header-item"><a class="header-link" href="vendors.html" draggable="false"><span class="header-label">Vendors</span></a></li>
+        <li class="header-item"><a class="header-link" href="in-the-area.html" draggable="false"><span class="header-label">In the Area</span></a></li>
+        <li class="header-item"><a class="header-link" href="contact.html" draggable="false"><span class="header-label">Contact</span></a></li>
+        <li class="header-item"><a class="header-link" href="sign-in.html" draggable="false" aria-current="page"><span class="header-label">Sign in</span></a></li>
+      </ul>
+    </nav>
+  </div>
+</section>
+
+<main class="site-wrap">
+  <section class="frame" style="--fh:820">
+    <h1 class="at site-h1" style="--x:64;--y:172">Join the Crew</h1>
+    <ul class="at join-list" style="--x:64;--y:315;--w:400">
+      <li>Member exclusive events</li>
+      <li>Access to our mailing list</li>
+      <li>Members get 10% off at participating vendors</li>
+    </ul>
+    <div class="at join-form" style="--x:1132;--y:172;--w:480">
+      <h2 class="site-h1">Sign up with</h2>
+      <form class="contact-form" id="joinForm" novalidate>
+        <label><span>Email <small>(required)</small></span><input type="email" name="email" autocomplete="email" required></label>
+        <div class="send"><button class="key" data-button="key" type="submit">Sign up</button><p class="form-note" id="joinNote" role="status"></p></div>
+      </form>
+    </div>
+  </section>
+</main>
+<footer class="footer">
+  <div class="footer-in">
+    <div class="footer-top">
+      <a class="footer-brand" href="index.html">The<br>Docks</a>
+      <div class="footer-cols">
+        <div class="footer-col footer-c1">
+          <h2>Contact</h2>
+          <p>A Member of Waterfront Toronto</p>
+          <p>251 Queens Quay East, Suite 301,<br>Toronto, ON M5A 0X3</p>
+          <p>T: <a href="tel:+14162141344">416-214-1344</a><br>E: <a href="mailto:info@waterfrontoronto.ca">info@waterfrontoronto.ca</a></p>
+          <img class="footer-social" src="assets/social.svg" alt="Facebook, Instagram, X and YouTube">
+        </div>
+        <div class="footer-col footer-c2">
+          <h2>Visit us</h2>
+          <ul>
+            <li>From Pearson International Airport (YYZ)</li>
+            <li>By TTC</li>
+            <li>By GO Train</li>
+            <li>Parking</li>
+            <li>Bike Share Station</li>
+          </ul>
+        </div>
+        <div class="footer-col footer-c3">
+          <h2>More</h2>
+          <ul>
+            <li><a href="contact.html#board">Our Team</a></li>
+            <li><a href="planner.html">Opportunities</a></li>
+            <li>Privacy Policy</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p class="footer-copy">©The Docks 2026 all rights reserved
+        <span class="footer-note">Student concept project. Not affiliated with Waterfront Toronto, the City of Toronto, West 8 or the Waterfront BIA.</span></p>
+      <p class="footer-land">The Docks is on Indigenous land. This is the traditional territory of the Haudenosaunee Confederacy (aka. the Six Nations Confederacy), the Wendat, and the Mississaugas of the Credit First Nation. Waterfront Toronto and the Queens Quay BIA gratefully acknowledges these Indigenous nations for their guardianship of this land.</p>
+    </div>
+  </div>
+</footer>
+<script src="buttons/key.js"></script>
+<script src="header/header.js"></script>
+<script src="site.js"></script>
+<script>
+// Concept site: nothing is sent or stored.
+const form = document.getElementById('joinForm'), note = document.getElementById('joinNote');
+form.addEventListener('submit', e => {
+  e.preventDefault();
+  if (!form.checkValidity()) { note.textContent = 'Please enter your email.'; form.querySelector(':invalid').focus(); return; }
+  form.reset();
+  note.textContent = 'Welcome aboard. This is a concept site, so no account was made.';
+});
+</script>
+</body>
+</html>

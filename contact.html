@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<meta name="description" content="The Docks, Toronto's floating market at Queens Quay East. Student concept site.">
+<title>Contact: The Docks</title>
+<link rel="stylesheet" href="shared/fonts.css">
+<link rel="stylesheet" href="buttons/key.css">
+<link rel="stylesheet" href="header/header.css">
+<link rel="stylesheet" href="persona-cards/deck.css">
+<link rel="stylesheet" href="site.css">
+</head>
+<body>
+<section class="header" role="banner">
+  <div class="header-bar">
+    <a class="header-brand" href="index.html" draggable="false">The Docks</a>
+    <nav class="header-nav" aria-label="Main">
+      <ul class="header-list">
+        <li class="header-item"><a class="header-link" href="about.html" draggable="false"><span class="header-label">About</span></a></li>
+        <li class="header-item"><a class="header-link" href="vendors.html" draggable="false"><span class="header-label">Vendors</span></a></li>
+        <li class="header-item"><a class="header-link" href="in-the-area.html" draggable="false"><span class="header-label">In the Area</span></a></li>
+        <li class="header-item"><a class="header-link" href="contact.html" draggable="false" aria-current="page"><span class="header-label">Contact</span></a></li>
+        <li class="header-item"><a class="header-link" href="sign-in.html" draggable="false"><span class="header-label">Sign in</span></a></li>
+      </ul>
+    </nav>
+  </div>
+</section>
+
+<main class="site-wrap">
+  <section class="frame" style="--fh:645">
+    <h1 class="at site-h1" style="--x:64;--y:59">Get in Touch</h1>
+    <div class="at" style="--x:64;--y:461;--w:458">
+      <p class="site-body">We love to hear from our community!</p>
+      <p class="site-body">Reach out with any questions or comments and we’re happy to help.</p>
+    </div>
+    <div class="at" style="--x:1064;--y:62;--w:600">
+      <form class="contact-form" id="contactForm" novalidate>
+        <fieldset>
+          <legend>Name</legend>
+          <div class="row">
+            <label><span>First Name <small>(required)</small></span><input type="text" name="first" autocomplete="given-name" required></label>
+            <label><span>Last Name <small>(required)</small></span><input type="text" name="last" autocomplete="family-name" required></label>
+          </div>
+        </fieldset>
+        <label><span>Email <small>(required)</small></span><input type="email" name="email" autocomplete="email" required></label>
+        <label class="check"><input type="checkbox" name="news"><span>Sign up for news and updates</span></label>
+        <label><span>I'm interested in <small>(required)</small></span>
+          <select name="interest" required>
+            <option value="" selected disabled>Select an option</option>
+            <option>Visiting the market</option>
+            <option>Renting commercial space</option>
+            <option>Events and workshops</option>
+            <option>Something else</option>
+          </select>
+        </label>
+        <label><span>Message <small>(required)</small></span><textarea name="message" required></textarea></label>
+        <div class="send"><button class="key" data-button="key" type="submit">Submit</button><p class="form-note" id="contactNote" role="status"></p></div>
+      </form>
+    </div>
+  </section>
+  <section class="board" id="board">
+    <h2 class="site-h1">Meet the Board</h2>
+    <div class="persona-deck" data-initial="2" aria-label="Board of Directors">
+      <button class="persona-card" type="button" style="--card-color:#3830B2; --photo-pos:50% 18%;">
+        <span class="persona-card__inner">
+          <span class="persona-card__photo"><img src="persona-cards/images/finlay.jpg" alt="Finlay Brodylo"></span>
+          <span class="persona-card__info"><span class="persona-card__name">Finlay Brodylo</span><span class="persona-card__role">Heritage Committee</span></span>
+        </span>
+      </button>
+      <button class="persona-card" type="button" style="--card-color:#FF5C9F; --photo-pos:50% 22%;">
+        <span class="persona-card__inner">
+          <span class="persona-card__photo"><img src="persona-cards/images/heydy.jpg" alt="Heydy Laguana"></span>
+          <span class="persona-card__info"><span class="persona-card__name">Heydy Laguana</span><span class="persona-card__role">Finance Management</span></span>
+        </span>
+      </button>
+      <button class="persona-card" type="button" style="--card-color:#097A09; --photo-pos:50% 20%;">
+        <span class="persona-card__inner">
+          <span class="persona-card__photo"><img src="persona-cards/images/owen.jpg" alt="Owen Palmer"></span>
+          <span class="persona-card__info"><span class="persona-card__name">Owen Palmer</span><span class="persona-card__role">Operations Manager</span></span>
+        </span>
+      </button>
+      <button class="persona-card" type="button" style="--card-color:#171162; --photo-pos:50% 22%;">
+        <span class="persona-card__inner">
+          <span class="persona-card__photo"><img src="persona-cards/images/noah.jpg" alt="Noah McBriar"></span>
+          <span class="persona-card__info"><span class="persona-card__name">Noah McBriar</span><span class="persona-card__role">Public Events</span></span>
+        </span>
+      </button>
+      <button class="persona-card" type="button" style="--card-color:#FFC541; --photo-pos:50% 18%;">
+        <span class="persona-card__inner">
+          <span class="persona-card__photo"><img src="persona-cards/images/william.jpg" alt="William Dyack"></span>
+          <span class="persona-card__info"><span class="persona-card__name">William Dyack</span><span class="persona-card__role">Waste Management</span></span>
+        </span>
+      </button>
+      <button class="persona-card" type="button" style="--card-color:#FF562C; --photo-pos:50% 18%;">
+        <span class="persona-card__inner">
+          <span class="persona-card__photo"><img src="persona-cards/images/yitta.jpg" alt="Yitta Li"></span>
+          <span class="persona-card__info"><span class="persona-card__name">Yitta Li</span><span class="persona-card__role">Accessibility</span></span>
+        </span>
+      </button>
+    </div>
+  </section>
+  <section class="partners" aria-label="Partners">
+    <div class="partners-row">
+      <div class="partners-docks">The<br>Docks</div>
+      <img src="assets/logo-west8.svg" alt="West 8" style="width:calc(var(--u) * 371);height:calc(var(--u) * 46);min-width:150px;min-height:19px">
+      <div class="partners-toronto" role="img" aria-label="City of Toronto" style="width:max(100px, calc(var(--u) * 205));height:max(45px, calc(var(--u) * 92))"><span style="inset:32.65% 54.69% 2.72% 35.07%"><img src="assets/toronto-1.svg" alt=""></span><span style="inset:33.56% 42.46% 3.85% 46.63%"><img src="assets/toronto-2.svg" alt=""></span><span style="inset:32.65% 31.77% 2.72% 57.98%"><img src="assets/toronto-3.svg" alt=""></span><span style="inset:33.56% 19.18% 4.08% 69.55%"><img src="assets/toronto-4.svg" alt=""></span><span style="inset:32.61% 0.32% 2.76% 89.43%"><img src="assets/toronto-5.svg" alt=""></span><span style="inset:33.56% 10.98% 4.08% 81.33%"><img src="assets/toronto-6.svg" alt=""></span><span style="inset:18.59% 63.03% 4.08% 26.06%"><img src="assets/toronto-7.svg" alt=""></span><span style="inset:92.84% 74.23% 1.72% 0.44%"><img src="assets/toronto-8.svg" alt=""></span><span style="inset:2.37% 77.82% 7.94% 0.51%"><img src="assets/toronto-9.svg" alt=""></span></div>
+      <img src="assets/logo-bia.png" alt="Waterfront BIA" style="width:max(150px, calc(var(--u) * 326));height:max(37px, calc(var(--u) * 80))">
+    </div>
+  </section>
+</main>
+<footer class="footer">
+  <div class="footer-in">
+    <div class="footer-top">
+      <a class="footer-brand" href="index.html">The<br>Docks</a>
+      <div class="footer-cols">
+        <div class="footer-col footer-c1">
+          <h2>Contact</h2>
+          <p>A Member of Waterfront Toronto</p>
+          <p>251 Queens Quay East, Suite 301,<br>Toronto, ON M5A 0X3</p>
+          <p>T: <a href="tel:+14162141344">416-214-1344</a><br>E: <a href="mailto:info@waterfrontoronto.ca">info@waterfrontoronto.ca</a></p>
+          <img class="footer-social" src="assets/social.svg" alt="Facebook, Instagram, X and YouTube">
+        </div>
+        <div class="footer-col footer-c2">
+          <h2>Visit us</h2>
+          <ul>
+            <li>From Pearson International Airport (YYZ)</li>
+            <li>By TTC</li>
+            <li>By GO Train</li>
+            <li>Parking</li>
+            <li>Bike Share Station</li>
+          </ul>
+        </div>
+        <div class="footer-col footer-c3">
+          <h2>More</h2>
+          <ul>
+            <li><a href="contact.html#board">Our Team</a></li>
+            <li><a href="planner.html">Opportunities</a></li>
+            <li>Privacy Policy</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p class="footer-copy">©The Docks 2026 all rights reserved
+        <span class="footer-note">Student concept project. Not affiliated with Waterfront Toronto, the City of Toronto, West 8 or the Waterfront BIA.</span></p>
+      <p class="footer-land">The Docks is on Indigenous land. This is the traditional territory of the Haudenosaunee Confederacy (aka. the Six Nations Confederacy), the Wendat, and the Mississaugas of the Credit First Nation. Waterfront Toronto and the Queens Quay BIA gratefully acknowledges these Indigenous nations for their guardianship of this land.</p>
+    </div>
+  </div>
+</footer>
+<script src="buttons/key.js"></script>
+<script src="header/header.js"></script>
+<script src="site.js"></script>
+<script src="persona-cards/deck.js"></script>
+<script>
+// Concept site: the form checks itself and sends nothing anywhere.
+const form = document.getElementById('contactForm'), note = document.getElementById('contactNote');
+form.addEventListener('submit', e => {
+  e.preventDefault();
+  if (!form.checkValidity()) { note.textContent = 'Please fill in every required field.'; form.querySelector(':invalid').focus(); return; }
+  form.reset();
+  note.textContent = 'Thank you. This is a concept site, so your message has not been sent.';
+});
+</script>
+</body>
+</html>

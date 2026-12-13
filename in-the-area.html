@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<meta name="description" content="The Docks, Toronto's floating market at Queens Quay East. Student concept site.">
+<title>In the Area: The Docks</title>
+<link rel="stylesheet" href="shared/fonts.css">
+<link rel="stylesheet" href="buttons/key.css">
+<link rel="stylesheet" href="header/header.css">
+<link rel="stylesheet" href="site.css">
+<style>
+  /* from interactive-map/7-hairline-focus.html: line weights, greys, colours and focus */
+  #stage[data-hairline] { --hairline-plate: #fff; --hairline-lo: #d6d6da; --hairline-mid: #a9a9b0; --hairline-edge: #83838b; --hairline-hi: #55555d; --hairline-stroke: 0.8; cursor: default; }
+  #stage[data-hairline] > svg g[data-place] .pink { fill: #f4b6c8; }
+  #stage[data-hairline] > svg g[data-place] .green { fill: #b7d9ad; }
+  #stage[data-hairline] > svg g[data-place] .yellow { fill: #f6da7c; }
+  #stage[data-hairline] > svg g[data-place] .blue { fill: #afd2ec; }
+  #stage[data-hairline] > svg g[data-place] .red { fill: #ee998e; }
+  #stage[data-hairline] > svg g[data-place] :is(path, ellipse) { transition: fill 450ms ease, stroke 450ms ease; }
+  #stage[data-hairline] > svg g[data-place]:is(.on, .held) :is(path, ellipse) { fill: #8f8f97; stroke: #fff; }
+  #stage[data-hairline] > svg g[data-place]:is(.on, .held) .sil { stroke: #66666e; }
+  #stage[data-hairline] > svg g[data-place]:is(.on, .held) path.nf:not(.sil) { fill: none; }
+  #stage[data-hairline] > svg g[data-place] path.nf:not(.sil) { fill: none; }
+  #stage[data-over] { cursor: pointer; }
+  #stage[data-hairline] > svg g[data-place] .under { visibility: visible; opacity: 0; transition: opacity 500ms ease; }
+  #stage[data-hairline] > svg g[data-place]:is(.on, .held) .under { opacity: 1; }
+  #stage[data-hairline] > svg g[data-place] .under path.shade { fill: rgb(30 30 45 / 0.2); stroke: none; filter: url(#soft); transform: translate(1.5px, 2.5px); }
+  #stage[data-hairline] > svg g[data-place] .under path.dash { fill: none; stroke: #6c6c75; stroke-dasharray: 3 3; }
+  #stage > svg > g { transition: opacity 250ms linear; }
+  #stage > svg > g.dim { opacity: 0.3; transition-duration: 400ms; }
+  #stage[data-focus] { cursor: pointer; }
+  #stage[data-hairline] > svg g[data-place].going :is(path, ellipse) { transition: fill 750ms ease-in-out, stroke 750ms ease-in-out; }
+</style>
+</head>
+<body>
+<section class="header" role="banner">
+  <div class="header-bar">
+    <a class="header-brand" href="index.html" draggable="false">The Docks</a>
+    <nav class="header-nav" aria-label="Main">
+      <ul class="header-list">
+        <li class="header-item"><a class="header-link" href="about.html" draggable="false"><span class="header-label">About</span></a></li>
+        <li class="header-item"><a class="header-link" href="vendors.html" draggable="false"><span class="header-label">Vendors</span></a></li>
+        <li class="header-item"><a class="header-link" href="in-the-area.html" draggable="false" aria-current="page"><span class="header-label">In the Area</span></a></li>
+        <li class="header-item"><a class="header-link" href="contact.html" draggable="false"><span class="header-label">Contact</span></a></li>
+        <li class="header-item"><a class="header-link" href="sign-in.html" draggable="false"><span class="header-label">Sign in</span></a></li>
+      </ul>
+    </nav>
+  </div>
+</section>
+
+<main>
+  <div class="site-wrap area-head">
+    <h1 class="site-h1">In The Area</h1>
+    <p class="site-body">Check out the action around The Docks.</p>
+  </div>
+  <section class="area-map" aria-label="Interactive map of Queens Quay East">
+    <svg width="0" height="0" style="position:absolute" aria-hidden="true"><filter id="soft" x="-30%" y="-60%" width="160%" height="220%"><feGaussianBlur stdDeviation="2.2"/></filter></svg>
+    <div class="scroll"><div class="crop"><div id="stage"></div></div></div>
+    <div class="paths" role="group" aria-label="Travel path"></div>
+    <p class="hint">Press a place and let go to bring it forward. Click again or press Escape to put it back.</p>
+  </section>
+</main>
+<footer class="footer">
+  <div class="footer-in">
+    <div class="footer-top">
+      <a class="footer-brand" href="index.html">The<br>Docks</a>
+      <div class="footer-cols">
+        <div class="footer-col footer-c1">
+          <h2>Contact</h2>
+          <p>A Member of Waterfront Toronto</p>
+          <p>251 Queens Quay East, Suite 301,<br>Toronto, ON M5A 0X3</p>
+          <p>T: <a href="tel:+14162141344">416-214-1344</a><br>E: <a href="mailto:info@waterfrontoronto.ca">info@waterfrontoronto.ca</a></p>
+          <img class="footer-social" src="assets/social.svg" alt="Facebook, Instagram, X and YouTube">
+        </div>
+        <div class="footer-col footer-c2">
+          <h2>Visit us</h2>
+          <ul>
+            <li>From Pearson International Airport (YYZ)</li>
+            <li>By TTC</li>
+            <li>By GO Train</li>
+            <li>Parking</li>
+            <li>Bike Share Station</li>
+          </ul>
+        </div>
+        <div class="footer-col footer-c3">
+          <h2>More</h2>
+          <ul>
+            <li><a href="contact.html#board">Our Team</a></li>
+            <li><a href="planner.html">Opportunities</a></li>
+            <li>Privacy Policy</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p class="footer-copy">©The Docks 2026 all rights reserved
+        <span class="footer-note">Student concept project. Not affiliated with Waterfront Toronto, the City of Toronto, West 8 or the Waterfront BIA.</span></p>
+      <p class="footer-land">The Docks is on Indigenous land. This is the traditional territory of the Haudenosaunee Confederacy (aka. the Six Nations Confederacy), the Wendat, and the Mississaugas of the Credit First Nation. Waterfront Toronto and the Queens Quay BIA gratefully acknowledges these Indigenous nations for their guardianship of this land.</p>
+    </div>
+  </div>
+</footer>
+<script src="buttons/key.js"></script>
+<script src="header/header.js"></script>
+<script src="site.js"></script>
+<script src="map/kernel.js"></script>
+<script src="map/sounds.js"></script>
+<script src="map/focus.js"></script>
+<script src="map/quay-clean.js"></script>
+</body>
+</html>

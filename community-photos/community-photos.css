@@ -1,0 +1,159 @@
+/* Join the Community photo stack. Figma node 51:200, 1728 x 800.
+   --community-photos-u is one Figma pixel. Every rule stays inside the section. */
+
+.community-photos {
+  container: community-photos / inline-size;
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  background: #fff;
+  color: #000;
+  font-family: "PP Neue Montreal", "Helvetica Neue", Helvetica, Arial, sans-serif;
+  font-weight: 400;
+  letter-spacing: 0;
+  text-align: left;
+  -webkit-font-smoothing: antialiased;
+}
+.community-photos *,
+.community-photos *::before,
+.community-photos *::after { box-sizing: border-box; }
+
+.community-photos-layout {
+  --community-photos-u: calc(100cqw / 1728);
+  display: grid;
+  grid-template-columns: calc(1062 * var(--community-photos-u)) 1fr;
+}
+
+/* ---------- photo stack ---------- */
+
+.community-photos-stack {
+  position: relative;
+  height: calc(800 * var(--community-photos-u));
+  touch-action: manipulation;
+  outline: none;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-tap-highlight-color: transparent;
+}
+.community-photos-stack:focus-visible { box-shadow: inset 0 0 0 2px #000; }
+
+.community-photos-card {
+  position: absolute;
+  left: calc((520.5 - var(--community-photos-w) / 2) * var(--community-photos-u));
+  top: calc((388.5 - var(--community-photos-h) / 2) * var(--community-photos-u));
+  width: calc(var(--community-photos-w) * var(--community-photos-u));
+  height: calc(var(--community-photos-h) * var(--community-photos-u));
+  margin: 0;
+  padding: 0;
+  cursor: pointer;
+}
+.community-photos-card-water  { --community-photos-w: 681; --community-photos-h: 457; }
+.community-photos-card-market { --community-photos-w: 417; --community-photos-h: 457; }
+.community-photos-card-geese  { --community-photos-w: 681; --community-photos-h: 388; }
+.community-photos-card-tower  { --community-photos-w: 681; --community-photos-h: 442; }
+.community-photos-ghost { pointer-events: none; }
+
+.community-photos-frame { position: absolute; inset: 0; overflow: hidden; }
+.community-photos-image {
+  display: block;
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  object-fit: cover;
+  pointer-events: none;
+}
+/* crops copied from Figma */
+.community-photos-card-geese .community-photos-image { width: 117.09%; height: 136.94%; left: -17.13%; top: -36.98%; }
+.community-photos-card-tower .community-photos-image { width: 112.32%; height: 125.59%; left: -8.7%; top: -25.58%; }
+
+/* ---------- edge discs ---------- */
+
+.community-photos-arrow {
+  position: absolute;
+  z-index: 12;
+  top: calc(388.5 * var(--community-photos-u) - 20px);
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: rgb(255 255 255 / 0.92);
+  box-shadow: 0 1px 2px rgb(0 0 0 / 0.14), 0 4px 10px rgb(0 0 0 / 0.08);
+  color: #111;
+  cursor: pointer;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+  transition: transform 140ms cubic-bezier(0.23, 1, 0.32, 1), background-color 150ms ease;
+}
+/* 48px touch target around the 40px disc */
+.community-photos-arrow::after { content: ""; position: absolute; inset: -4px; border-radius: 50%; }
+.community-photos-arrow:active { transform: scale(0.97); }
+.community-photos-arrow:focus-visible { outline: 1.5px solid #111; outline-offset: 2px; }
+.community-photos-arrow-prev { left: calc(180 * var(--community-photos-u) - 20px); }
+.community-photos-arrow-next { left: calc(861 * var(--community-photos-u) - 20px); }
+.community-photos-icon { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 1.4; }
+
+/* ---------- copy ---------- */
+
+.community-photos-copy { position: relative; }
+.community-photos-title,
+.community-photos-text {
+  position: absolute;
+  left: 0;
+  margin: 0;
+  padding: 0;
+  font-family: inherit;
+  font-weight: 400;
+  font-style: normal;
+  letter-spacing: 0;
+  text-transform: none;
+  color: #000;
+}
+.community-photos-title {
+  top: calc(99 * var(--community-photos-u));
+  font-size: calc(64 * var(--community-photos-u));
+  line-height: 1.194;
+  white-space: nowrap;
+}
+.community-photos-text {
+  top: calc(212 * var(--community-photos-u));
+  width: calc(559 * var(--community-photos-u));
+  font-size: calc(24 * var(--community-photos-u));
+  line-height: 1.25;
+}
+/* slot for the shared Key button: this places it, buttons/key.css styles it */
+.community-photos-action {
+  position: absolute;
+  left: 0;
+  top: calc(425 * var(--community-photos-u) - 36px);
+  width: calc(559 * var(--community-photos-u));
+  display: flex;
+  justify-content: center;
+}
+.community-photos-action .key { --key-surface: #fff; }
+
+@media (hover: hover) and (pointer: fine) {
+  .community-photos-arrow:hover { background: #fff; }
+}
+
+/* narrow sections: photos first, text underneath */
+@container community-photos (max-width: 700px) {
+  .community-photos-layout { --community-photos-u: calc(100cqw / 1062); grid-template-columns: 1fr; }
+  .community-photos-copy { padding: 0 6cqw 40px; }
+  .community-photos-title,
+  .community-photos-text,
+  .community-photos-action { position: static; width: auto; white-space: normal; }
+  .community-photos-title { font-size: 32px; }
+  .community-photos-text { margin: 8px 0 16px; font-size: 16px; line-height: 1.4; }
+  .community-photos-action { justify-content: flex-start; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .community-photos-arrow { transition: none; }
+}

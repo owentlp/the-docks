@@ -1,0 +1,43 @@
+/* Key: the site's pill button (study B2). Use with key.js. See README.md. */
+
+/* travel: 0 = raised, .75 = latched, 1 = bottomed out */
+@property --key-d { syntax: "<number>"; inherits: false; initial-value: 0; }
+
+.key {
+  --key-surface: #e8e8e7;   /* set to the colour of whatever the key sits on */
+  --key-ink: #111;
+  --key-accent: #e9611c;
+
+  --key-d: 0;
+  --key-up: calc(1 - var(--key-d));
+
+  box-sizing: border-box;
+  display: inline-flex; align-items: center; justify-content: center;
+  min-width: 12.9em; height: 4em; margin: 0;
+  padding: calc(var(--key-d) * 2px) 2.25em 0;
+  border: 0; border-radius: 99em;
+  font: 400 18px/1 "PP Neue Montreal", "Helvetica Neue", Helvetica, Arial, sans-serif;
+  white-space: nowrap; text-decoration: none;
+  color: var(--key-ink);
+  background: linear-gradient(232deg,
+    color-mix(in srgb, var(--key-surface), #000 calc(4.9% + var(--key-d) * 3.3%)),
+    color-mix(in srgb, color-mix(in srgb, var(--key-surface), #fff 22%), #000 calc(var(--key-d) * 4.3%)));
+  box-shadow:
+    calc(var(--key-up) * -2px) calc(var(--key-up) * 3px) calc(1px + var(--key-up) * 4px) rgba(0,0,0,.14),
+    calc(var(--key-up) * 2px) calc(var(--key-up) * -2px) calc(var(--key-up) * 4px) rgba(255,255,255,.9),
+    inset calc(var(--key-d) * -1px) calc(var(--key-d) * 2px) calc(var(--key-d) * 4px) rgba(0,0,0,.11);
+  cursor: pointer; outline: none;
+  user-select: none; -webkit-user-select: none;
+  touch-action: manipulation; -webkit-tap-highlight-color: transparent;
+  transition: --key-d 60ms ease-out;   /* no overshoot */
+}
+
+.key--small { font-size: 14px; }
+
+.key[aria-pressed="true"] { --key-d: .75; }
+.key.is-down { --key-d: 1; transition-duration: 30ms; }
+
+@media (hover: hover) { .key:hover { color: var(--key-accent); } }
+.key[aria-pressed="true"], .key.is-down { color: var(--key-accent); }
+.key:focus-visible { outline: 1.5px solid var(--key-accent); outline-offset: 7px; }
+.key:disabled { color: color-mix(in srgb, var(--key-ink), var(--key-surface) 60%); cursor: default; }
