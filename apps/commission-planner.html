@@ -1230,6 +1230,9 @@ const booksOn = (sid, s, e) => BOOKS.filter(b => b.slot === sid && b.sd <= e && 
 const ui = {tl:lsGet('eqm-tl2', 'month'), wi:WEEKS.findIndex(w => w.s <= dn('2027-06-05') && w.e >= dn('2027-06-05')), mi:5, view:lsGet('eqm-view', 'plan'), role:lsGet('eqm-role', 'com'), sel:null, moving:null, moveKey:'', kfoc:null, floats:false, fsel:null, fmove:null, fmoveKey:'', vp:{}};
 if (!['week','month'].includes(ui.tl)) ui.tl = 'week';
 if (!['com','ven'].includes(ui.role)) ui.role = 'com';
+/* a page for one role (13 Dec): ?role=com or ?role=ven fixes the role for this visit and hides the switch */
+const ROLE_LOCK = new URLSearchParams(location.search).get('role');
+if (['com','ven'].includes(ROLE_LOCK)) { ui.role = ROLE_LOCK; if (ROLE_LOCK === 'ven') ui.view = 'plan'; document.getElementById('role-seg').style.display = 'none'; }
 if (!['plan','axo'].includes(ui.view)) ui.view = 'plan';
 const isCom = () => ui.role === 'com';
 const weekPeriod = wi => { const w = WEEKS[wi]; return {s:w.s, e:w.e, weeks:[w], season:weekSeason(w), label:'Week ' + (w.i+1) + ', ' + fmtR(w.s, w.e) + ' ' + dp(w.e).y}; };
