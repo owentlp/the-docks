@@ -14,6 +14,12 @@
   // each photo's size when in front, in the order the cards appear in the HTML
   const SIZES = [[681, 457], [417, 457], [681, 388], [681, 442]];
 
+  // Page-held scroll (shared/scroll-hold.js): the first time through, the page stays here until this many photos have been in front
+  const HOLD_PHOTOS = 3;
+  const STEP_VH = 0.8;   // window heights of scrolling per photo
+  const LEAD = 0.1;      // rest before the first photo moves, in photos
+  const CYCLE = [0, 1, 3, 2]; // the order photos come to the front going forward
+
   const still = matchMedia("(prefers-reduced-motion: reduce)");
   const lerp = (a, b, t) => a + (b - a) * t;
   const css = ({ x, y, r, s }) => `translate(${x}px, ${y}px) rotate(${r}deg) scale(${s})`;
@@ -44,7 +50,7 @@
     }
 
     // dir: 1 forward, -1 back
-    function go(dir, instant = false) {
+    function go(dir, instant = false, steps = 1) {
       // the stack is 1062 Figma pixels wide in both layouts
       const u = stack.clientWidth / 1062;
       const from = cards.map((el) => {
@@ -58,9 +64,12 @@
         g.animate({ opacity: [getComputedStyle(g).opacity, 0] }, { duration: 100, fill: "forwards" }).onfinish = () => g.remove();
       });
 
-      const [f, r, l, b] = order;
-      order = dir > 0 ? [r, b, f, l] : [l, f, b, r];
-      const leaving = f, arriving = order[0];
+      const leaving = order[0];
+      for (let n = 0; n < steps; n++) {
+        const [f, r, l, b] = order;
+        order = dir > 0 ? [r, b, f, l] : [l, f, b, r];
+      }
+      const arriving = order[0];
       place();
       if (instant || still.matches) return;
 
@@ -104,20 +113,75 @@
       });
     }
 
+    // The hold freezes everything above the footer (the pin) with the gallery at the bottom of the
+    // window, exactly as it looks when it scrolls by. A spacer after it is the scrolling it takes.
+    const last = HOLD_PHOTOS - 1;
+    const track = section.closest("[data-community-photos-track]");
+    const pin = track && track.querySelector("[data-community-photos-pin]");
+    const spacer = document.createElement("div");
+    let held = 0; // the photo the page position asks for
+    const hold = pin && window.ScrollHold.create({
+      track, section: pin, last, lead: LEAD,
+      fits() {
+        const win = document.documentElement.clientHeight, own = section.offsetHeight;
+        const stacked = section.clientWidth <= 700;
+        // side by side there is white above the photos, so a little may run off the window
+        return win >= 480 && win >= own * (stacked ? 1 : 0.87);
+      },
+      onToggle: size,
+      onScroll: follow,
+    });
+
+    function size() {
+      const on = hold.held;
+      const win = document.documentElement.clientHeight;
+      pin.style.position = on ? "sticky" : "";
+      pin.style.top = on ? `${win - pin.offsetHeight}px` : "";
+      spacer.style.height = on ? `${Math.round((last + LEAD) * STEP_VH * win)}px` : "0";
+    }
+
+    function follow() {
+      const want = hold.gliding ?? Math.round(hold.pos());
+      if (want === held) return;
+      const dir = want > held ? 1 : -1;
+      held = want;
+      const at = CYCLE.indexOf(order[0]);
+      const steps = ((want - at) * dir + 4) % 4;
+      if (steps) go(dir, false, steps);
+    }
+
+    // arrows, clicks and keys: change the photo now and bring the page to the matching place
+    function step(dir, instant) {
+      go(dir, instant);
+      const at = CYCLE.indexOf(order[0]);
+      if (!hold || !hold.held || at > last || Math.abs(at - held) > 1) return;
+      held = at;
+      hold.glideTo(at);
+    }
+
     stack.addEventListener("click", (e) => {
       const arrow = e.target.closest(".community-photos-arrow");
       // detail is 0 when a button is pressed from the keyboard: no animation then
-      if (arrow) return go(arrow.classList.contains("community-photos-arrow-prev") ? -1 : 1, e.detail === 0);
-      if (e.target.closest(".community-photos-card")) go(1);
+      if (arrow) return step(arrow.classList.contains("community-photos-arrow-prev") ? -1 : 1, e.detail === 0);
+      if (e.target.closest(".community-photos-card")) step(1);
     });
     stack.addEventListener("keydown", (e) => {
       const onStack = e.target === stack;
       const dir = e.key === "ArrowRight" ? 1 : e.key === "ArrowLeft" ? -1 : onStack && (e.key === "Enter" || e.key === " ") ? 1 : 0;
       if (!dir) return;
       e.preventDefault();
-      go(dir, true);
+      step(dir, true);
     });
 
     place();
+    if (hold) {
+      track.append(spacer);
+      hold.start();
+      new ResizeObserver(() => { hold.refresh(); size(); }).observe(pin);
+      addEventListener("resize", size);
+      // a page reopened part way down starts on the matching photo, without a shuffle
+      held = hold.held ? Math.round(hold.pos()) : 0;
+      if (held) go(1, true, held);
+    }
   }
 })();

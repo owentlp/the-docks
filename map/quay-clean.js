@@ -1,8 +1,8 @@
-/* Queens Quay East as one quiet isometric model. Seven places answer the
+/* Queens Quay East as one quiet isometric model. Seven places and the waterfront path answer the
    pointer: each floats up slowly, its pieces following one another. */
 const { Cam, disposer, facing, fillet, fit, hull, mk, open, place, pointer, poly, prism, proj, put, register, rings, solid, tdone, tset, tval, tween } = HL;
 
-const NAMES = ["sugar beach", "george brown", "sherbourne", "market", "parliament slip", "arts centre", "biidaasige"];
+const NAMES = ["sugar beach", "george brown", "sherbourne", "market", "parliament slip", "arts centre", "biidaasige", "waterfront path"];
 const DUR = 950, STEP = 55;
 
 function mount({ stage, svg, read }, value) {
@@ -103,8 +103,14 @@ function mount({ stage, svg, read }, value) {
       (g) => { line(g, [[322, 34], [338, 30], [350, 40], [360, 58], [362, 76]], 3, "nf"); line(g, [[326, 37], [337, 34], [346, 43], [356, 60], [357, 75]], 3); },
       (g) => [[338, 24, 4], [350, 25, 3], [330, 45, 3.6], [341, 56, 4.4]].forEach(([x, y, r]) => tree(g, x, y, r, 3, "sil green")),
       (g) => [[366, 44, 5], [369, 58, 3.8], [352, 70, 4.6]].forEach(([x, y, r]) => tree(g, x, y, r, 3, "sil green"))
+    ] },
+    /* the waterfront path, Sugar Beach to Parliament Slip; it stays where it is when brought forward */
+    { foot: [[2, -1.5], [239, -1.5], [239, 5], [2, 5]], top: 2, pieces: [
+      (g) => slab(g, [[2, -1.5], [239, -1.5], [239, 5], [2, 5]], 3, 2).classList.add("orange"),
+      (g) => { for (let x = 8; x < 232; x += 9) line(g, [[x, 1.75], [x + 4.5, 1.75]], 2, "nf"); }
     ] }
   ];
+  const PATH = places.length - 1;
   places.forEach((pl, i) => {
     const xs = pl.foot.map((p) => p[0]), ys = pl.foot.map((p) => p[1]);
     scene.push({ box: [Math.min(...xs), Math.max(...xs), Math.min(...ys), Math.max(...ys)], draw: (g) => {
@@ -130,6 +136,8 @@ function mount({ stage, svg, read }, value) {
   /* the footbridge to the park */
   const bridge = mk("g", {}, svg);
   [[0, 0], [-6, 3]].forEach(([dx, dy]) => line(bridge, [[288 + dx, -4 + dy], [304 + dx, -5 + dy], [314 + dx, 4 + dy], [318 + dx, 18 + dy], [326 + dx, 28 + dy]], 4, "nf"));
+
+  const ends = [P(-8, 1.75, 0), P(380, 1.75, 0)];
 
   const inside = ([x, y], pts) => pts.reduce((odd, a, i) => {
     const b = pts[(i + 1) % pts.length];
@@ -164,16 +172,19 @@ function mount({ stage, svg, read }, value) {
     read.textContent = a < 0 ? "rest" : NAMES[a];
     B.wake();
   }
-  const at = (point) => places.reduce((best, pl, i) => (inside(point, pl.hit) ? i : best), -1);
+  const at = (point) => places.reduce((best, pl, i) => (inside(point, pl.hit) && (i !== PATH || best < 0) ? i : best), -1);
   bag.add(pointer(stage, { move: (p) => choose(at(p)), down: (p) => choose(at(p)), leave: () => choose(-1) }));
   bag.add(() => svg.replaceChildren());
 
-  return { set: (v) => { lift = v; }, destroy: bag.dispose, pick: choose, at };
+  return { set: (v) => { lift = v; }, destroy: bag.dispose, pick: choose, at, along: PATH, keep: 3,
+    /* the point on the path at a fraction of the map's width */
+    onPath: (f) => { const [a, b] = ends, x = f * 400; return [x, a[1] + (b[1] - a[1]) * (x - a[0]) / (b[0] - a[0])]; } };
 }
 
 hairline({
   name: "quay",
-  means: "Seven places on Queens Quay East: the one under the pointer floats up, its pieces following one another.",
+  names: NAMES,
+  means: "Seven places and the waterfront path on Queens Quay East: the one under the pointer floats up, its pieces following one another.",
   rules: [1, 5, 8, 9],
   range: [4, 7, 11],
   tour: [[60, 160], [180, 190], [320, 140], null],

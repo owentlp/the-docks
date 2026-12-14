@@ -39,7 +39,7 @@
 }
 
 .runway .white-sheet {
-  position: absolute; left: 0; right: 0; bottom: 0; z-index: 10;
+  position: absolute; left: 0; right: 0; bottom: -2px; z-index: 10;   /* 2px past the edge, or a hairline of the artwork shows under it */
   min-height: var(--sheet-height); background: var(--paper);
   transform: translate3d(0, 102%, 0); will-change: transform;
   border-top: 1px solid rgba(0, 0, 0, 0.04);

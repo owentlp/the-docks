@@ -9,7 +9,7 @@
 <link rel="stylesheet" href="shared/fonts.css">
 <link rel="stylesheet" href="buttons/key.css">
 <link rel="stylesheet" href="header/header.css">
-<link rel="stylesheet" href="site.css">
+<link rel="stylesheet" href="site.css?v=2">
 </head>
 <body>
 <section class="header" role="banner">
@@ -28,7 +28,18 @@
 </section>
 
 <main>
-  <iframe class="planner-frame" src="apps/vendor-signup.html" title="Vendor sign up: pick an open slot on the market's rafts, choose your dates and request a booking"></iframe>
+  <script>
+  /* the sign-up reports its height, so the frame fits it and only this page scrolls */
+  const fit = w => w.postMessage({docksFit:1, vw:innerWidth}, '*');
+  addEventListener('resize', () => fit(document.querySelector('.planner-frame').contentWindow));
+  addEventListener('message', e => {
+    const f = document.querySelector('.planner-frame');
+    if (e.source !== f.contentWindow || !e.data) return;
+    if (e.data.docksHeight > 0) { f.style.minHeight = '0'; f.style.height = e.data.docksHeight + 'px'; fit(e.source); }
+    if (e.data.docksTop) scrollTo({top:0, behavior:'instant'});
+  });
+  </script>
+  <iframe class="planner-frame" src="apps/vendor-signup.html?v=5" title="Vendor sign up: pick an open slot on the market's rafts, choose your dates and request a booking"></iframe>
 </main>
 <footer class="footer">
   <div class="footer-in">
@@ -73,5 +84,6 @@
 <script src="buttons/key.js"></script>
 <script src="header/header.js"></script>
 <script src="site.js"></script>
+<script src="shared/scroll-hold.js?v=7"></script>
 </body>
 </html>

@@ -1,0 +1,103 @@
+/* In the Area: the pop-up pieces, the path highlight and the place buttons.
+   Base rules for the map are in site.css (.area-map) and in the page head. */
+.area-map { position: relative; --area-ease: cubic-bezier(.22, 1, .36, 1); --area-line: #d6d6da; }
+#stage[data-hairline] > svg g[data-place] .orange { fill: #ffb9a1; }
+
+/* the stage is taller than the map: its empty top lies over the page's header and heading,
+   so it lets the pointer through, except over the map band (.pane) and the drawn places */
+#stage, #stage > svg { pointer-events: none; }
+#stage > .pane { position: absolute; left: 0; right: 0; top: 25%; bottom: 20%; pointer-events: auto; }
+#stage > svg { position: relative; }
+#stage > svg g[data-place] :is(path, ellipse) { pointer-events: visiblePainted; }
+
+/* behind open pieces the rest of the map steps further back, so their text reads without a plate */
+#stage > svg > g.dim { opacity: .16; }
+/* the waterfront path takes the full accent colour while it is open */
+#stage[data-trail] > svg g[data-place] .orange { fill: #ff562c; }
+#stage[data-trail] > svg g[data-place].going:not(.on) path.nf { stroke: #fff; }
+
+/* place buttons: the map itself takes the pointer, these take the keyboard */
+.area-spots { position: absolute; pointer-events: none; left: clamp(12px, 1.6vw, 28px); right: clamp(12px, 1.6vw, 28px); top: 12px; aspect-ratio: 400 / 166; }
+.area-spot {
+  position: absolute; left: var(--x); top: var(--y); width: var(--w); height: var(--h);
+  margin: 0; padding: 0; border: 0; background: none; color: #000; font: inherit; pointer-events: none;
+}
+.area-spot:focus { outline: none; }
+.area-spot:focus-visible { outline: 1.5px solid #ff562c; outline-offset: 6px; }
+.area-spot span {
+  position: absolute; left: 50%; bottom: calc(100% + 14px); transform: translate(-50%, 4px);
+  white-space: nowrap; font-size: 15px; line-height: 1.2; padding: 3px 8px;
+  opacity: 0; transition: opacity 160ms ease, transform 260ms var(--area-ease);
+}
+.area-spot:is(.is-near, :focus-visible) span { opacity: 1; transform: translate(-50%, 0); }
+.has-open .area-spot span { opacity: 0; }
+.has-open .area-spot:focus-visible { outline-color: transparent; }
+.area-map .hint { transition: opacity 200ms ease; }
+
+.area-spot.is-along span { bottom: calc(50% + 22px); }
+
+/* the pieces */
+.area-cluster { position: absolute; z-index: 5; pointer-events: none; }
+.area-cluster[hidden] { display: none; }
+.area-piece { position: absolute; box-sizing: border-box; margin: 0; pointer-events: auto; }
+.area-piece :is(h2, h3, p) { margin: 0; font-weight: 400; }
+.area-title h2 { font-size: clamp(24px, calc(var(--u) * 36), 36px); line-height: 1.12; }
+.area-title p { font-size: 16px; line-height: 1.28; margin-top: 8px; }
+.area-fact h3 { font-size: 14px; line-height: 1.28; color: #55555d; }
+.area-fact p { font-size: 16px; line-height: 1.28; margin-top: 3px; }
+.area-pic { aspect-ratio: 3 / 2; overflow: hidden; }
+.area-pic img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.area-drawn[data-hairline] {
+  position: absolute; aspect-ratio: 3 / 2; border: 1px solid var(--area-line);
+  --hairline-plate: #fff; --hairline-lo: #d6d6da; --hairline-mid: #a9a9b0; --hairline-edge: #83838b; --hairline-hi: #55555d; --hairline-stroke: .8;
+}
+.area-drawn svg { display: block; width: 100%; height: 100%; opacity: .5; }
+.area-drawn svg .pink { fill: #f4b6c8; }
+.area-drawn svg .green { fill: #b7d9ad; }
+.area-drawn svg .yellow { fill: #f6da7c; }
+.area-drawn svg .blue { fill: #afd2ec; }
+.area-drawn svg .red { fill: #ee998e; }
+.area-drawn svg .orange { fill: #ffb9a1; }
+.area-soon { position: absolute; left: 0; bottom: 0; padding: 4px 9px 6px; color: #55555d; font-size: 12px; line-height: 1.2; }
+.area-shut { display: none; }
+
+/* arriving: each piece drifts out from the icon. leaving: all together */
+.area-piece { opacity: 0; transform: translate(var(--dx, 0), var(--dy, 0)) scale(.97); }
+.is-open .area-piece { opacity: 1; transform: none; transition: opacity 320ms ease, transform 620ms var(--area-ease); transition-delay: calc(var(--n, 0) * 65ms + 90ms); }
+.is-leaving { opacity: 0; transition: opacity 200ms ease; }
+.is-leaving .area-piece { opacity: 1; transform: none; }
+
+/* ---------- narrow: a row of names, then the pieces stacked under the map ---------- */
+@container area-map (max-width: 859.98px) {
+  .area-spots { position: static; aspect-ratio: auto; pointer-events: auto; display: flex; gap: 8px; margin: 22px calc(clamp(12px, 1.6vw, 28px) * -1) 0; padding: 4px clamp(12px, 1.6vw, 28px); overflow-x: auto; scrollbar-width: none; }
+  .area-spots::-webkit-scrollbar { display: none; }
+  .area-spot {
+    position: static; flex: none; width: auto; height: auto; min-height: 40px; padding: 0 12px; pointer-events: auto; cursor: pointer;
+    border: 1px solid var(--area-line); font-size: 15px; line-height: 1.2; -webkit-tap-highlight-color: transparent;
+  }
+  .area-spot:focus-visible, .has-open .area-spot:focus-visible { outline-color: #ff562c; outline-offset: 2px; }
+  .area-spot span, .has-open .area-spot span, .area-spot:is(.is-near, :focus-visible) span { position: static; padding: 0; opacity: 1; transform: none; background: none; }
+  .area-spot[aria-expanded=true] { border-color: #000; }
+  .area-map .hint { margin-top: 20px; }
+  .area-cluster { position: relative; pointer-events: auto; display: grid; grid-template-columns: repeat(6, 1fr); gap: 8px; margin-top: 24px; }
+  .area-piece, .area-drawn[data-hairline] { position: relative; }
+  .area-title { grid-column: 1 / -1; padding: 0 48px 8px 0; }
+  .area-title h2 { font-size: 28px; }
+  .area-title p { font-size: 17px; margin-top: 6px; }
+  .area-pic { grid-column: span 3; }
+  [data-pics="3"] .area-pic { grid-column: span 2; }
+  .area-fact { grid-column: 1 / -1; padding: 10px 0 2px; }
+  .area-fact p { font-size: 16px; }
+  .area-piece { --dy: 12px; }
+  .area-shut { display: block; position: absolute; right: -10px; top: -6px; width: 44px; height: 44px; border: 0; padding: 0; background: none; cursor: pointer; }
+  .area-shut::before, .area-shut::after { content: ""; position: absolute; left: 13px; top: 21px; width: 18px; height: 1.4px; background: #000; transform: rotate(45deg); }
+  .area-shut::after { transform: rotate(-45deg); }
+  .area-shut:focus-visible { outline: 1.5px solid #ff562c; outline-offset: -4px; }
+}
+/* the width of the map itself decides, at the same point as COMPACT in cluster.js */
+.area-map { container: area-map / inline-size; }
+
+@media (prefers-reduced-motion: reduce) {
+  .area-map *, .area-map *::before { transition-duration: .01ms !important; transition-delay: 0s !important; }
+  .area-piece { transform: none; }
+}

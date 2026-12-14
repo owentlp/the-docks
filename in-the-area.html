@@ -9,7 +9,7 @@
 <link rel="stylesheet" href="shared/fonts.css">
 <link rel="stylesheet" href="buttons/key.css">
 <link rel="stylesheet" href="header/header.css">
-<link rel="stylesheet" href="site.css">
+<link rel="stylesheet" href="site.css?v=2">
 <style>
   /* from interactive-map/7-hairline-focus.html: line weights, greys, colours and focus */
   #stage[data-hairline] { --hairline-plate: #fff; --hairline-lo: #d6d6da; --hairline-mid: #a9a9b0; --hairline-edge: #83838b; --hairline-hi: #55555d; --hairline-stroke: 0.8; cursor: default; }
@@ -33,6 +33,7 @@
   #stage[data-focus] { cursor: pointer; }
   #stage[data-hairline] > svg g[data-place].going :is(path, ellipse) { transition: fill 750ms ease-in-out, stroke 750ms ease-in-out; }
 </style>
+<link rel="stylesheet" href="map/area.css?v=3">
 </head>
 <body>
 <section class="header" role="banner">
@@ -50,7 +51,7 @@
   </div>
 </section>
 
-<main>
+<main class="area-page">
   <div class="site-wrap area-head">
     <h1 class="site-h1">In The Area</h1>
     <p class="site-body">Check out the action around The Docks.</p>
@@ -59,9 +60,10 @@
     <svg width="0" height="0" style="position:absolute" aria-hidden="true"><filter id="soft" x="-30%" y="-60%" width="160%" height="220%"><feGaussianBlur stdDeviation="2.2"/></filter></svg>
     <div class="scroll"><div class="crop"><div id="stage"></div></div></div>
     <div class="paths" role="group" aria-label="Travel path"></div>
-    <p class="hint">Press a place and let go to bring it forward. Click again or press Escape to put it back.</p>
+    <p class="hint">Press a place, or the waterfront path, to see what is there. Press away from it or Escape to put it back.</p>
   </section>
 </main>
+<script>window.AREA_PHOTOS = ['arts-centre-1', 'arts-centre-2', 'biidaasige-park-1', 'parliament-slip-1', 'parliament-slip-2', 'sherbourne-common-1', 'the-docks-1', 'the-docks-2', 'the-docks-3', 'waterfront-path-1', 'waterfront-path-2', 'waterfront-path-3'];</script>
 <footer class="footer">
   <div class="footer-in">
     <div class="footer-top">
@@ -105,9 +107,12 @@
 <script src="buttons/key.js"></script>
 <script src="header/header.js"></script>
 <script src="site.js"></script>
+<script src="shared/scroll-hold.js?v=7"></script>
 <script src="map/kernel.js"></script>
 <script src="map/sounds.js"></script>
-<script src="map/focus.js"></script>
-<script src="map/quay-clean.js"></script>
+<script src="map/places.js?v=1"></script>
+<script src="map/cluster.js?v=2"></script>
+<script src="map/focus.js?v=3"></script>
+<script src="map/quay-clean.js?v=3"></script>
 </body>
 </html>

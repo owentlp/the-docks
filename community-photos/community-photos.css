@@ -1,6 +1,13 @@
 /* Join the Community photo stack. Figma node 51:200, 1728 x 800.
    --community-photos-u is one Figma pixel. Every rule stays inside the section. */
 
+/* White space between the sections of the home page: one size, between the landing and the events, the
+   events and the photos, and the photos and the footer. The last one is padding, so it belongs to the
+   section: the held photos and the stop above the footer both include it. */
+:root { --home-gap: clamp(56px, 11vh, 120px); --home-gap: clamp(56px, 11svh, 120px); }
+.runway { margin-bottom: var(--home-gap); }
+.community-photos { margin-top: var(--home-gap); padding-bottom: var(--home-gap); }
+
 .community-photos {
   container: community-photos / inline-size;
   position: relative;
@@ -28,7 +35,7 @@
 
 .community-photos-stack {
   position: relative;
-  height: calc(800 * var(--community-photos-u));
+  height: calc(649 * var(--community-photos-u));   /* 96 above and below the photos. Figma has 160 and 183 */
   touch-action: manipulation;
   outline: none;
   user-select: none;
@@ -40,7 +47,7 @@
 .community-photos-card {
   position: absolute;
   left: calc((520.5 - var(--community-photos-w) / 2) * var(--community-photos-u));
-  top: calc((388.5 - var(--community-photos-h) / 2) * var(--community-photos-u));
+  top: calc((324.5 - var(--community-photos-h) / 2) * var(--community-photos-u));
   width: calc(var(--community-photos-w) * var(--community-photos-u));
   height: calc(var(--community-photos-h) * var(--community-photos-u));
   margin: 0;
@@ -74,7 +81,7 @@
 .community-photos-arrow {
   position: absolute;
   z-index: 12;
-  top: calc(388.5 * var(--community-photos-u) - 20px);
+  top: calc(324.5 * var(--community-photos-u) - 20px);
   display: grid;
   place-items: center;
   width: 40px;
@@ -116,13 +123,13 @@
   color: #000;
 }
 .community-photos-title {
-  top: calc(99 * var(--community-photos-u));
+  top: calc(84 * var(--community-photos-u));
   font-size: calc(64 * var(--community-photos-u));
   line-height: 1.194;
   white-space: nowrap;
 }
 .community-photos-text {
-  top: calc(212 * var(--community-photos-u));
+  top: calc(197 * var(--community-photos-u));
   width: calc(559 * var(--community-photos-u));
   font-size: calc(24 * var(--community-photos-u));
   line-height: 1.25;
@@ -131,7 +138,7 @@
 .community-photos-action {
   position: absolute;
   left: 0;
-  top: calc(425 * var(--community-photos-u) - 36px);
+  top: calc(410 * var(--community-photos-u) - 36px);
   width: calc(559 * var(--community-photos-u));
   display: flex;
   justify-content: center;

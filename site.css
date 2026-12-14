@@ -26,7 +26,7 @@ body {
 .at.pic img { display: block; width: 100%; height: 100%; object-fit: cover; }
 
 /* ---------- footer (Figma 102:269) ---------- */
-.footer { background: #ff562c; color: #fff; }
+.footer { background: #ff562c; color: #fff; box-shadow: 0 40px 0 #ff562c; }   /* the shadow shows only in the bounce at the bottom */
 .footer a { color: inherit; }
 .footer-in {
   max-width: 1728px; margin: 0 auto; box-sizing: border-box;
@@ -61,11 +61,14 @@ body {
 .events { margin: 0 auto; }
 
 /* ---------- vendors ---------- */
-.market { padding: 0 calc(var(--u) * 64); }
+.market { padding: 0; } /* the map runs to both edges of the window */
 .market-frame {
   display: block; width: 100%; border: 0; background: #fff;
   height: clamp(520px, calc(100dvh - 150px), 940px);
 }
+/* phone: the map is held while the page scrolls along the waterfront (market.js) */
+.market.is-journey { height: calc(100vh + var(--journey)); height: calc(100svh + var(--journey)); }
+.is-journey .market-frame { position: sticky; top: 0; height: 100vh; height: 100svh; }
 .rent {
   display: grid; grid-template-columns: 1fr 1fr; gap: calc(var(--u) * 64);
   padding: calc(var(--u) * 96) calc(var(--u) * 64) calc(var(--u) * 140);
@@ -75,14 +78,17 @@ body {
 .planner-frame { display: block; width: 100%; border: 0; height: calc(100dvh - 96px); min-height: 560px; background: #fff; }
 
 /* ---------- in the area ---------- */
-.area-head { padding: calc(var(--u) * 42) calc(var(--u) * 64) 0; }
-.area-head .site-body { margin-top: calc(var(--u) * 36); max-width: calc(var(--u) * 520); }
-.area-map { max-width: 1280px; margin: 0 auto; padding: 24px clamp(16px, 3vw, 40px) calc(var(--u) * 120); }
+/* the page is at least a window tall under the header, so the footer is always off screen at first */
+.area-page { min-height: 100vh; min-height: 100svh; }
+.area-head { padding: calc(var(--u) * 30) calc(var(--u) * 64) 0; }
+.area-head .site-body { margin-top: calc(var(--u) * 16); max-width: calc(var(--u) * 520); }
+/* as wide as the window, or as wide as the window's height allows with the heading and the hint in view */
+.area-map { max-width: max(1360px, calc((100vh - 300px) * 2.41)); margin: 0 auto; padding: 12px clamp(12px, 1.6vw, 28px) calc(var(--u) * 48); }
 .area-map .scroll, .area-map .crop { overflow: visible; }
 .area-map .crop { position: relative; aspect-ratio: 400 / 166; }
 .area-map #stage { position: absolute; left: 0; width: 100%; top: -50.6%; aspect-ratio: 400 / 320; }
 .area-map .paths { display: none; }
-.area-map .hint { text-align: center; color: #83838b; font-size: 13px; line-height: 1.5; margin: 32px 0 0; position: relative; }
+.area-map .hint { text-align: center; color: #83838b; font-size: 13px; line-height: 1.5; margin: 20px 0 0; position: relative; }
 
 /* ---------- contact ---------- */
 .contact-form { display: flex; flex-direction: column; gap: 18px; font-size: 16px; line-height: 20px; }
@@ -135,7 +141,7 @@ body {
   .at.pic img { height: auto; max-height: 70vh; }
   .at.wide { order: -1; }
   .about-big { font-size: 64px !important; padding: 0 20px; }
-  .market, .rent, .area-head, .board, .partners { padding-left: 20px; padding-right: 20px; }
+  .rent, .area-head, .board, .partners { padding-left: 20px; padding-right: 20px; }
   .rent { grid-template-columns: 1fr; padding-top: 40px; padding-bottom: 56px; gap: 28px; }
   .rent-copy { max-width: none; gap: 22px; }
   .area-head { padding-top: 24px; } .area-head .site-body { margin-top: 14px; max-width: none; }

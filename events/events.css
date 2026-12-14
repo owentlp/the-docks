@@ -1,6 +1,6 @@
 /* ==========================================================================
-   Events — "This Month" Silk Wave Section (Final Production Stylesheet)
-   Scoped strictly to .events — affects nothing outside <section class="events">.
+   Events - "This Month" Silk Wave Section (Final Production Stylesheet)
+   Scoped strictly to .events - affects nothing outside <section class="events">.
    Reference: Figma node 126:159 (Queens Quay East · The Docks)
    ========================================================================== */
 
@@ -19,9 +19,8 @@
   --events-card-overhang: 28px;
 
   position: relative;
-  width: 100%;
-  max-width: 1728px;
-  margin: 0 auto;
+  width: 100%;   /* edge to edge, like the header above it */
+  margin: 0;
   height: 100vh;
   height: 100svh;
   min-height: 760px;
@@ -31,10 +30,33 @@
   background: var(--events-bg);
   color: var(--events-ink);
   font-family: var(--events-font-sans);
-  overflow: hidden;
+  overflow-x: clip;   /* only the faint guide circle passes the window edge */
+  overflow-y: visible;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
   text-rendering: optimizeLegibility;
+}
+
+/* Page-held scroll, first time through only (class set by events.js). The section sticks to the
+   window while the spacer after it scrolls past. --events-travel is in hundredths of the window. */
+.events-track { position: relative; }
+.events-track--held .events { position: sticky; top: 0; }
+.events-track--held::after {
+  content: "";
+  display: block;
+  height: calc(var(--events-travel) * 1vh);
+  height: calc(var(--events-travel) * 1svh);
+}
+
+/* fills the window wherever it can be held, held or not, so ending the hold changes nothing */
+@media (min-width: 769px) and (min-height: 620px) {
+  .events {
+    height: 100vh;
+    height: 100lvh;
+    min-height: 0;
+    max-height: none;
+    padding-bottom: calc(100lvh - 100svh);
+  }
 }
 
 .events,
@@ -75,11 +97,126 @@
   max-width: 378px;
 }
 
-.events-controls {
+/* ---------- dotted calendar ---------- */
+.events-cal {
+  --events-cal-cell: 34px;
+  width: 300px;
+  margin-left: 4px;
+}
+.events-cal-head {
   display: flex;
   align-items: center;
-  gap: 10px;
+  gap: 4px;
+  width: calc(var(--events-cal-cell) * 7);
+  margin-bottom: 10px;
 }
+/* 11px: the width from a column's edge to its dot, so type and dots share a left edge */
+.events-cal-title { margin: 0 auto 0 0; padding-left: 11px; font-size: 18px; line-height: 1.2; }
+.events-cal-week,
+.events-cal-days { display: grid; grid-template-columns: repeat(7, var(--events-cal-cell)); }
+.events-cal-week { font-size: 11px; line-height: 20px; text-align: center; color: var(--events-ink-muted); }
+.events-cal-days { grid-auto-rows: 26px; align-content: start; height: 156px; }   /* room for six weeks */
+
+.events-cal-day {
+  appearance: none;
+  display: grid;
+  place-items: center;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: none;
+  outline: none;
+  -webkit-tap-highlight-color: transparent;
+}
+.events-cal-day::before {
+  content: "";
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #d6d6d4;
+  transition: transform 260ms var(--events-ease-out), box-shadow 260ms var(--events-ease-out);
+}
+button.events-cal-day { cursor: pointer; }
+button.events-cal-day::before { width: 12px; height: 12px; background: var(--events-color); }
+/* the event whose card is open: larger, with a ring */
+.events-cal-day[aria-current]::before {
+  transform: scale(1.17);
+  box-shadow: 0 0 0 2px var(--events-bg), 0 0 0 3.5px var(--events-color);
+}
+.events-cal-day:focus-visible::before { box-shadow: 0 0 0 2px var(--events-bg), 0 0 0 4px var(--events-ink); }
+@media (hover: hover) and (pointer: fine) {
+  button.events-cal-day:not([aria-current]):hover::before { transform: translateY(-3px) scale(1.17); }
+}
+
+/* ---------- RSVP and newsletter ---------- */
+.events-signup-line {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+  min-height: 18px;
+  margin: 4px 0 10px;
+  padding-left: 11px;
+  font-size: 14px;
+  line-height: 18px;
+}
+.events-signup-note { margin: 0; }
+.events-signup-cancel {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: none;
+  font: inherit;
+  color: var(--events-ink-muted);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  cursor: pointer;
+}
+.events-signup-buttons { display: flex; gap: 14px; height: 52px; }
+.events-cal .key { --key-surface: #fff; flex: 1; min-width: 0; height: 52px; padding-inline: 0; font-size: 16px; }
+.events-form {
+  display: flex;
+  align-items: center;
+  height: 52px;
+  padding: 0 6px 0 22px;
+  border: 1px solid rgba(0, 0, 0, 0.2);
+  border-radius: 26px;
+  transition: border-color 160ms ease;
+}
+.events-form:focus-within { border-color: var(--events-ink); }
+.events-form-input {
+  flex: 1;
+  min-width: 0;
+  height: 100%;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  outline: none;
+  background: none;
+  font: 400 16px/1.2 var(--events-font-sans);
+  color: var(--events-ink);
+}
+.events-form-input::placeholder { color: var(--events-ink-muted); opacity: 1; }
+.events-form-send {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 38px;
+  height: 38px;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: var(--events-ink);
+  color: #fff;
+  cursor: pointer;
+  transition: transform 120ms var(--events-ease-out);
+}
+.events-form-send:active { transform: scale(0.93); }
+.events-nav-btn:focus-visible,
+.events-form-send:focus-visible,
+.events-signup-cancel:focus-visible { outline: 1.5px solid var(--events-ink); outline-offset: 3px; }
+.events [hidden] { display: none; }
 
 .events-nav-btn {
   appearance: none;
@@ -88,8 +225,8 @@
   width: 36px;
   height: 36px;
   border-radius: 50%;
-  border: 1px solid rgba(0, 0, 0, 0.14);
-  background: #ffffff;
+  border: 0;
+  background: none;
   color: var(--events-ink);
   display: grid;
   place-items: center;
@@ -98,14 +235,12 @@
   user-select: none;
   transition:
     transform 120ms var(--events-ease-out),
-    background-color 160ms ease,
-    border-color 160ms ease;
+    background-color 160ms ease;
 }
 
 @media (hover: hover) and (pointer: fine) {
   .events-nav-btn:hover:not(:disabled) {
     background: #f5f5f4;
-    border-color: rgba(0, 0, 0, 0.28);
   }
 }
 
@@ -118,23 +253,22 @@
   cursor: default;
 }
 
+/* read out by screen readers, the calendar shows it to everyone else */
 .events-counter {
-  font-size: 13px;
-  font-variant-numeric: tabular-nums;
-  color: var(--events-ink-muted);
-  margin-left: 4px;
-  user-select: none;
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
 }
 
 /* Right Column: isolated Silk Wave semicircle stage */
 .events-right {
   position: relative;
   height: 100%;
-  overflow: hidden;
-  overscroll-behavior: contain;
-  cursor: ns-resize;
   -webkit-tap-highlight-color: transparent;
-  touch-action: pan-x;
+  touch-action: pan-y pinch-zoom;
 }
 
 .events-month {
@@ -155,7 +289,6 @@
   position: relative;
   width: 100%;
   height: 100%;
-  overflow: hidden;
 }
 
 .events-arc-guide {
@@ -212,6 +345,26 @@
   .events-item:not(.events-item--active):hover .events-bubble {
     box-shadow: 0 14px 30px -8px rgba(0, 0, 0, 0.3);
   }
+}
+
+/* The lift itself is in events.js. This keeps the pointer on a bubble that has risen away from it. */
+.events-item--lifted .events-bubble::after {
+  content: "";
+  position: absolute;
+  inset: 0 0 -20px;
+  border-radius: 50px;
+}
+
+.events-item--lifted .events-card-shell::after {
+  content: "";
+  position: absolute;
+  inset: 100% 0 -12px;
+}
+
+.events-bubble:focus { outline: none; }
+.events-bubble:focus-visible {
+  outline: 2px solid var(--events-ink);
+  outline-offset: 3px;
 }
 
 /* Collapsed Event Label beside inactive date bubbles */
@@ -406,17 +559,27 @@
     --events-badge-size: 68px;
     --events-card-overhang: 18px;
 
+    display: flex;
+    flex-direction: column;
     height: auto;
-    min-height: 100svh;
+    min-height: 0;
     max-height: none;
-    grid-template-columns: 1fr;
-    grid-template-rows: auto 1fr;
   }
 
-  .events-left {
-    padding: 36px 20px 18px 20px;
-    gap: 18px;
+  /* heading, then the cards, then the calendar */
+  .events-left { display: contents; }
+  .events-intro { padding: 36px 20px 0; }
+  .events-right { order: 1; }
+  .events-cal {
+    --events-cal-cell: calc((100vw - 40px) / 7);
+    order: 2;
+    width: auto;
+    margin: 0 20px;
+    padding: 12px 0 56px;
   }
+  .events-cal-title,
+  .events-signup-line { padding-left: 0; }
+  .events-cal-days { grid-auto-rows: 34px; height: 204px; }
 
   .events-heading {
     font-size: 40px;
@@ -434,11 +597,11 @@
   }
 
   .events-right {
-    height: 64svh;
-    min-height: 500px;
+    height: calc(100svh - 128px);
+    min-height: 480px;
     max-height: 640px;
-    cursor: grab;
   }
+
 
   .events-month {
     top: 12px;
