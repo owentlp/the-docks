@@ -68,7 +68,7 @@
 :root{color-scheme:light;--ink:#000;--g2:#d6d6da;--g3:#ebebeb;--mid:#666664;--edge:rgb(0 0 0 / .14);--accent:#e9611c;
  --food:#f85d38;--goods:#fcc653;--community:#3632ae;--wc:#15125f;--green:#23791b;
  --deck:#cccccc; /* hover: the raft decks of the section under the pointer turn this grey (80 percent) */
- --io:cubic-bezier(.37,0,.63,1); /* the one ease in and out used by every motion (same curve as ease() in the script) */
+ --io:cubic-bezier(.25,.1,.25,1); /* the one ease used by every motion: a soft start that answers at once, a long gentle landing (same curve as ease() in the script) */
  --font:"PP Neue Montreal","Helvetica Neue",Helvetica,Arial,sans-serif}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 *{box-sizing:border-box;min-width:0}
@@ -91,14 +91,15 @@ button:focus-visible{outline:1.5px solid #111;outline-offset:2px}
 @media(hover:hover){.lifted .stall:hover:not(.hl) [stroke="#83838b"]{stroke-width:calc(var(--lw,1.4)*1.5);stroke:#55555d}
  body[data-state="3"] .pin:hover,.pin.hv{scale:1.4;z-index:6;transition-duration:.35s,.35s,.15s}}
 .lifted .stall{cursor:pointer}
-/* layers of one section: .greyL its grey copy, .lifted its colour copy (two svgs: .c1 on top has grey decks and fades in on hover) */
-.lifted,.greyL,#foot{position:absolute;left:0;top:0;pointer-events:none}
-.lifted,.greyL{opacity:.01}#foot{opacity:0} /* .01: hidden to the eye, but kept drawn on the GPU so a fade never waits for it */
+/* layers of one section: .greyL its grey copy, .lifted its colour copy (svgs: .c0 as drawn; .c1 on top has grey decks and
+   fades in on hover; .c2 on top carries the line weight of the lifted size and cross-fades with .c0 while the section rises) */
+.lifted,.greyL{position:absolute;left:0;top:0;pointer-events:none}
+.lifted,.greyL{opacity:.01} /* .01: hidden to the eye, but kept drawn on the GPU so a fade never waits for it */
 .lifted svg{position:absolute;left:0;top:0;display:block}
-.lifted .c1{opacity:.01}.lifted .c1 .dk{fill:var(--deck)}
+.lifted .c1{opacity:.01}.lifted .c1 .dk{fill:var(--deck)}.lifted .c2{opacity:0}
 /* the layers that fade or move stay on their own GPU layers all the time: promoting one at the start of a motion and
    dropping it at the end would redraw it each time (measured: frames of 60 to 120 ms) */
-#axo,.greyL,#foot,.lifted .c1{will-change:opacity}.lifted{will-change:transform}
+#axo,.greyL,.lifted .c0,.lifted .c1,.lifted .c2{will-change:opacity}.lifted{will-change:transform}
 #pins{position:absolute;inset:0;pointer-events:none;will-change:transform} /* own layer: a bubble's colour change repaints only the bubbles */
 /* number bubbles: flex centres the numeral box; text-box trims that box to the cap height and baseline, so the digits
    (not the font's ascent and descent) sit in the optical middle; lining tabular numerals keep 1 and 8 alike */
@@ -344,8 +345,22 @@ body:not([data-state="3"]) .s3{display:none}
 const D = {"W":3541,"H":2004,"proj":{"OX":1929.89,"OY":1069.96,"S":15.58},"colours":{"food":"#f85d38","goods":"#fcc653","community":"#3632ae","washrooms":"#15125f","storage and power":"#ffffff","storage line":"#8a8a90","gangways and water taxi":"#23791b"},"sections":{"Eat and drink":["Coffee and tea","Bakery","Hot food","Sweets"],"Fresh food":["Produce","Fish and seafood","Butcher","Honey and maple"],"Goods":["Ceramics","Soap and candles","Art and prints","Plants and flowers","Jewellery","Bags and hats","Gifts"],"Community":["Community"]},"vendors":[{"n":1,"id":"v1","name":"Mooring Coffee","group":"food","section":"Eat and drink","sub":"Coffee and tea","place":"A1 W north","raft":"A1","area":"main","kind":"box","top":[1967.8,1179.5],"bbox":[1921.0,1156.1,2027.8,1244.5],"hours":[["Wed, Thu","7:30 to 17:00"],["Fri, Sat","7:30 to 22:00"],["Sun","8:00 to 17:00"]],"about":"Espresso and batch brew from a small Toronto roaster: the first cup on the water.","know":"Opens earliest. Bring your own cup for 25 cents off."},{"n":2,"id":"v2","name":"Greenbelt Greens","group":"food","section":"Fresh food","sub":"Produce","place":"A1 E north","raft":"A1","area":"main","kind":"box","top":[2074.2,1232.7],"bbox":[2014.2,1202.7,2121.0,1291.1],"hours":[["Wed, Thu","9:00 to 18:00"],["Fri, Sat","9:00 to 19:00"],["Sun","9:00 to 16:00"]],"about":"Salad greens, herbs and whatever the Greenbelt farms cut that morning.","know":"Best picks before noon."},{"n":3,"id":"v3","name":"Quayside Crumb","group":"food","section":"Eat and drink","sub":"Bakery","place":"A1 E south","raft":"A1","area":"main","kind":"box","top":[2006.3,1266.6],"bbox":[1946.3,1236.6,2053.2,1325.0],"hours":[["Wed, Thu","8:00 to 15:00"],["Fri, Sat","8:00 to 15:00, 18:00 to 22:00"],["Sun","8:00 to 14:00"]],"about":"Croissants, morning buns and seeded loaves baked overnight.","know":"Often sold out by 13:00 on Saturdays."},{"n":4,"id":"v4","name":"Root & Stem","group":"food","section":"Fresh food","sub":"Produce","place":"B1 W north","raft":"B1","area":"main","kind":"box","top":[1811.3,1257.7],"bbox":[1764.5,1234.3,1871.4,1322.7],"hours":[["Wed, Thu","9:00 to 18:00"],["Fri, Sat","9:00 to 19:00"],["Sun","9:00 to 16:00"]],"about":"Root vegetables, onions and garlic, heirloom tomatoes in season.","know":"Bulk boxes on Sundays."},{"n":5,"id":"v5","name":"Two Farms Butcher","group":"food","section":"Fresh food","sub":"Butcher","place":"B1 W south","raft":"B1","area":"main","kind":"box","top":[1743.5,1291.7],"bbox":[1696.7,1268.2,1803.5,1356.6],"hours":[["Wed, Thu","9:00 to 17:00"],["Fri, Sat","9:00 to 18:00"],["Sun","9:00 to 15:00"]],"about":"Pasture raised beef and pork from two Grey County farms.","know":"Cooler bags at the counter; vacuum packing on request."},{"n":6,"id":"v6","name":"Barnside Poultry","group":"food","section":"Fresh food","sub":"Butcher","place":"B1 E north","raft":"B1","area":"main","kind":"box","top":[1917.8,1310.9],"bbox":[1857.7,1280.9,1964.6,1369.3],"hours":[["Wed, Thu","9:00 to 17:00"],["Fri, Sat","9:00 to 18:00"],["Sun","9:00 to 15:00"]],"about":"Whole chickens, eggs and house sausages.","know":"Order whole birds by Thursday for the weekend."},{"n":7,"id":"v7","name":"Balcony Jungle","group":"goods","section":"Goods","sub":"Plants and flowers","place":"B1 E south","raft":"B1","area":"main","kind":"box","top":[1849.9,1344.9],"bbox":[1789.9,1314.8,1896.7,1403.2],"hours":[["Wed, Thu","9:00 to 18:00"],["Fri, Sat","9:00 to 20:00"],["Sun","9:00 to 17:00"]],"about":"Houseplants and herbs sized for a condo balcony.","know":"Free repotting with any pot."},{"n":8,"id":"v8","name":"Net & Scale","group":"food","section":"Fresh food","sub":"Fish and seafood","place":"C1 W north","raft":"C1","area":"main","kind":"box","top":[1654.9,1335.9],"bbox":[1608.1,1312.5,1715.0,1400.9],"hours":[["Wed, Thu","9:00 to 17:00"],["Fri, Sat","9:00 to 19:00"],["Sun","9:00 to 15:00"]],"about":"Lake fish and Atlantic seafood on ice.","know":"Filleting while you wait."},{"n":9,"id":"v9","name":"Smoke & Pickerel","group":"food","section":"Fresh food","sub":"Fish and seafood","place":"C1 W south","raft":"C1","area":"main","kind":"box","top":[1587.0,1369.9],"bbox":[1540.2,1346.5,1647.1,1434.8],"hours":[["Wed, Thu","9:00 to 17:00"],["Fri, Sat","9:00 to 19:00"],["Sun","9:00 to 15:00"]],"about":"Hot and cold smoked fish, dips and pickled herring.","know":"Ask for a taste at the counter."},{"n":10,"id":"v10","name":"Lake Catch Fishmonger","group":"food","section":"Fresh food","sub":"Fish and seafood","place":"C1 boat","raft":"C1","area":"boat","kind":"boat","top":[1565.8,1440.0],"bbox":[1499.7,1407.0,1631.9,1509.8],"hours":[["Wed to Sat","7:00 to 14:00, or until sold out"],["Sun","7:00 to 12:00"]],"about":"A working fish boat moored off raft C1, selling the morning catch from the deck.","know":"Whitefish and perch most days, while it lasts."},{"n":11,"id":"v11","name":"Nori Dock","group":"food","section":"Eat and drink","sub":"Hot food","place":"A2 W north","raft":"A2","area":"main","kind":"box","top":[2124.2,1257.7],"bbox":[2077.4,1234.3,2184.3,1322.7],"hours":[["Wed, Thu","11:30 to 20:00"],["Fri, Sat","11:30 to 22:00"],["Sun","11:30 to 19:00"]],"about":"Hand rolls and rice bowls.","know":"Vegan rolls every day."},{"n":12,"id":"v12","name":"Long Pier Noodles","group":"food","section":"Eat and drink","sub":"Hot food","place":"A2 W south","raft":"A2","area":"main","kind":"box","top":[2056.4,1291.7],"bbox":[2009.5,1268.2,2116.4,1356.6],"hours":[["Wed, Thu","11:30 to 20:00"],["Fri, Sat","11:30 to 22:00"],["Sun","11:30 to 19:00"]],"about":"Hand pulled noodles in broth or wok fried.","know":"Shortest line before 12:00."},{"n":13,"id":"v13","name":"Knot & Canvas","group":"goods","section":"Goods","sub":"Bags and hats","place":"A2 E north","raft":"A2","area":"main","kind":"box","top":[2230.7,1310.9],"bbox":[2170.6,1280.9,2277.5,1369.3],"hours":[["Wed, Thu","11:00 to 19:00"],["Fri, Sat","11:00 to 22:00"],["Sun","11:00 to 18:00"]],"about":"Waxed canvas totes and rope hats, made in Toronto.","know":"Free repairs on anything they made."},{"n":14,"id":"v14","name":"Orchard Row","group":"food","section":"Fresh food","sub":"Produce","place":"A2 E south","raft":"A2","area":"main","kind":"box","top":[2162.8,1344.9],"bbox":[2102.8,1314.8,2209.6,1403.2],"hours":[["Wed, Thu","9:00 to 18:00"],["Fri, Sat","9:00 to 19:00"],["Sun","9:00 to 16:00"]],"about":"Ontario apples, pears, stone fruit and fresh cider.","know":"Hot cider by the cup at night markets."},{"n":15,"id":"v15","name":"Driftwood Cafe","group":"food","section":"Eat and drink","sub":"Coffee and tea","place":"A3 W north","raft":"A3","area":"main","kind":"box","top":[2280.7,1335.9],"bbox":[2233.8,1312.5,2340.7,1400.9],"hours":[["Wed, Thu","7:30 to 17:00"],["Fri, Sat","7:30 to 22:00"],["Sun","8:00 to 17:00"]],"about":"Pour over, iced tea and a slice of something.","know":"Tables on the A3 deck."},{"n":16,"id":"v16","name":"Buoy Burger","group":"food","section":"Eat and drink","sub":"Hot food","place":"A3 W south","raft":"A3","area":"main","kind":"box","top":[2212.8,1369.9],"bbox":[2166.0,1346.5,2272.8,1434.8],"hours":[["Wed, Thu","11:30 to 20:00"],["Fri, Sat","11:30 to 22:00"],["Sun","11:30 to 19:00"]],"about":"Smash burgers and a plant based patty.","know":"Kids' meal under $9."},{"n":17,"id":"v17","name":"Pier Pie Pizza","group":"food","section":"Eat and drink","sub":"Hot food","place":"B3 W north","raft":"B3","area":"main","kind":"box","top":[2124.2,1414.2],"bbox":[2077.4,1390.8,2184.3,1479.1],"hours":[["Wed, Thu","11:30 to 20:00"],["Fri, Sat","11:30 to 22:00"],["Sun","11:30 to 19:00"]],"about":"Wood fired pizza from a box oven.","know":"Slices until 15:00, whole pies after."},{"n":18,"id":"v18","name":"Hen & Harbour","group":"food","section":"Eat and drink","sub":"Hot food","place":"B3 W south","raft":"B3","area":"main","kind":"box","top":[2056.4,1448.1],"bbox":[2009.5,1424.7,2116.4,1513.0],"hours":[["Wed, Thu","11:30 to 20:00"],["Fri, Sat","11:30 to 22:00"],["Sun","11:30 to 19:00"]],"about":"Fried chicken sandwiches and rice bowls.","know":"Gluten free batter on request."},{"n":19,"id":"v19","name":"The Battered Anchor","group":"food","section":"Eat and drink","sub":"Hot food","place":"C3 W north","raft":"C3","area":"main","kind":"box","top":[1967.8,1492.4],"bbox":[1921.0,1469.0,2027.8,1557.3],"hours":[["Wed, Thu","11:30 to 20:00"],["Fri, Sat","11:30 to 22:00"],["Sun","11:30 to 19:00"]],"about":"Fish and chips made with the lake catch from the fish boat at C1.","know":"Halibut on weekends."},{"n":20,"id":"v20","name":"Neighbour Table","group":"community","section":"Community","sub":"Community","place":"C3 W south","raft":"C3","area":"main","kind":"box","top":[1899.9,1526.3],"bbox":[1853.1,1502.9,1960.0,1591.3],"hours":[["Thu","12:00 to 18:00"],["Fri, Sat","12:00 to 21:00"],["Sun","10:00 to 17:00"]],"about":"A community kitchen table hosted by a different local group each week, with free tastings.","know":"See the board for this week's host."},{"n":21,"id":"v21","name":"Gravy Boat Poutine","group":"food","section":"Eat and drink","sub":"Hot food","place":"C3 E north","raft":"C3","area":"main","kind":"box","top":[2074.2,1545.6],"bbox":[2014.2,1515.6,2121.0,1603.9],"hours":[["Wed, Thu","11:30 to 20:00"],["Fri, Sat","11:30 to 22:00"],["Sun","11:30 to 19:00"]],"about":"Poutine with a dozen toppings.","know":"Late poutine special on night markets."},{"n":22,"id":"v22","name":"Little Dock","group":"community","section":"Community","sub":"Community","place":"A5 W north","raft":"A5","area":"main","kind":"box","top":[2593.5,1492.4],"bbox":[2533.5,1462.3,2640.4,1550.7],"hours":[["Wed to Fri","10:00 to 16:00"],["Sat, Sun","9:30 to 17:00"]],"about":"Free play corner and story time for small kids.","know":"Story time Saturday and Sunday at 10:30."},{"n":23,"id":"v23","name":"Lakeshore Press","group":"food","section":"Eat and drink","sub":"Coffee and tea","place":"A5 E north","raft":"A5","area":"main","kind":"tent","top":[2693.6,1524.7],"bbox":[2643.1,1499.5,2744.0,1602.6],"hours":[["Wed, Thu","7:30 to 17:00"],["Fri, Sat","7:30 to 22:00"],["Sun","8:00 to 17:00"]],"about":"Cold press juice and espresso from a tent beside the square.","know":"Juice of the week on the board."},{"n":24,"id":"v24","name":"East Quay Goods","group":"goods","section":"Goods","sub":"Gifts","place":"A5 E south","raft":"A5","area":"main","kind":"box","top":[2632.1,1579.5],"bbox":[2572.1,1549.5,2678.9,1637.9],"hours":[["Wed, Thu","11:00 to 19:00"],["Fri, Sat","11:00 to 22:00"],["Sun","11:00 to 18:00"]],"about":"The market's own shop: maps, tote bags and local gifts.","know":"Lost and found and market information here too."},{"n":25,"id":"v25","name":"Slip & Glaze","group":"goods","section":"Goods","sub":"Ceramics","place":"A6 W north","raft":"A6","area":"main","kind":"box","top":[2750.0,1570.6],"bbox":[2703.2,1547.2,2810.0,1635.6],"hours":[["Wed, Thu","11:00 to 19:00"],["Fri, Sat","11:00 to 22:00"],["Sun","11:00 to 18:00"]],"about":"Wheel thrown mugs and bowls.","know":"Seconds shelf at the back."},{"n":26,"id":"v26","name":"Lather Lake Soap Co.","group":"goods","section":"Goods","sub":"Soap and candles","place":"A6 W south","raft":"A6","area":"main","kind":"box","top":[2682.1,1604.5],"bbox":[2635.3,1581.1,2742.2,1669.5],"hours":[["Wed, Thu","11:00 to 19:00"],["Fri, Sat","11:00 to 22:00"],["Sun","11:00 to 18:00"]],"about":"Cold process soaps and shampoo bars.","know":"Bring a tin for refills."},{"n":27,"id":"v27","name":"Slipway Sourdough","group":"food","section":"Eat and drink","sub":"Bakery","place":"A6 E north","raft":"A6","area":"main","kind":"box","top":[2856.4,1623.8],"bbox":[2796.4,1593.8,2903.2,1682.2],"hours":[["Wed, Thu","8:00 to 15:00"],["Fri, Sat","8:00 to 15:00, 18:00 to 22:00"],["Sun","8:00 to 14:00"]],"about":"Long ferment sourdough and focaccia.","know":"Loaves sliced on request."},{"n":28,"id":"v28","name":"Easel East","group":"goods","section":"Goods","sub":"Art and prints","place":"A6 E south","raft":"A6","area":"main","kind":"box","top":[2788.5,1657.7],"bbox":[2728.5,1627.7,2835.4,1716.1],"hours":[["Wed, Thu","11:00 to 19:00"],["Fri, Sat","11:00 to 22:00"],["Sun","11:00 to 18:00"]],"about":"Prints and small originals of the waterfront.","know":"Framing orders ready in a week."},{"n":29,"id":"v29","name":"Kiln Dock Ceramics","group":"goods","section":"Goods","sub":"Ceramics","place":"B6 W north","raft":"B6","area":"main","kind":"box","top":[2593.5,1648.8],"bbox":[2546.7,1625.4,2653.6,1713.8],"hours":[["Wed, Thu","11:00 to 19:00"],["Fri, Sat","11:00 to 22:00"],["Sun","11:00 to 18:00"]],"about":"Planters and vases, with a small kiln on the raft.","know":"Kiln demo Sundays at 14:00."},{"n":30,"id":"v30","name":"Tidewash Soapworks","group":"goods","section":"Goods","sub":"Soap and candles","place":"B6 W south","raft":"B6","area":"main","kind":"box","top":[2525.7,1682.7],"bbox":[2478.9,1659.3,2585.7,1747.7],"hours":[["Wed, Thu","11:00 to 19:00"],["Fri, Sat","11:00 to 22:00"],["Sun","11:00 to 18:00"]],"about":"Hand soaps and candles scented with Ontario plants.","know":"Gift boxes made up while you wait."},{"n":31,"id":"v31","name":"Beach Glass Jewellery","group":"goods","section":"Goods","sub":"Jewellery","place":"B6 E north","raft":"B6","area":"main","kind":"tent","top":[2693.6,1681.2],"bbox":[2643.1,1655.9,2744.0,1759.0],"hours":[["Wed, Thu","11:00 to 19:00"],["Fri, Sat","11:00 to 22:00"],["Sun","11:00 to 18:00"]],"about":"Jewellery set with lake glass found along the shore.","know":"Custom pieces in two weeks."},{"n":32,"id":"v32","name":"Rooftop Hive Honey","group":"food","section":"Fresh food","sub":"Honey and maple","place":"B6 E south","raft":"B6","area":"main","kind":"tent","top":[2625.7,1715.1],"bbox":[2575.2,1689.9,2676.2,1792.9],"hours":[["Wed, Thu","10:00 to 18:00"],["Fri, Sat","10:00 to 22:00"],["Sun","10:00 to 17:00"]],"about":"Honey from city rooftop hives, labelled by neighbourhood.","know":"Free tasting flight."},{"n":33,"id":"v33","name":"Low Tide Tea Bar","group":"food","section":"Eat and drink","sub":"Coffee and tea","place":"A7 W north","raft":"A7","area":"main","kind":"box","top":[2906.4,1648.8],"bbox":[2859.6,1625.4,2966.5,1713.8],"hours":[["Wed, Thu","7:30 to 17:00"],["Fri, Sat","7:30 to 22:00"],["Sun","8:00 to 17:00"]],"about":"Loose leaf tea, iced tea and matcha.","know":"Refill your tin at a lower price."},{"n":34,"id":"v34","name":"Made on the Lake","group":"goods","section":"Goods","sub":"Gifts","place":"A7 W south","raft":"A7","area":"main","kind":"box","top":[2838.6,1682.7],"bbox":[2791.7,1659.3,2898.6,1747.7],"hours":[["Wed, Thu","11:00 to 19:00"],["Fri, Sat","11:00 to 22:00"],["Sun","11:00 to 18:00"]],"about":"Gifts from twenty small makers around the lake.","know":"Maker of the month at the front."},{"n":35,"id":"v35","name":"Student Stall","group":"community","section":"Community","sub":"Community","place":"A7 E north","raft":"A7","area":"main","kind":"box","top":[3012.8,1702.0],"bbox":[2952.8,1672.0,3059.7,1760.4],"hours":[["Thu","12:00 to 18:00"],["Fri, Sat","12:00 to 21:00"],["Sun","10:00 to 17:00"]],"about":"A rotating stall for student makers and designers.","know":"A new school each month."},{"n":36,"id":"v36","name":"Swap Shelf","group":"community","section":"Community","sub":"Community","place":"A7 E south","raft":"A7","area":"main","kind":"tent","top":[2938.6,1715.1],"bbox":[2888.1,1689.9,2989.0,1792.9],"hours":[["Wed to Sun","Open all market hours, self serve"]],"about":"Bring a book or a toy, take one home.","know":"Free, always."},{"n":37,"id":"v37","name":"Suds & Cedar","group":"goods","section":"Goods","sub":"Soap and candles","place":"B7 W north","raft":"B7","area":"main","kind":"box","top":[2750.0,1727.0],"bbox":[2703.2,1703.6,2810.0,1792.0],"hours":[["Wed, Thu","11:00 to 19:00"],["Fri, Sat","11:00 to 22:00"],["Sun","11:00 to 18:00"]],"about":"Candles and bath goods that smell like a cottage.","know":"Candle wick trimming is free."},{"n":38,"id":"v38","name":"Silver Shoal","group":"goods","section":"Goods","sub":"Jewellery","place":"B7 W south","raft":"B7","area":"main","kind":"box","top":[2682.1,1761.0],"bbox":[2635.3,1737.5,2742.2,1825.9],"hours":[["Wed, Thu","11:00 to 19:00"],["Fri, Sat","11:00 to 22:00"],["Sun","11:00 to 18:00"]],"about":"Silver rings and chains, made on site.","know":"Ring sizing while you wait."},{"n":39,"id":"v39","name":"Sugar Bush Maple","group":"food","section":"Fresh food","sub":"Honey and maple","place":"B7 E north","raft":"B7","area":"main","kind":"cart","top":[2853.9,1781.8],"bbox":[2829.6,1769.7,2878.1,1826.0],"hours":[["Wed, Thu","10:00 to 18:00"],["Fri, Sat","10:00 to 22:00"],["Sun","10:00 to 17:00"]],"about":"Maple syrup, maple butter and taffy from a cart.","know":"Maple taffy on ice at night markets."},{"n":40,"id":"v40","name":"Bee Line Apiary","group":"food","section":"Fresh food","sub":"Honey and maple","place":"C7 W north","raft":"C7","area":"main","kind":"box","top":[2593.5,1805.2],"bbox":[2546.7,1781.8,2653.6,1870.2],"hours":[["Wed, Thu","10:00 to 18:00"],["Fri, Sat","10:00 to 22:00"],["Sun","10:00 to 17:00"]],"about":"Raw honey, comb and beeswax wraps.","know":"Ask to see the observation hive."},{"n":41,"id":"v41","name":"Tap & Tin","group":"food","section":"Fresh food","sub":"Honey and maple","place":"C7 W south","raft":"C7","area":"main","kind":"box","top":[2525.7,1839.2],"bbox":[2478.9,1815.8,2585.7,1904.2],"hours":[["Wed, Thu","10:00 to 18:00"],["Fri, Sat","10:00 to 22:00"],["Sun","10:00 to 17:00"]],"about":"Maple and honey sodas on tap, or canned to go.","know":"Bring a growler for a fill."},{"n":42,"id":"v42","name":"Cold Water Shellfish","group":"food","section":"Fresh food","sub":"Fish and seafood","place":"C7 boat","raft":"C7","area":"boat","kind":"boat","top":[2504.4,1909.4],"bbox":[2438.3,1876.3,2570.5,1979.1],"hours":[["Wed, Thu","11:00 to 19:00"],["Fri, Sat","11:00 to 22:00, oyster bar from 17:00"],["Sun","11:00 to 18:00"]],"about":"Oysters and mussels from a shellfish boat moored off raft C7.","know":"Oyster bar on Friday and Saturday nights."},{"n":43,"id":"v43","name":"Fix-It Float","group":"community","section":"Community","sub":"Community","place":"A8 W north","raft":"A8","area":"main","kind":"box","top":[3062.8,1727.0],"bbox":[3016.0,1703.6,3122.9,1792.0],"hours":[["Thu","12:00 to 18:00"],["Fri, Sat","12:00 to 21:00"],["Sun","10:00 to 17:00"]],"about":"Volunteer repair cafe for bikes, lamps, zips and small electronics.","know":"Free; donations welcome."},{"n":44,"id":"v44","name":"Harbour Light Photo","group":"goods","section":"Goods","sub":"Art and prints","place":"A8 W south","raft":"A8","area":"main","kind":"box","top":[2995.0,1761.0],"bbox":[2948.2,1737.5,3055.0,1825.9],"hours":[["Wed, Thu","11:00 to 19:00"],["Fri, Sat","11:00 to 22:00"],["Sun","11:00 to 18:00"]],"about":"Photo prints of the harbour and quick portraits on the deck.","know":"Portraits printed in ten minutes."},{"n":45,"id":"v45","name":"Foghorn Roasters","group":"food","section":"Eat and drink","sub":"Coffee and tea","place":"Stop 1 west raft W north","raft":"stop1-west","area":"stop","kind":"box","top":[764.8,578.0],"bbox":[717.9,554.6,824.8,643.0],"hours":[["Wed, Thu","7:30 to 17:00"],["Fri, Sat","7:30 to 22:00"],["Sun","8:00 to 17:00"]],"about":"A small batch roaster at Stop 1.","know":"Beans roasted on Tuesdays, sold Wednesday on."},{"n":46,"id":"v46","name":"Butter & Buoy","group":"food","section":"Eat and drink","sub":"Bakery","place":"Stop 1 west raft W south","raft":"stop1-west","area":"stop","kind":"box","top":[696.9,611.9],"bbox":[650.1,588.5,756.9,676.9],"hours":[["Wed, Thu","8:00 to 15:00"],["Fri, Sat","8:00 to 15:00, 18:00 to 22:00"],["Sun","8:00 to 14:00"]],"about":"Butter tarts, scones and hand pies.","know":"Runny or firm butter tarts, your call."},{"n":47,"id":"v47","name":"Print Pier","group":"goods","section":"Goods","sub":"Art and prints","place":"Stop 1 middle raft E north","raft":"stop1-middle","area":"stop","kind":"box","top":[1027.6,709.4],"bbox":[967.6,679.4,1074.4,767.8],"hours":[["Wed, Thu","11:00 to 19:00"],["Fri, Sat","11:00 to 22:00"],["Sun","11:00 to 18:00"]],"about":"Riso prints and zines from a small press.","know":"Print your own card on Saturdays."},{"n":48,"id":"v48","name":"Pop-Up Berth","group":"community","section":"Community","sub":"Community","place":"Stop 1 middle raft E south","raft":"stop1-middle","area":"stop","kind":"box","top":[959.8,743.4],"bbox":[899.7,713.3,1006.6,801.7],"hours":[["Thu","12:00 to 18:00"],["Fri, Sat","12:00 to 21:00"],["Sun","10:00 to 17:00"]],"about":"A bookable stall for pop-ups and non profits.","know":"Book a day through the market office at stall 24."},{"n":49,"id":"v49","name":"Portside Tacos","group":"food","section":"Eat and drink","sub":"Hot food","place":"Stop 1 east raft W north","raft":"stop1-east","area":"stop","kind":"box","top":[1077.6,734.4],"bbox":[1030.8,711.0,1137.7,799.4],"hours":[["Wed, Thu","11:30 to 20:00"],["Fri, Sat","11:30 to 22:00"],["Sun","11:30 to 19:00"]],"about":"Tacos and aguas frescas.","know":"Vegetarian tacos every day."},{"n":50,"id":"v50","name":"Berry Slip","group":"food","section":"Fresh food","sub":"Produce","place":"Stop 1 east raft W south","raft":"stop1-east","area":"stop","kind":"box","top":[1009.8,768.4],"bbox":[963.0,745.0,1069.8,833.3],"hours":[["Wed, Thu","9:00 to 18:00"],["Fri, Sat","9:00 to 19:00"],["Sun","9:00 to 16:00"]],"about":"Ontario berries in season, and jam the rest of the time.","know":"Pick your own box sizes."},{"n":51,"id":"v51","name":"First Ferry Cold Brew","group":"food","section":"Eat and drink","sub":"Coffee and tea","place":"Stop 2 W north","raft":"stop2","area":"stop","kind":"box","top":[180.9,286.0],"bbox":[134.1,262.6,240.9,351.0],"hours":[["Wed, Thu","7:30 to 17:00"],["Fri, Sat","7:30 to 22:00"],["Sun","8:00 to 17:00"]],"about":"Cold brew on tap for the water taxi crowd.","know":"Nitro on weekends."},{"n":52,"id":"v52","name":"Stem & Stern","group":"goods","section":"Goods","sub":"Plants and flowers","place":"Stop 2 W south","raft":"stop2","area":"stop","kind":"box","top":[113.0,320.0],"bbox":[66.2,296.6,173.1,384.9],"hours":[["Wed, Thu","9:00 to 18:00"],["Fri, Sat","9:00 to 20:00"],["Sun","9:00 to 17:00"]],"about":"Cut flowers and bouquets.","know":"Bouquets wrapped for the walk home."},{"n":53,"id":"v53","name":"Cold Front Gelato","group":"food","section":"Eat and drink","sub":"Sweets","place":"Stop 2 E north","raft":"stop2","area":"stop","kind":"box","top":[287.3,339.2],"bbox":[227.3,309.2,334.1,397.6],"hours":[["Wed, Thu","12:00 to 20:00"],["Fri, Sat","12:00 to 22:00"],["Sun","12:00 to 20:00"]],"about":"Gelato and sorbet made daily.","know":"Dairy free sorbets always on."},{"n":54,"id":"v54","name":"Sunline","group":"goods","section":"Goods","sub":"Bags and hats","place":"Stop 2 E south","raft":"stop2","area":"stop","kind":"box","top":[219.4,373.2],"bbox":[159.4,343.2,266.3,431.5],"hours":[["Wed, Thu","11:00 to 19:00"],["Fri, Sat","11:00 to 22:00"],["Sun","11:00 to 18:00"]],"about":"Sun hats and beach bags.","know":"Hat fitting at the mirror."}],"season":"Peak season: Victoria Day weekend to mid October, Wednesday to Sunday. Night markets Friday and Saturday until 22:00.","rafts":{"stop2":{"cluster":"stop-2","kind":"G","world":[-148.0,-21.4,-135.6,-9.0],"bbox":[63.7,261.3,336.9,440.9],"c":[200.3,364.5]},"stop1-west":{"cluster":"stop-1","kind":"F","world":[-95.0,-21.4,-82.6,-9.0],"bbox":[647.5,553.2,920.8,732.9],"c":[784.1,656.5]},"stop1-middle":{"cluster":"stop-1","kind":"G","world":[-80.8,-21.4,-68.4,-9.0],"bbox":[804.0,631.4,1077.2,811.1],"c":[940.6,734.7]},"stop1-east":{"cluster":"stop-1","kind":"F","world":[-66.6,-21.4,-54.2,-9.0],"bbox":[960.4,709.6,1233.6,889.3],"c":[1097.0,812.9]},"A0":{"cluster":"main-market","kind":"SV","world":[0.0,-21.4,12.4,-9.0],"bbox":[1694.1,1076.5,1967.3,1256.1],"c":[1830.7,1179.7]},"A1":{"cluster":"main-market","kind":"F","world":[14.2,-21.4,26.6,-9.0],"bbox":[1850.6,1154.7,2123.8,1334.4],"c":[1987.2,1258.0]},"B1":{"cluster":"main-market","kind":"F","world":[14.2,-35.6,26.6,-23.2],"bbox":[1694.1,1232.9,1967.3,1412.6],"c":[1830.7,1336.2]},"C1":{"cluster":"main-market","kind":"F","world":[14.2,-49.8,26.6,-37.4],"bbox":[1537.7,1311.2,1810.9,1490.8],"c":[1674.3,1414.4]},"A2":{"cluster":"main-market","kind":"F","world":[28.4,-21.4,40.8,-9.0],"bbox":[2007.0,1232.9,2280.2,1412.6],"c":[2143.6,1336.2]},"A3":{"cluster":"main-market","kind":"F","world":[42.6,-21.4,55.0,-9.0],"bbox":[2163.4,1311.2,2436.7,1490.8],"c":[2300.1,1414.4]},"B3":{"cluster":"main-market","kind":"F","world":[42.6,-35.6,55.0,-23.2],"bbox":[2007.0,1389.4,2280.2,1569.0],"c":[2143.6,1492.6]},"C3":{"cluster":"main-market","kind":"F","world":[42.6,-49.8,55.0,-37.4],"bbox":[1850.6,1467.6,2123.8,1647.2],"c":[1987.2,1570.8]},"A4":{"cluster":"main-market","kind":"SQ","world":[56.8,-21.4,69.2,-9.0],"bbox":[2319.9,1389.4,2593.1,1569.0],"c":[2456.5,1492.6]},"B4":{"cluster":"main-market","kind":"ST","world":[56.8,-35.6,69.2,-23.2],"bbox":[2163.4,1467.6,2436.7,1647.2],"c":[2300.1,1570.8]},"A5":{"cluster":"main-market","kind":"G","world":[71.0,-21.4,83.4,-9.0],"bbox":[2476.3,1467.6,2749.5,1647.2],"c":[2612.9,1570.8]},"A6":{"cluster":"main-market","kind":"G","world":[85.2,-21.4,97.6,-9.0],"bbox":[2632.8,1545.8,2906.0,1725.5],"c":[2769.4,1649.1]},"B6":{"cluster":"main-market","kind":"G","world":[85.2,-35.6,97.6,-23.2],"bbox":[2476.3,1624.0,2749.5,1803.7],"c":[2612.9,1727.3]},"A7":{"cluster":"main-market","kind":"G","world":[99.4,-21.4,111.8,-9.0],"bbox":[2789.2,1624.0,3062.4,1803.7],"c":[2925.8,1727.3]},"B7":{"cluster":"main-market","kind":"G","world":[99.4,-35.6,111.8,-23.2],"bbox":[2632.8,1702.2,2906.0,1881.9],"c":[2769.4,1805.5]},"C7":{"cluster":"main-market","kind":"G","world":[99.4,-49.8,111.8,-37.4],"bbox":[2476.3,1780.5,2749.5,1960.1],"c":[2612.9,1883.7]},"A8":{"cluster":"main-market","kind":"G","world":[113.6,-21.4,126.0,-9.0],"bbox":[2945.6,1702.2,3218.8,1881.9],"c":[3082.2,1805.5]}},"service":{"wc":{"bbox":[1764.5,1077.9,1858.2,1159.6],"c":[1811.3,1101.3]},"utility":{"bbox":[1696.7,1111.8,1790.3,1193.6],"c":[1743.5,1135.2]},"square":{"bbox":[2319.9,1389.4,2593.1,1569.0],"c":[2456.5,1479.2]},"stage":{"bbox":[2270.3,1465.3,2393.7,1584.1],"c":[2332.0,1524.7]},"water-taxi":{"bbox":[2122.1,1566.3,2263.2,1667.9],"c":[2192.6,1595.9]},"gangway-1":{"bbox":[2063.2,1147.3,2166.8,1221.8],"c":[2115.0,1184.5]},"gangway-4":{"bbox":[2532.5,1381.9,2636.1,1456.5],"c":[2584.3,1419.2]},"gangway-7":{"bbox":[3001.8,1616.6,3105.4,1691.2],"c":[3053.6,1653.9]},"gangway-stop1":{"bbox":[1016.6,624.0,1120.2,698.5],"c":[1068.4,661.3]},"gangway-stop2":{"bbox":[276.3,253.8,379.8,328.4],"c":[328.1,291.1]}}};
 /* sounds (13 Dec): the group site's map sounds (Web/site/sounds.js): a knock on hover, a chime down on press and up on lift */
 const PITCH=[1,1.12,.9,1.06,.95,1.18,.85];
-const snd=(n,p)=>{ try{ if(window.HoverSound) HoverSound.play(n,p); }catch(e){} };
-["pointerdown","pointerup","keydown"].forEach(t=>addEventListener(t,()=>{ if(window.HoverSound) HoverSound.unlock(); },true)); // audio may only start from a click, tap or key press
+/* played here with the site's own voices (HoverSound.render), so every sound is worked out ahead, while the page is idle.
+   HoverSound.play works a voice out the first time it is played, in the same moment as the motion it goes with: measured,
+   40 to 190 ms for a chime, which held the first lift, press and card. Opening the audio device on the first press also
+   held that press for about 200 ms; it is now opened while idle and waits, silent, for the first click, tap or key press. */
+const SND=(()=>{ let ctx=null, unlocked=false; const buf={}, last={};
+ const open=()=>{ if(ctx||!window.HoverSound) return; const A=window.AudioContext||window.webkitAudioContext; if(A) try{ ctx=new A({latencyHint:"interactive"}); }catch(e){} };
+ const get=(n,p)=>{ const k=n+"|"+p; if(!buf[k]){ const d=HoverSound.render(n,ctx.sampleRate,p), b=ctx.createBuffer(1,d.length,ctx.sampleRate); b.copyToChannel(d,0); buf[k]=b; } return buf[k]; };
+ return {
+  unlock(){ open(); if(!ctx) return; unlocked=true; if(ctx.state!=="running") ctx.resume().catch(()=>{}); },
+  play(n,p=1){ if(!ctx||!unlocked) return; if(ctx.state==="running"&&ctx.currentTime-last[n]<.05) return; last[n]=ctx.currentTime; // as HoverSound.play
+   const s=ctx.createBufferSource(); s.buffer=get(n,p); s.connect(ctx.destination); s.start(); },
+  warm(list){ const idle=f=>window.requestIdleCallback? requestIdleCallback(f,{timeout:3000}) : setTimeout(f,200);
+   const next=()=>{ open(); const q=list.shift(); if(!q||!ctx) return; try{ get(q[0],q[1]); }catch(e){} idle(next); }; idle(next); } }; })();
+const snd=(n,p=1)=>{ try{ SND.play(n,p); }catch(e){} };
+["pointerdown","pointerup","keydown"].forEach(t=>addEventListener(t,()=>SND.unlock(),true)); // audio may only start from a click, tap or key press
+SND.warm([["openDown",1],["openUp",1],["openUp",1.12],["knock",1.06],...PITCH.map(p=>["knock",p])]);
 addEventListener("click",e=>{ const b=e.target.closest&&e.target.closest("button:not(.key):not(.pin):not(.secb)"); if(b&&!b.disabled) snd("knock",1.06); });
 
 /* ---------- Vendor hours and details: in D.vendors (hours, about, know) and D.season, from vendors.json.
@@ -411,23 +426,24 @@ const GS = new Set(["#83838b","#23791b","#f85d38","#3632ae","#fcc653","#15125f"]
 function secCopy(key){ const o=document.createElementNS(SVGNS,"svg"), g=document.createElementNS(SVGNS,"g");
  g.setAttribute("stroke-linejoin","round"); g.setAttribute("stroke-linecap","round"); o.appendChild(g);
  baseSvg.querySelectorAll(`[data-sec="${key}"]`).forEach(e=>g.appendChild(e.cloneNode(true)));
- o.querySelectorAll("[id]").forEach(e=>{ if(/^v\d+$/.test(e.id)) e.dataset.v=e.id; e.removeAttribute("id"); });
+ o.querySelectorAll("[id]").forEach(e=>{ if(/^v\d+$/.test(e.id)) e.dataset.v=e.id; else e.dataset.id=e.id; e.removeAttribute("id"); });
  stage.appendChild(o); const bb=o.getBBox(), x0=Math.floor(bb.x-8), y0=Math.floor(bb.y-8), w=Math.ceil(bb.width+16), h=Math.ceil(bb.height+16);
  o.setAttribute("viewBox",`${x0} ${y0} ${w} ${h}`); o.setAttribute("width",w); o.setAttribute("height",h); o.x0=x0; o.y0=y0; o.w=w; o.h=h; return o; }
-/* grey copies: black and coloured lines grey, coloured fills white; all built at once, in drawing order, under the footprint */
+/* grey copies: black and coloured lines grey, coloured fills white; all built at once, in drawing order, under the colour copies */
 const greys = {};
 function greyL(key){ if(!greys.none) SECKEYS.forEach(k=>{ const o=secCopy(k); o.classList.add("greyL");
   o.querySelectorAll("*").forEach(e=>{ const s=e.getAttribute("stroke"), f=e.getAttribute("fill"); if(s&&GS.has(s)) e.setAttribute("stroke","#a9a9b0"); if(f&&GF.has(f)) e.setAttribute("fill","#fff"); });
-  o.style.left=o.x0+"px"; o.style.top=o.y0+"px"; stage.insertBefore(o,foot); greys[k]=o; });
+  o.style.left=o.x0+"px"; o.style.top=o.y0+"px"; stage.insertBefore(o,greyMark); greys[k]=o; });
  return greys[key]; }
 /* colour copy of a section: .c0 as drawn, .c1 on top with grey raft decks (it fades in on hover, out on a pick).
    mode: off (hidden), hov (risen by a hover), up (picked), drop (going home from a pick), settle (going home from a hover),
    rest (home, about to hand over to the map), fading (fading out over its grey copy) */
 const overlays = {};
 function overlayFor(i){ const key=keyOf(i); if(overlays[key]) return overlays[key];
- const c0=secCopy(key), c1=c0.cloneNode(true), o=document.createElement("div"); c0.classList.add("c0"); c1.classList.add("c1");
- o.className="lifted"; o.append(c0,c1); Object.assign(o.style,{left:c0.x0+"px",top:c0.y0+"px",width:c0.w+"px",height:c0.h+"px"});
- o.x0=c0.x0; o.y0=c0.y0; o.w=c0.w; o.h=c0.h; o.key=key; o.gi=gIdx(key); o.c1=c1; o.mode="off"; o.a=REST; o.b=REST;
+ const c0=secCopy(key), c1=c0.cloneNode(true), c2=key==="none"? null : c0.cloneNode(true), o=document.createElement("div"); c0.classList.add("c0"); c1.classList.add("c1");
+ o.className="lifted"; o.append(c0,c1); if(c2){ c2.classList.add("c2"); o.append(c2); c2._op=0; } c0._op=1; // .c2: only a section that can be lifted has one
+ Object.assign(o.style,{left:c0.x0+"px",top:c0.y0+"px",width:c0.w+"px",height:c0.h+"px"});
+ o.x0=c0.x0; o.y0=c0.y0; o.w=c0.w; o.h=c0.h; o.key=key; o.gi=gIdx(key); o.c0=c0; o.c1=c1; o.c2=c2; o.mode="off"; o.a=REST; o.b=REST;
  o.c = [c0.x0+c0.w/2, c0.y0+c0.h/2]; // the middle of everything drawn for the section (gangways and railings included)
  o.style.transformOrigin=`${o.c[0]-o.x0}px ${o.c[1]-o.y0}px`; stage.appendChild(o); overlays[key]=o; return o; }
 /* bubbles: in the market view the bubbles of the other sections go white while one is hovered; .lifted .fo is a stall left out by the legend filter */
@@ -440,17 +456,19 @@ function overlayFor(i){ const key=keyOf(i); if(overlays[key]) return overlays[ke
    + GROUPS.map((g,i)=>`#pins.hov-${i} .pin:not([data-g="${i}"])`).join(",") + `{background:#fff;color:var(--mid);border-color:var(--g2)}`
    + grey(".lifted .fo");
   document.head.appendChild(st); }
-/* footprint: where the picked group sat, a dashed hairline on the water while it is lifted */
-const foot = (()=>{ const {OX,OY,S}=D.proj, pj=(x,y)=>[OX+S*.7071*(x+y), OY+S*.3536*(x-y)], el=document.createElement("div"); el.id="foot";
- el.innerHTML = GROUPS.map(G=>{ const polys=G.rafts.map(r=>{ const w=D.rafts[r].world; return [pj(w[0],w[1]),pj(w[2],w[1]),pj(w[2],w[3]),pj(w[0],w[3])]; });
-  const xs=polys.flat().map(q=>q[0]), ys=polys.flat().map(q=>q[1]), x0=Math.floor(Math.min(...xs)-2), y0=Math.floor(Math.min(...ys)-2), w=Math.ceil(Math.max(...xs)+2)-x0, h=Math.ceil(Math.max(...ys)+2)-y0;
-  return `<svg data-k="${G.key}" style="display:none;position:absolute;left:${x0}px;top:${y0}px" width="${w}" height="${h}" viewBox="${x0} ${y0} ${w} ${h}">${polys.map(q=>`<polygon points="${q.map(c=>c[0].toFixed(1)+","+c[1].toFixed(1)).join(" ")}" fill="none" stroke="#6c6c75" stroke-dasharray="6 5"/>`).join("")}</svg>`; }).join("");
- stage.appendChild(el); return el; })();
-function hideSec(key,on){ foot.querySelector(`[data-k="${key}"]`).style.display=on?"block":"none"; }
+/* the grey copies are slotted in here, under the colour copies (owner, 14 Dec: a lifted section leaves nothing drawn behind
+   on the water, so there is no dashed footprint any more) */
+const greyMark = stage.appendChild(document.createComment("grey copies above this"));
 /* tweens: the poses are sampled into keyframes and played with the Web Animations API, so the browser's compositor
    runs them off the main thread (smooth even while the page is busy); a timer calls done, so a hidden tab still lands */
-const ease=t=>(1-Math.cos(Math.PI*t))/2; // gentle ease in and out, no overshoot (CSS --io and EASE are the same curve)
-const EASE="cubic-bezier(.37,0,.63,1)", reduced=()=>matchMedia("(prefers-reduced-motion: reduce)").matches;
+/* a CSS cubic-bezier in the script, so a motion stopped part way is read back on exactly the curve the browser plays */
+const bez=(x1,y1,x2,y2)=>{ const B=(u,a,b)=>((1+3*a-3*b)*u+(3*b-6*a))*u*u+3*a*u, dB=(u,a,b)=>3*(1+3*a-3*b)*u*u+2*(3*b-6*a)*u+3*a;
+ return t=>{ if(t<=0) return 0; if(t>=1) return 1; let u=t;
+  for(let i=0;i<6;i++){ const d=dB(u,x1,x2); if(Math.abs(d)<1e-6) break; u-=(B(u,x1,x2)-t)/d; }
+  if(!(u>=0&&u<=1)||Math.abs(B(u,x1,x2)-t)>1e-5){ let lo=0,hi=1; for(let i=0;i<30;i++){ u=(lo+hi)/2; if(B(u,x1,x2)<t) lo=u; else hi=u; } }
+  return B(u,y1,y2); }; };
+const ease=bez(.25,.1,.25,1); // a soft start that answers at once and a long gentle landing, no overshoot (CSS --io and EASE are the same curve)
+const EASE="cubic-bezier(.25,.1,.25,1)", reduced=()=>matchMedia("(prefers-reduced-motion: reduce)").matches;
 const tw=new Map(), RISE_MS=720, DROP_MS=620, NUDGE_MS=380, HOV_MS=450;
 /* progress of a tween, read from its animation's own clock, so an interrupted motion restarts from exactly where it is drawn */
 function prog(key,fallback){ const r=tw.get(key); if(!r) return fallback; const a=r.anims[0], ct=a? a.currentTime : null;
@@ -470,12 +488,12 @@ function tween(key,els,from,to,ms,frameFn,done){ const old=tw.get(key); if(old){
 /* opacity of a whole layer, from where it is now; done runs only if the fade is not replaced. The opacity drawn now is
    worked out from the fade's own clock (never read back from the page, which would force a style pass on every call) */
 const opNow = el => { const f=el._fo; if(!f) return el._op ?? (+el.style.opacity||0);
- const ct=f.a.currentTime; return ct==null? f.from : f.from+(f.to-f.from)*ease(clamp(ct/f.ms,0,1)); };
-function fadeTo(el,to,ms,done){ const cur=opNow(el);
+ const ct=f.a.currentTime; return ct==null? f.from : f.from+(f.to-f.from)*ease(clamp((ct-f.d)/f.ms,0,1)); };
+function fadeTo(el,to,ms,done,d=0){ const cur=opNow(el); // d: a delay, holding the opacity it has now
  if(el._fo){ el._fo.a.cancel(); el._fo=null; } clearTimeout(el._ft); el._op=to; el.style.opacity=String(to); // the layer is promoted by the style sheet
- if(reduced()) ms=0;
- if(ms>0 && Math.abs(cur-to)>.002 && el.animate){ const a=el.animate([{opacity:cur},{opacity:to}],{duration:ms,easing:EASE}); el._fo={a,from:cur,to,ms};
-  el._ft=setTimeout(()=>{ if(el._fo&&el._fo.a===a) el._fo=null; done&&done(); },ms+30); }
+ if(reduced()) ms=d=0;
+ if(ms>0 && Math.abs(cur-to)>.002 && el.animate){ const a=el.animate([{opacity:cur},{opacity:to}],{duration:ms,delay:d,easing:EASE,fill:"backwards"}); el._fo={a,from:cur,to,ms,d};
+  el._ft=setTimeout(()=>{ if(el._fo&&el._fo.a===a) el._fo=null; done&&done(); },ms+d+30); }
  else done&&done(); }
 const OFF=.01; // the opacity of a layer that is "off" (see the style sheet)
 let zTop=1; const toFront = o => { o.style.zIndex = String(++zTop); }; // a layer comes to the front without moving in the page (a move would restyle all of it)
@@ -492,9 +510,12 @@ function poseAll(o,pins,p,s){ const P=lerpP(o.a,o.b,ease(p));
 function moveKey(key,b,ms,done,a){ const o=overlayFor(key), pins=gPins(o.gi); o.a=a||curPose(o); o.b=b; const s=stageT().s;
  tween(key,[o,...pins.map(q=>pinEls[q.key])],0,1,ms,p=>poseAll(o,pins,p,s),done); }
 const moveSec=(i,b,ms,done,a)=>moveKey(GROUPS[i].key,b,ms,done,a);
-let baseP=0, baseP0=0;
-function moveBase(to){ const from=tw.has("base")? baseP0+(baseP-baseP0)*ease(prog("base",1)) : baseP; baseP0=from; baseP=to; // the drawing never moves: the footprint fades in under the picked section
- tween("base",[foot],0,1,(to>0?RISE_MS:DROP_MS)*Math.abs(to-from),p=>[{opacity:(from+(to-from)*p).toFixed(3)}]); }
+/* line weight while a section rises or sets down: .c0 keeps the map's weight (0.8 px at home), .c2 has the weight of the
+   lifted size (0.8 px when up). They cross-fade over the move, so the lines stay near 0.8 px all the way, with no redraw
+   during it and no snap at either end. The incoming copy is fully in before the outgoing one leaves (no see-through colours). */
+function swapLW(o,up,d){ if(!o.c2) return;
+ if(up){ fadeTo(o.c2,1,d*.45); fadeTo(o.c0,OFF,d*.55,null,d*.35); }
+ else { fadeTo(o.c0,1,d*.55,null,d*.1); fadeTo(o.c2,0,d*.45,null,d*.55); } }
 /* which layers show: the colour map (#axo) only while nothing is hovered, picked or on its way home from a pick; otherwise
    every section that is not risen shows its grey copy. A colour copy that has come home hands over to the layer under it. */
 let hovKeys=[], baseOn=true, swapT=0, coverMode=false;
@@ -507,8 +528,9 @@ const setOff=o=>{ if(o.mode==="fading"){ o.mode="off"; zHome(o); } };
 /* coverMode: whenever the view is calm the map shown is the stack of colour copies, not #axo, so a hover or a pick starts
    and ends with no hand-over at all (two rasters of the same hairlines never match to the pixel: a shimmer). #axo is shown
    only while the camera zooms, when one layer is cheaper than six; the hand-over then falls at the start and end of the zoom. */
-function coverOn(){ coverMode=true; sync(0); }
+function coverOn(){ coverMode=true; sync(0); prepLift(); }
 function sync(ms){ const act=hovKeys.length>0||Object.values(overlays).some(busy), cov=act||coverMode; clearTimeout(swapT);
+ if(act) lwFlush(); // a line weight still being handed over after a zoom is finished before anything greys
  if(!cov&&baseOn) return;
  if(baseOn){ baseOn=false; fadeTo(baseSvg,OFF,0);
   for(const k of SECKEYS){ const o=overlayFor(k); if(o.mode==="off"){ zHome(o); fadeTo(o,1,0); o.mode="home"; } } }
@@ -534,26 +556,40 @@ function hoverTo(keys,ms=HOV_MS){ hovKeys=keys;
    else o.mode="settle"; } } // nothing hovered: it comes home in colour while the others' colours come back
  sync(ms); }
 function liftPose(L){ const C=LC(L); return {x:C[0]-L.c[0], y:C[1]-L.c[1], k:L.k}; }
+/* the size a section is lifted to, from a view of scale s */
+function liftFit(o,s){ const bw=o.w-16, bh=o.h-16, a=area(3), pad=narrow()?10:24;
+ const kMax=(narrow()?KMAX_PHONE:KMAX)*s2()/s; // the same final size whichever view it was picked from (a phone shows the market small, so it comes closer)
+ /* the section lands in the part of the map the vendor card never covers (left of the card column; on a phone, above the card),
+    at one size, so opening a card moves nothing */
+ const fw=narrow()? a.w : a.w-CARD_W, fh=narrow()? Math.max(140,Math.min(a.h,H()*.42-a.t-8)) : a.h;
+ const k=clamp(Math.min((fw-2*pad)/s/bw,(fh-2*pad-(narrow()?16:0))/s/bh),narrow()?.6:1.15,Math.max(kMax,1.15)); // the whole drawing of it fits
+ return {fw,fh,k}; }
+/* while the page is idle in the wide or market view, each liftable section's .c2 takes the weight it will need when lifted,
+   so a pick restyles nothing (measured: the first lift of a section cost 25 to 40 ms more without this) */
+let prepT=0;
+function prepLift(){ clearTimeout(prepT); const st=state, s=stageT().s, todo=GROUPS.map((g,i)=>i).filter(i=>st===2||GROUPS[i].key.startsWith("stop"));
+ const next=()=>{ if(state!==st||stageT().s!==s||flyFin) return; const i=todo.shift(); if(i==null) return; const o=overlays[GROUPS[i].key];
+  if(o&&o.c2&&o.mode!=="up"&&o.mode!=="drop") pin(o.c2,lwOf(s*liftFit(o,s).k));
+  prepT=setTimeout(()=>window.requestIdleCallback? requestIdleCallback(next,{timeout:800}) : next(),60); };
+ if(st!==3) prepT=setTimeout(next,400); }
 /* lift section i (null: set every section down). The camera is fixed: only the section moves, centred in the free map area */
 function setLift(i,done,ms){
  const key = i==null? null : GROUPS[i].key;
  for(const k in overlays){ const o=overlays[k]; if(k===key || o.mode!=="up") continue;
-  o.mode="drop"; o.style.pointerEvents="none"; const a=curPose(o);
-  moveKey(k,REST,ms ?? DROP_MS*clamp(poseD(a,REST,o)/Math.max(poseD(o.full,REST,o),1),.3,1),()=>{ hideSec(k,false); if(o.mode==="drop"){ o.style.removeProperty("--lw"); o.mode="rest"; sync(300); } }); }
- if(i==null){ Lf=null; moveBase(0); sync(300); done&&done(); return; }
- const o=overlayFor(i), c=o.c, bw=o.w-16, bh=o.h-16, a=area(3), T=stageT(), pad=narrow()?10:24, cw=narrow()?0:CARD_W;
- const kMax=(narrow()?KMAX_PHONE:KMAX)*s2()/T.s; // the same final size whichever view it was picked from (a phone shows the market small, so it comes closer)
- /* the section lands in the part of the map the vendor card never covers (left of the card column; on a phone, above the card),
-    at one size, so opening a card moves nothing */
- const fw=narrow()? a.w : a.w-CARD_W, fh=narrow()? Math.max(140,Math.min(a.h,H()*.42-a.t-8)) : a.h;
- const k=clamp(Math.min((fw-2*pad)/T.s/bw,(fh-2*pad-(narrow()?16:0))/T.s/bh),narrow()?.6:1.15,Math.max(kMax,1.15)); // the whole drawing of it fits
+  o.mode="drop"; o.style.pointerEvents="none"; const a=curPose(o), d=ms ?? DROP_MS*clamp(poseD(a,REST,o)/Math.max(poseD(o.full,REST,o),1),.3,1);
+  swapLW(o,false,d);
+  moveKey(k,REST,d,()=>{ if(o.mode==="drop"){ o.mode="rest"; if(o.c1._op===0) fadeTo(o.c1,OFF,0); sync(300); } }); }
+ if(i==null){ Lf=null; sync(300); done&&done(); return; }
+ const o=overlayFor(i), c=o.c, a=area(3), T=stageT(), {fw,fh,k}=liftFit(o,T.s);
  Lf={i,c,C0:[(a.l+fw/2-T.tx)/T.s,(a.t+fh/2+(narrow()?8:0)-T.ty)/T.s],off:[0,0],k,kf:k,kc:k};
  const was=o.mode, start = was!=="off"? curPose(o) : REST;
- toFront(o); o.full=liftPose(Lf); o.mode="up"; hideSec(key,true); o.style.setProperty("--lw",(LWPX/(T.s*k)).toFixed(3));
+ toFront(o); o.full=liftPose(Lf); o.mode="up"; pin(o.c2,lwOf(T.s*k));
+ const R=ms ?? RISE_MS*clamp(poseD(start,o.full,o)/Math.max(poseD(REST,o.full,o),1),.3,1);
  fadeTo(o,1,was==="off"&&baseOn? 0 : 300); // from a grey map it fades in as it leaves
- fadeTo(o.c1,OFF,600); // the grey decks of a hover fade back to white on the way
- moveBase(1); sync(500);
- moveSec(i,o.full,ms ?? RISE_MS*clamp(poseD(start,o.full,o)/Math.max(poseD(REST,o.full,o),1),.3,1),()=>{ o.style.pointerEvents="auto"; done&&done(); },start); }
+ fadeTo(o.c1,0,600); // the grey decks of a hover fade back to white on the way, then are not drawn at all while it is up
+  // (at OFF the browser would draw them again at the lifted size); they are back at OFF once it is home
+ swapLW(o,true,R); sync(500);
+ moveSec(i,o.full,R,()=>{ o.style.pointerEvents="auto"; done&&done(); },start); }
 /* nudge the lifted section (not the camera) so a stall clears the vendor card; [0,0] puts it back in the middle */
 function nudge(off){ if(!Lf) return; Lf.off=off; const o=overlays[GROUPS[Lf.i].key]; o.full=liftPose(Lf); moveSec(Lf.i,o.full,NUDGE_MS); }
 function toWorld(px,py){ const {OX,OY,S}=D.proj, a=(px-OX)/(S*.7071), b=(py-OY)/(S*.3536); return [(a+b)/2,(a-b)/2]; }
@@ -587,10 +623,43 @@ function scr(x,y){ const T=stageT(); return [T.tx+x*T.s, T.ty+y*T.s]; }
 function svgPt(cx,cy){ const T=stageT(); return [(cx-T.tx)/T.s, (cy-T.ty)/T.s]; }
 
 /* line weight: 0.8 px on screen (the site map's hairline) whatever the scale. --lw is that width in drawing units; the stage
-   carries it for the map and a lifted section carries its own. It is written only when a view comes to rest, never during a
-   motion, so a moving layer is not redrawn: lines run thin while a section rises and are exact when it lands. */
-const LWPX=.8; let lwNow="";
-function setLW(){ const v=(LWPX/stageT().s).toFixed(3); if(v!==lwNow){ lwNow=v; stage.style.setProperty("--lw",v); } }
+   carries it, and a layer may hold its own (pin): #axo, a lifted copy (.c2), or a layer still waiting for a new weight.
+   A redraw for a new weight costs 40 to 300 ms, so it is never done in one go when a zoom lands:
+   - zoom in (lines must get finer): the colour copies take the new weight at the start, one per frame, hidden under #axo
+     at the old weight; #axo then fades out over the flight, so the lines thin smoothly and are exact on landing.
+   - zoom out (lines must get bolder): #axo has the new weight and fades in under the copies over the flight; after landing
+     the copies take it, one per frame, and #axo steps back out (nothing changes on screen).
+   The grey copies (hidden) take the new weight one per frame during the flight, and the land is stepped with the camera.
+   #axo keeps the weight of the wide view after a zoom in, which is the weight it needs for the zoom out, so it is not redrawn. */
+const LWPX=.8; let lwNow="", lwQ=[], lwRaf=0, lwZ=null;
+const lwOf=s=>(LWPX/s).toFixed(3);
+function pin(e,v){ if(!e||e._lw===v) return; e._lw=v; if(v==null) e.style.removeProperty("--lw"); else e.style.setProperty("--lw",v); }
+const lwLayers=()=>[landL, ...Object.values(greys), ...Object.values(overlays)];
+function lwTick(){ lwRaf=0;
+ if(lwZ){ const s=lwZ.s(); if(s && Math.abs(s*(+landL._lw||+lwNow)/LWPX-1)>.08) pin(landL,lwOf(s)); } // the land, in steps of 8 percent
+ const f=lwQ.shift(); if(f) f();
+ if(lwQ.length||lwZ) lwRaf=requestAnimationFrame(lwTick); }
+const lwGo=()=>{ if(!lwRaf) lwRaf=requestAnimationFrame(lwTick); };
+function lwFlush(){ while(lwQ.length) lwQ.shift()(); }
+function lwZoom(vT,ms,sAt){ const vF=lwNow, out=+vT>+vF; lwFlush();
+ pin(baseSvg,out? vT : vF); fadeTo(baseSvg,out? OFF : 1,0); // zoom in: #axo shows under the copies, the same lines: no change on screen
+ lwLayers().forEach(e=>pin(e,vF)); lwNow=vT; stage.style.setProperty("--lw",vT);
+ if(!out) Object.values(overlays).forEach(o=>lwQ.push(()=>pin(o,null)));
+ Object.values(greys).forEach(g=>lwQ.push(()=>pin(g,null)));
+ const z={out,s:sAt}; lwZ=z;
+ if(out){ /* zoom out: #axo is fully in after 40 percent of the flight; the copies under it then step out (their thinner lines
+   lie inside its lines: nothing changes on screen), so the rest of the flight draws #axo alone and the copies take the new
+   weight while hidden. coverOn brings them back on landing. */
+  fadeTo(baseSvg,1,ms*.4,()=>{ if(lwZ!==z) return; Object.values(overlays).forEach(o=>{ if(o.mode==="home"){ fadeTo(o,0,0); lwQ.push(()=>pin(o,null)); } }); lwGo(); }); }
+ else fadeTo(baseSvg,OFF,ms);
+ lwGo(); }
+function lwLand(){ const z=lwZ; lwZ=null; pin(landL,null); fadeTo(baseSvg,z.out? 1 : OFF,0);
+ if(z.out){ Object.values(overlays).forEach(o=>lwQ.push(()=>pin(o,null))); lwQ.push(()=>fadeTo(baseSvg,OFF,0)); } // coverOn has the copies back by then
+ lwGo(); }
+/* every layer exact at once (at rest, after a pan, a resize or a zoom that was stopped part way) */
+function setLW(){ lwZ=null; lwQ.length=0; const v=lwOf(stageT().s); if(v!==lwNow){ lwNow=v; stage.style.setProperty("--lw",v); }
+ lwLayers().forEach(e=>pin(e,null));
+ if(baseOn) pin(baseSvg,v); else fadeTo(baseSvg,OFF,0); }
 let raf=0;
 function apply(){ const T=stageT();
  stage.style.transform=`translate(${T.tx.toFixed(2)}px,${T.ty.toFixed(2)}px) scale(${T.s.toFixed(5)})`; placePins(); }
@@ -606,12 +675,16 @@ function fly(to,ms=650,done){
  const at=k=>{ const e=ease(clamp(k,0,1)), ls=Math.log(from.s)+(Math.log(to.s)-Math.log(from.s))*e; return {x:from.x+(to.x-from.x)*e,y:from.y+(to.y-from.y)*e,s:Math.exp(ls)}; };
  const pan=Math.abs(to.s/from.s-1)<.002, pinsOn=state!==1&&pinsEl.classList.contains("in");
  if(pinsOn&&!pan){ pinsEl.classList.add("fly"); pinsOut(); } // a zoom: the bubbles step out at once and fade back in after it
- if(!pan) parkLayers(); // a zoom would redraw every waiting layer at the new scale: they wait at opacity 0 (not drawn) until after it
+ let anims=[]; const vT=lwOf(to.s);
+ /* a calm zoom (the colour copies showing, nothing lifted) hands the line weight over during the flight (see lwZoom) */
+ const calm = !pan && ms>=16 && coverMode && !baseOn && vT!==lwNow && SECKEYS.every(k=>overlays[k]) && !Object.values(overlays).some(o=>o.mode==="up"||o.mode==="drop");
+ if(!pan) parkLayers(calm); // a zoom would redraw every waiting layer at the new scale: they wait at opacity 0 (not drawn) until after it
+ if(calm) lwZoom(vT,ms,()=>{ const a=anims[0], ct=a? a.currentTime : null; return ct==null? null : at(ct/ms).s; });
  const Tz=camT(to), tf=T=>`translate(${T.tx.toFixed(2)}px,${T.ty.toFixed(2)}px) scale(${T.s.toFixed(5)})`;
  cam={...to}; apply(); // the end pose is set now; the animations below draw the way there
- let over=false, timer=0, anims=[];
+ let over=false, timer=0;
  const fin=land=>{ if(over) return; over=true; clearTimeout(timer); if(flyFin===fin) flyFin=null;
-  if(!land){ const a=anims[0], ct=a? a.currentTime : null; cam=at(ct==null? 0 : ct/ms); }
+  if(!land){ const a=anims[0], ct=a? a.currentTime : null; cam=at(ct==null? 0 : ct/ms); lwZ=null; } // stopped part way: every layer exact at once
   anims.forEach(a=>a.cancel()); pinsEl.classList.remove("fly"); apply(); settle(); done&&done(); };
  flyFin=fin;
  if(ms<16){ fin(true); return; }
@@ -624,9 +697,10 @@ function fly(to,ms=650,done){
 }
 function stopFly(){ if(flyFin) flyFin(false); }
 /* before a zoom: a hover still easing home lands at once (the camera move starts in the same frame), and every grey or
-   colour copy not in use goes to opacity 0, which the browser does not draw; they return to OFF once the view is calm */
+   colour copy not in use goes to opacity 0, which the browser does not draw; they return to OFF once the view is calm.
+   keep: the colour copies stay up through the zoom (a calm zoom, see lwZoom); otherwise #axo alone flies */
 let parked=[], parkT=0;
-function parkLayers(){ clearTimeout(parkT); hovKeys=[]; coverMode=false;
+function parkLayers(keep){ clearTimeout(parkT); hovKeys=[]; coverMode=!!keep;
  for(const k in overlays){ const o=overlays[k]; if(!busy(o)||o.mode==="hov"){ if(o.mode!=="off"&&o.mode!=="home") moveKey(k,REST,0); if(o.mode==="hov") o.mode="home"; fadeTo(o.c1,OFF,0); } }
  if(!Object.values(overlays).some(busy)) sync(0);
  const idle=e=>e&&!e._fo&&(e._op??OFF)===OFF;
@@ -637,7 +711,7 @@ function unpark(){ const e=parked.shift(); if(!e) return; if(!e._fo&&e._op===0){
 document.addEventListener("visibilitychange",()=>{ if(!document.hidden) return; // a hidden tab gets no frames: land everything now
  if(flyFin) flyFin(true); [...tw.values()].forEach(r=>{ r.anims.forEach(a=>a.cancel()); r.fin&&r.fin(); }); });
 let settleT=0;
-function settle(){ setLW(); clearTimeout(settleT); settleT=setTimeout(()=>{stage.style.willChange="";},120); } // back to the style sheet's value
+function settle(){ if(lwZ) lwLand(); else setLW(); clearTimeout(settleT); settleT=setTimeout(()=>{stage.style.willChange="";},120); } // back to the style sheet's value
 
 /* states */
 /* history: start has no hash, the market view is #market, a section is #west, #middle, #east, #stop1 or #stop2.
@@ -791,7 +865,8 @@ function buildLegend(fallback){
   if(!fk) drop.scrollTop=0; }
  showDrop(!!(state===3 && openCat));
  $("#legend").innerHTML = html; applyFilter();
- insB = strip.offsetHeight + 24; // the map area ends above the legend (read here, never during a motion)
+ const ik=state+"|"+W()+"|"+html; // the map area ends above the legend (read here, never during a motion; a legend already
+ const hk=buildLegend.h||(buildLegend.h=new Map()); if(hk.has(ik)) insB=hk.get(ik); else { insB=strip.offsetHeight+24; if(document.fonts.status==="loaded") hk.set(ik,insB); } // measured is not read again: the read forces a style and layout pass of the page, 15 to 40 ms)
  placeStrip();
  if(fk){ const seen=s=>{ const e=s&&strip.querySelector(s); return e&&e.getClientRects().length? e : null; };
   const t=seen(fk)||seen(fallback); if(t) t.focus({preventScroll:true}); }
@@ -852,7 +927,7 @@ let trigger=null; // what opened the card, to hand focus back on close
 const focusedEl = () => { const a=document.activeElement; return a&&a!==document.body&&!tab.contains(a)? a : null; };
 function showTab(html,trig){ tab.innerHTML=html; tab.classList.add("open"); tab.inert=false; tab.scrollTop=0; trigger=trig||null;
  $("#close").addEventListener("click",()=>closeTab()); tab.focus({preventScroll:true}); }
-function clearHl(){ document.querySelectorAll("#axo .hl, .lifted .hl").forEach(e=>e.classList.remove("hl")); document.querySelectorAll(".pin.on").forEach(e=>e.classList.remove("on")); }
+function clearHl(){ document.querySelectorAll(".lifted .hl").forEach(e=>e.classList.remove("hl")); document.querySelectorAll(".pin.on").forEach(e=>e.classList.remove("on")); }
 function closeTab(silent){ const was=tab.classList.contains("open"), inside=tab.contains(document.activeElement), t=trigger; trigger=null;
  tab.classList.remove("open"); clearHl();
  if(was&&inside){ if(t&&t.isConnected&&t.getClientRects().length&&!t.closest("[inert]")) t.focus({preventScroll:true}); else document.activeElement.blur(); }
@@ -861,7 +936,7 @@ function closeTab(silent){ const was=tab.classList.contains("open"), inside=tab.
 const closeBtn = `<button id="close" class="btn round" type="button" aria-label="Close"><svg class="arrow" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M2 2l8 8M10 2l-8 8"/></svg></button>`;
 function openVendor(n){
  const v=byN[n]; if(!v) return; snd("openUp",1.12); const g=raftGroup[v.raft], trig=focusedEl();
- const run=()=>{ clearHl(); document.getElementById(v.id).classList.add("hl"); document.querySelectorAll(`.lifted [data-v="${v.id}"]`).forEach(e=>e.classList.add("hl")); pinEls[v.id].classList.add("on");
+ const run=()=>{ clearHl(); document.querySelectorAll(`.lifted [data-v="${v.id}"]`).forEach(e=>e.classList.add("hl")); pinEls[v.id].classList.add("on");
   const hrs=v.hours||[], det=[v.about||"",v.know||""];
   showTab(`<div class="top">${bub(n,col(v.group))}<div style="flex:1"><h2 id="tab-h">${esc(v.name)}</h2><p class="meta">${esc(v.sub)}<br>${esc(where(v))}</p></div>${closeBtn}</div>`
    + picture(v) + `<p>${esc(det[0])}</p><h3>Hours in peak season</h3>${hoursRows(hrs)}<h3>Good to know</h3><p>${esc(det[1])}</p><p class="note">${SEASON} Hours and details are samples for the concept.</p>`, trig);
@@ -871,7 +946,7 @@ function openVendor(n){
 function keepVisible(){} // nothing to do: a lifted section already sits clear of the card (see setLift)
 function openService(k){ const s=SERVICE[k], trig=focusedEl(); snd("openUp",1.12);
  const run=()=>{ clearHl(); pinData.filter(p=>p.svc===k).forEach(p=>pinEls[p.key].classList.add("on"));
-  if(k==="wc") document.getElementById("wc")?.classList.add("hl");
+  if(k==="wc") document.querySelectorAll('.lifted [data-id="wc"]').forEach(e=>e.classList.add("hl")); // the lifted copies (the map under them is hidden in a section view)
   const img = k==="wc"? deck()+container("Washrooms","#15125f","#fff",true) : k==="taxi"? boat("Water taxi","#23791b") : gangway();
   showTab(`<div class="top">${bub(s.num,`var(${s.c})`,s.sq)}<div style="flex:1"><h2 id="tab-h">${s.name}</h2><p class="meta">Visitor services</p></div>${closeBtn}</div>`
    + `<svg class="img" viewBox="0 0 360 212" role="img" aria-label="${s.name}" font-family="${FONT}">${img}</svg><p>${s.text}</p><p class="note">${SEASON}</p>`, trig);

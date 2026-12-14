@@ -61,7 +61,7 @@ label{display:block;font-size:14px;color:var(--ink);margin:10px 0 4px}
    Under 900 px it takes two lines: the switches on the first, the year strip on the second */
 #strip{display:flex;align-items:center;gap:8px;padding:8px max(2vw,14px);border-bottom:1px solid var(--g2)}
 @media (max-width:899px){#strip{flex-wrap:wrap}#strip::after{content:"";order:1;flex-basis:100%;height:0}
-  #tl-prev,#tl,#tl-next{order:2}#role-seg{margin-left:auto}}
+  #tl-prev,#tl,#tl-next{order:2}#save{margin-left:auto}}
 .vh{position:absolute !important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;margin:-1px;padding:0;border:0}
 /* the footer: one line. Key (a pop-up) on the left, the picked slot, then Undo, View and Details. On a phone the
    picked slot takes its own line above the buttons */
@@ -137,7 +137,36 @@ main{position:relative;flex:1 1 auto;min-height:420px;overflow:hidden}
 .mix .tgt{position:absolute;top:-6px;bottom:-6px;width:0;border-left:2px solid var(--ink)}
 .mixkey{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:14px;margin-top:8px}
 .mixkey>span{display:inline-flex;align-items:center;gap:6px}
-#banner{position:absolute;left:12px;bottom:12px;max-width:min(60%,520px);background:#fff;border:1px solid var(--edge2);border-radius:6px;padding:8px 12px;font-size:14px;display:none;z-index:2}
+/* direct editing on the top view (14 Dec): the banner and the tray of things not placed sit bottom left of the map;
+   the remove zone shows at the top of the map during a drag; the ghost follows the pointer */
+#maptools{position:absolute;left:12px;bottom:12px;z-index:3;display:flex;flex-direction:column;align-items:flex-start;gap:8px;max-width:min(calc(100% - 24px),560px);pointer-events:none}
+#maptools>*{pointer-events:auto}
+#banner{max-width:520px;background:#fff;border:1px solid var(--edge2);border-radius:6px;padding:8px 12px;font-size:14px;display:none}
+#tray{background:#fff;border:1px solid var(--g2);border-radius:6px;padding:4px 8px 6px;font-size:14px;max-width:100%}
+#tray .th{display:flex;align-items:center;gap:8px}
+#tray .th button.link{padding:4px 2px;min-height:30px;text-decoration:none;display:inline-flex;align-items:center;gap:6px;font-weight:600}
+#tray .th button.link::after{content:"";width:7px;height:7px;border-right:1.5px solid var(--ink);border-bottom:1.5px solid var(--ink);transform:rotate(225deg) translate(-1px,-1px)}
+#tray .th button.link[aria-expanded="false"]::after{transform:rotate(45deg) translate(-2px,-2px)}
+#tray .chips{display:flex;align-items:center;gap:2px;overflow-x:auto;padding:2px 0;touch-action:pan-x;scrollbar-width:thin}
+#tray .chip{min-height:0;height:auto;padding:2px;border:0;border-radius:6px;cursor:grab;flex:none;touch-action:pan-x;background:none}
+#tray .chip:hover{background:var(--g3)}
+#tray .sep{flex:none;width:1px;align-self:stretch;background:var(--g2);margin:2px 6px}
+#tray .muted{margin:2px 0 0;font-size:13px}
+@media (pointer:coarse){#tray .chip{padding:8px 4px}}
+#dropzone{position:absolute;left:50%;top:12px;transform:translateX(-50%);z-index:4;background:#fff;border:1.5px dashed var(--ink);border-radius:999px;padding:10px 20px;font-size:14px;display:none;white-space:nowrap}
+#dropzone.on{display:block}
+#dropzone.hot{background:var(--ink);color:#fff;border-style:solid}
+@media (max-width:599px){#dropzone{top:44px}}
+#ghost{position:fixed;left:0;top:0;z-index:40;pointer-events:none;display:none;align-items:center;gap:6px;background:#fff;border:1px solid var(--edge2);border-radius:999px;padding:3px 12px 3px 3px;font-size:14px;white-space:nowrap;max-width:320px;overflow:hidden;text-overflow:ellipsis}
+#ghost.on{display:inline-flex}
+#ghost.bad{border-style:dashed;color:var(--note)}
+#ghost .sw{margin:3px 0 3px 6px}
+body.dragging,body.dragging *{cursor:grabbing !important;user-select:none;-webkit-user-select:none}
+body.dragging.nodrop,body.dragging.nodrop *{cursor:no-drop !important}
+#plan-svg{-webkit-touch-callout:none;user-select:none;-webkit-user-select:none}
+#p-overlay .cell.add:hover>rect:not(.fr){stroke:#111}
+#p-overlay .cell.add:hover>text{fill:#111}
+#p-overlay .fl:hover>rect:not(.fr){stroke:#111}
 .legend{display:flex;flex-wrap:wrap;gap:0 14px;font-size:14px;align-items:center}
 .legend .li{display:inline-flex;align-items:center;gap:8px;min-height:28px;white-space:nowrap}
 .legend .li .bub+.bub{margin-left:-3px}
@@ -154,23 +183,6 @@ main{position:relative;flex:1 1 auto;min-height:420px;overflow:hidden}
 .sw.open{border-style:dashed;display:inline-grid;place-items:center;font-size:13px;line-height:1}
 .sw.lg{width:32px;height:32px;font-size:18px}
 #side{flex:1 1 auto;overflow:auto;min-height:0;padding:14px 16px 24px;display:flex;flex-direction:column;gap:14px;overscroll-behavior:contain}
-/* the vendor's calendar: a month grid; open days outlined, taken days grey, closed days faint, the picked days ink */
-.cal{margin-top:12px}
-.calhead{display:flex;align-items:center;gap:8px}
-.calhead b{flex:1 1 auto;text-align:center;font-weight:600}
-.calgrid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:3px;margin-top:6px}
-.calgrid .wd{font-size:12px;color:var(--note);text-align:center;padding:2px 0}
-.calgrid button{min-height:0;height:38px;padding:0;border:1px solid var(--g2);border-radius:4px;font-size:14px;font-variant-numeric:tabular-nums;display:grid;place-items:center;line-height:1}
-.calgrid button:hover{text-decoration:none;border-color:var(--ink)}
-.calgrid button.free{border-color:var(--ink)}
-.calgrid button.closed{border-color:var(--g3);color:var(--g1);background:#fff;cursor:default}
-.calgrid button.taken,.calgrid button.away{background:var(--g3);border-color:var(--g3);color:var(--note);text-decoration:line-through}
-.calgrid button.pend{border:1px dashed var(--note);color:var(--note)}
-.calgrid button.in{background:var(--ink);border-color:var(--ink);color:#fff}
-.calgrid button.in.bad{background:#fff;color:var(--ink);border:2px solid var(--ink);text-decoration:line-through}
-.calgrid .blank{height:38px}
-.calkey{display:flex;flex-wrap:wrap;gap:4px 12px;font-size:12px;color:var(--note);margin-top:6px}
-.calkey i{display:inline-block;width:12px;height:12px;border:1px solid var(--ink);vertical-align:-2px;margin-right:4px}
 @media (prefers-reduced-motion:reduce){:root{--dur:1ms}.pane,#toast,.modal .box{transition:none !important}}
 #side h3{font-size:14px;font-weight:600;margin:16px 0 4px}
 .vhead{display:flex;gap:10px;align-items:flex-start}
@@ -234,7 +246,6 @@ main{position:relative;flex:1 1 auto;min-height:420px;overflow:hidden}
 @media (max-width:767px),(pointer:coarse){
   button,.more summary,select,input[type=text],input[type=date]{min-height:44px}
   button.icon{width:44px}
-  .calgrid button,.calgrid .blank{height:44px}
   .disc>summary{min-height:48px}}
 .more .mic{display:none;fill:currentColor}
 @media (max-width:599px){.more .mtx,.more .mch{display:none}.more .mic{display:block}#strip .more summary{width:44px;padding:0;justify-content:center}
@@ -252,18 +263,16 @@ main{position:relative;flex:1 1 auto;min-height:420px;overflow:hidden}
   <button class="icon" id="tl-prev" type="button" aria-label="Previous"><svg width="12" height="12" viewBox="0 0 14 14" aria-hidden="true"><path d="M9 2 L4 7 L9 12" fill="none" stroke="#111" stroke-width="1.6"/></svg></button>
   <div id="tl" tabindex="0" role="group" aria-label="The year 2027: click a month or week; arrow keys step"></div>
   <button class="icon" id="tl-next" type="button" aria-label="Next"><svg width="12" height="12" viewBox="0 0 14 14" aria-hidden="true"><path d="M5 2 L10 7 L5 12" fill="none" stroke="#111" stroke-width="1.6"/></svg></button>
-  <div class="seg" role="group" aria-label="View as" id="role-seg">
-    <button id="role-com" type="button" title="View as the market commission">Commission</button><button id="role-ven" type="button" title="View as a vendor or event planner" aria-label="Vendor or event planner">Vendor</button>
-  </div>
   <span class="save" id="save"></span>
   <details class="more" id="more"><summary aria-label="Menu" title="Menu"><span class="mtx">Menu</span><svg class="mic" width="16" height="4" viewBox="0 0 16 4" aria-hidden="true"><circle cx="2" cy="2" r="1.6"/><circle cx="8" cy="2" r="1.6"/><circle cx="14" cy="2" r="1.6"/></svg><svg class="mch" width="10" height="10" viewBox="0 0 10 10" aria-hidden="true"><path d="M1 3 L5 7 L9 3" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></summary>
-    <div class="menu"><button id="btn-floats" type="button" aria-pressed="false">Edit floats</button><button id="btn-event" type="button">Add an event</button><button id="btn-export" type="button">Export the plan as text</button><button id="btn-reset" type="button">Reset to the default plan</button></div></details>
+    <div class="menu"><button id="btn-fit" type="button">Fit floats to vendors</button><button id="btn-compact" type="button" aria-pressed="false">Compact floats</button><button id="btn-event" type="button">Add an event</button><button id="btn-export" type="button">Export the plan as text</button><button id="btn-reset" type="button">Reset to the default plan</button></div></details>
 </section>
 
 <main>
-  <div id="mapwrap" title="Drag to move, scroll to zoom" aria-label="Map">
+  <div id="mapwrap" aria-label="Map">
     <div class="vtag" id="main-tag"></div>
-    <div id="banner"></div>
+    <div id="maptools"><div id="banner" role="status"></div><div id="tray" hidden></div></div>
+    <div id="dropzone" aria-hidden="true"></div>
     <div id="plan-host" class="host"><svg id="plan-svg" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 2958 836"><rect id="p-paper" width="2958" height="836" fill="#ffffff"/><g stroke-linejoin="round" stroke-linecap="round"><g id="p-land"><line x1="30.00" y1="150.00" x2="2928.00" y2="150.00" stroke="#83838b"/><line x1="30.00" y1="30.00" x2="2928.00" y2="30.00" stroke="#d6d6da"/></g><g id="p-stop-2" class="cluster"><polygon points="270.00,382.00 270.00,222.00 110.00,222.00 110.00,382.00" fill="#ffffff" stroke="#83838b"/><g id="p-raft-stop2" class="raft goods-raft" data-cluster="stop-2"><polygon points="128.00,240.00 252.00,240.00 252.00,364.00 128.00,364.00" fill="#ffffff" stroke="#d6d6da"/></g><g id="p-v51" class="stall food" data-raft="stop2" data-slot="WN" data-kind="box"><polygon points="129.50,241.00 153.90,241.00 153.90,301.60 129.50,301.60" fill="#f85d38" stroke="#83838b"/></g><g id="p-v53" class="stall food" data-raft="stop2" data-slot="EN" data-kind="box"><polygon points="226.10,241.00 250.50,241.00 250.50,301.60 226.10,301.60" fill="#f85d38" stroke="#83838b"/></g><g id="p-v52" class="stall goods" data-raft="stop2" data-slot="WS" data-kind="box"><polygon points="129.50,302.60 153.90,302.60 153.90,363.20 129.50,363.20" fill="#fcc653" stroke="#83838b"/></g><g id="p-v54" class="stall goods" data-raft="stop2" data-slot="ES" data-kind="box"><polygon points="226.10,302.60 250.50,302.60 250.50,363.20 226.10,363.20" fill="#fcc653" stroke="#83838b"/></g><g id="p-gangway-stop2" class="gangway"><polygon points="179.00,150.00 201.00,150.00 201.00,222.00 179.00,222.00" fill="#ffffff" stroke="#23791b"/></g></g><g id="p-stop-1" class="cluster"><polygon points="640.00,222.00 640.00,382.00 1084.00,382.00 1084.00,222.00" fill="#ffffff" stroke="#83838b"/><g id="p-raft-stop1-west" class="raft food-raft" data-cluster="stop-1"><polygon points="658.00,240.00 782.00,240.00 782.00,364.00 658.00,364.00" fill="#ffffff" stroke="#d6d6da"/></g><g id="p-v45" class="stall food" data-raft="stop1-west" data-slot="WN" data-kind="box"><polygon points="659.50,241.00 683.90,241.00 683.90,301.60 659.50,301.60" fill="#f85d38" stroke="#83838b"/></g><g id="p-v46" class="stall food" data-raft="stop1-west" data-slot="WS" data-kind="box"><polygon points="659.50,302.60 683.90,302.60 683.90,363.20 659.50,363.20" fill="#f85d38" stroke="#83838b"/></g><g id="p-raft-stop1-middle" class="raft goods-raft" data-cluster="stop-1"><polygon points="800.00,240.00 924.00,240.00 924.00,364.00 800.00,364.00" fill="#ffffff" stroke="#d6d6da"/></g><g id="p-v47" class="stall goods" data-raft="stop1-middle" data-slot="EN" data-kind="box"><polygon points="898.10,241.00 922.50,241.00 922.50,301.60 898.10,301.60" fill="#fcc653" stroke="#83838b"/></g><g id="p-v48" class="stall community" data-raft="stop1-middle" data-slot="ES" data-kind="box"><polygon points="898.10,302.60 922.50,302.60 922.50,363.20 898.10,363.20" fill="#3632ae" stroke="#83838b"/></g><g id="p-raft-stop1-east" class="raft food-raft" data-cluster="stop-1"><polygon points="942.00,240.00 1066.00,240.00 1066.00,364.00 942.00,364.00" fill="#ffffff" stroke="#d6d6da"/></g><g id="p-v49" class="stall food" data-raft="stop1-east" data-slot="WN" data-kind="box"><polygon points="943.50,241.00 967.90,241.00 967.90,301.60 943.50,301.60" fill="#f85d38" stroke="#83838b"/></g><g id="p-v50" class="stall food" data-raft="stop1-east" data-slot="WS" data-kind="box"><polygon points="943.50,302.60 967.90,302.60 967.90,363.20 943.50,363.20" fill="#f85d38" stroke="#83838b"/></g><g id="p-gangway-stop1" class="gangway"><polygon points="851.00,150.00 873.00,150.00 873.00,222.00 851.00,222.00" fill="#ffffff" stroke="#23791b"/></g></g><g id="p-main-market" class="cluster"><polygon points="1590.00,382.00 1732.00,382.00 1732.00,666.00 1892.00,666.00 1892.00,382.00 2016.00,382.00 2016.00,666.00 2176.00,666.00 2176.00,524.00 2318.00,524.00 2318.00,382.00 2442.00,382.00 2442.00,524.00 2584.00,524.00 2584.00,666.00 2744.00,666.00 2744.00,382.00 2886.00,382.00 2886.00,222.00 1590.00,222.00" fill="#ffffff" stroke="#83838b"/><g id="p-raft-A0" class="raft service-raft" data-cluster="main-market"><polygon points="1608.00,240.00 1732.00,240.00 1732.00,364.00 1608.00,364.00" fill="#ffffff" stroke="#d6d6da"/></g><g id="p-wc" class="service washroom"><polygon points="1609.50,241.00 1633.90,241.00 1633.90,301.60 1609.50,301.60" fill="#15125f" stroke="#83838b"/></g><g id="p-utility" class="service storage"><polygon points="1609.50,302.60 1633.90,302.60 1633.90,363.20 1609.50,363.20" fill="#ffffff" stroke="#8a8a90"/></g><g id="p-raft-A1" class="raft food-raft" data-cluster="main-market"><polygon points="1750.00,240.00 1874.00,240.00 1874.00,364.00 1750.00,364.00" fill="#ffffff" stroke="#d6d6da"/></g><g id="p-v1" class="stall food" data-raft="A1" data-slot="WN" data-kind="box"><polygon points="1751.50,241.00 1775.90,241.00 1775.90,301.60 1751.50,301.60" fill="#f85d38" stroke="#83838b"/></g><g id="p-v2" class="stall food" data-raft="A1" data-slot="EN" data-kind="box"><polygon points="1848.10,241.00 1872.50,241.00 1872.50,301.60 1848.10,301.60" fill="#f85d38" stroke="#83838b"/></g><g id="p-v3" class="stall food" data-raft="A1" data-slot="ES" data-kind="box"><polygon points="1848.10,302.60 1872.50,302.60 1872.50,363.20 1848.10,363.20" fill="#f85d38" stroke="#83838b"/></g><g id="p-raft-B1" class="raft food-raft" data-cluster="main-market"><polygon points="1750.00,382.00 1874.00,382.00 1874.00,506.00 1750.00,506.00" fill="#ffffff" stroke="#d6d6da"/></g><g id="p-v4" class="stall food" data-raft="B1" data-slot="WN" data-kind="box"><polygon points="1751.50,383.00 1775.90,383.00 1775.90,443.60 1751.50,443.60" fill="#f85d38" stroke="#83838b"/></g><g id="p-v6" class="stall food" data-raft="B1" data-slot="EN" data-kind="box"><polygon points="1848.10,383.00 1872.50,383.00 1872.50,443.60 1848.10,443.60" fill="#f85d38" stroke="#83838b"/></g><g id="p-v5" class="stall food" data-raft="B1" data-slot="WS" data-kind="box"><polygon points="1751.50,444.60 1775.90,444.60 1775.90,505.20 1751.50,505.20" fill="#f85d38" stroke="#83838b"/></g><g id="p-v7" class="stall goods" data-raft="B1" data-slot="ES" data-kind="box"><polygon points="1848.10,444.60 1872.50,444.60 1872.50,505.20 1848.10,505.20" fill="#fcc653" stroke="#83838b"/></g><g id="p-raft-C1" class="raft food-raft" data-cluster="main-market"><polygon points="1750.00,524.00 1874.00,524.00 1874.00,648.00 1750.00,648.00" fill="#ffffff" stroke="#d6d6da"/></g><g id="p-v8" class="stall food" data-raft="C1" data-slot="WN" data-kind="box"><polygon points="1751.50,525.00 1775.90,525.00 1775.90,585.60 1751.50,585.60" fill="#f85d38" stroke="#83838b"/></g><g id="p-v9" class="stall food" data-raft="C1" data-slot="WS" data-kind="box"><polygon points="1751.50,586.60 1775.90,586.60 1775.90,647.20 1751.50,647.20" fill="#f85d38" stroke="#83838b"/></g><g id="p-raft-A2" class="raft food-raft" data-cluster="main-market"><polygon points="1892.00,240.00 2016.00,240.00 2016.00,364.00 1892.00,364.00" fill="#ffffff" stroke="#d6d6da"/></g><g id="p-v11" class="stall food" data-raft="A2" data-slot="WN" data-kind="box"><polygon points="1893.50,241.00 1917.90,241.00 1917.90,301.60 1893.50,301.60" fill="#f85d38" stroke="#83838b"/></g><g id="p-v13" class="stall goods" data-raft="A2" data-slot="EN" data-kind="box"><polygon points="1990.10,241.00 2014.50,241.00 2014.50,301.60 1990.10,301.60" fill="#fcc653" stroke="#83838b"/></g><g id="p-v12" class="stall food" data-raft="A2" data-slot="WS" data-kind="box"><polygon points="1893.50,302.60 1917.90,302.60 1917.90,363.20 1893.50,363.20" fill="#f85d38" stroke="#83838b"/></g><g id="p-v14" class="stall food" data-raft="A2" data-slot="ES" data-kind="box"><polygon points="1990.10,302.60 2014.50,302.60 2014.50,363.20 1990.10,363.20" fill="#f85d38" stroke="#83838b"/></g><g id="p-raft-A3" class="raft food-raft" data-cluster="main-market"><polygon points="2034.00,240.00 2158.00,240.00 2158.00,364.00 2034.00,364.00" fill="#ffffff" stroke="#d6d6da"/></g><g id="p-v15" class="stall food" data-raft="A3" data-slot="WN" data-kind="box"><polygon points="2035.50,241.00 2059.90,241.00 2059.90,301.60 2035.50,301.60" fill="#f85d38" stroke="#83838b"/></g><g id="p-v16" class="stall food" data-raft="A3" data-slot="WS" data-kind="box"><polygon points="2035.50,302.60 2059.90,302.60 2059.90,363.20 2035.50,363.20" fill="#f85d38" stroke="#83838b"/></g><g id="p-raft-B3" class="raft food-raft" data-cluster="main-market"><polygon points="2034.00,382.00 2158.00,382.00 2158.00,506.00 2034.00,506.00" fill="#ffffff" stroke="#d6d6da"/></g><g id="p-v17" class="stall food" data-raft="B3" data-slot="WN" data-kind="box"><polygon points="2035.50,383.00 2059.90,383.00 2059.90,443.60 2035.50,443.60" fill="#f85d38" stroke="#83838b"/></g><g id="p-v18" class="stall food" data-raft="B3" data-slot="WS" data-kind="box"><polygon points="2035.50,444.60 2059.90,444.60 2059.90,505.20 2035.50,505.20" fill="#f85d38" stroke="#83838b"/></g><g id="p-raft-C3" class="raft food-raft" data-cluster="main-market"><polygon points="2034.00,524.00 2158.00,524.00 2158.00,648.00 2034.00,648.00" fill="#ffffff" stroke="#d6d6da"/></g><g id="p-v19" class="stall food" data-raft="C3" data-slot="WN" data-kind="box"><polygon points="2035.50,525.00 2059.90,525.00 2059.90,585.60 2035.50,585.60" fill="#f85d38" stroke="#83838b"/></g><g id="p-v21" class="stall food" data-raft="C3" data-slot="EN" data-kind="box"><polygon points="2132.10,525.00 2156.50,525.00 2156.50,585.60 2132.10,585.60" fill="#f85d38" stroke="#83838b"/></g><g id="p-v20" class="stall community" data-raft="C3" data-slot="WS" data-kind="box"><polygon points="2035.50,586.60 2059.90,586.60 2059.90,647.20 2035.50,647.20" fill="#3632ae" stroke="#83838b"/></g><g id="p-raft-A4" class="raft square-raft" data-cluster="main-market"><g id="p-square"><polygon points="2176.00,240.00 2300.00,240.00 2300.00,364.00 2176.00,364.00" fill="#3632ae" stroke="#d6d6da"/></g></g><g id="p-raft-B4" class="raft stage-raft" data-cluster="main-market"><polygon points="2176.00,382.00 2300.00,382.00 2300.00,506.00 2176.00,506.00" fill="#ffffff" stroke="#d6d6da"/></g><g id="p-stage" class="stage"><polygon points="2208.00,392.00 2268.00,392.00 2268.00,438.00 2208.00,438.00" fill="#3632ae" stroke="#83838b"/></g><g id="p-raft-A5" class="raft goods-raft" data-cluster="main-market"><polygon points="2318.00,240.00 2442.00,240.00 2442.00,364.00 2318.00,364.00" fill="#ffffff" stroke="#d6d6da"/></g><g id="p-v22" class="stall community" data-raft="A5" data-slot="WN" data-kind="box"><polygon points="2319.50,241.00 2343.90,241.00 2343.90,301.60 2319.50,301.60" fill="#3632ae" stroke="#83838b"/></g><g id="p-v23" class="stall food" data-raft="A5" data-slot="EN" data-kind="tent"><polygon points="2404.50,245.50 2440.50,245.50 2440.50,297.10 2404.50,297.10" fill="#f85d38" stroke="#83838b"/></g><g id="p-v24" class="stall goods" data-raft="A5" data-slot="ES" data-kind="box"><polygon points="2416.10,302.60 2440.50,302.60 2440.50,363.20 2416.10,363.20" fill="#fcc653" stroke="#83838b"/></g><g id="p-raft-A6" class="raft goods-raft" data-cluster="main-market"><polygon points="2460.00,240.00 2584.00,240.00 2584.00,364.00 2460.00,364.00" fill="#ffffff" stroke="#d6d6da"/></g><g id="p-v25" class="stall goods" data-raft="A6" data-slot="WN" data-kind="box"><polygon points="2461.50,241.00 2485.90,241.00 2485.90,301.60 2461.50,301.60" fill="#fcc653" stroke="#83838b"/></g><g id="p-v27" class="stall food" data-raft="A6" data-slot="EN" data-kind="box"><polygon points="2558.10,241.00 2582.50,241.00 2582.50,301.60 2558.10,301.60" fill="#f85d38" stroke="#83838b"/></g><g id="p-v26" class="stall goods" data-raft="A6" data-slot="WS" data-kind="box"><polygon points="2461.50,302.60 2485.90,302.60 2485.90,363.20 2461.50,363.20" fill="#fcc653" stroke="#83838b"/></g><g id="p-v28" class="stall goods" data-raft="A6" data-slot="ES" data-kind="box"><polygon points="2558.10,302.60 2582.50,302.60 2582.50,363.20 2558.10,363.20" fill="#fcc653" stroke="#83838b"/></g><g id="p-raft-B6" class="raft goods-raft" data-cluster="main-market"><polygon points="2460.00,382.00 2584.00,382.00 2584.00,506.00 2460.00,506.00" fill="#ffffff" stroke="#d6d6da"/></g><g id="p-v29" class="stall goods" data-raft="B6" data-slot="WN" data-kind="box"><polygon points="2461.50,383.00 2485.90,383.00 2485.90,443.60 2461.50,443.60" fill="#fcc653" stroke="#83838b"/></g><g id="p-v31" class="stall goods" data-raft="B6" data-slot="EN" data-kind="tent"><polygon points="2546.50,387.50 2582.50,387.50 2582.50,439.10 2546.50,439.10" fill="#fcc653" stroke="#83838b"/></g><g id="p-v30" class="stall goods" data-raft="B6" data-slot="WS" data-kind="box"><polygon points="2461.50,444.60 2485.90,444.60 2485.90,505.20 2461.50,505.20" fill="#fcc653" stroke="#83838b"/></g><g id="p-v32" class="stall food" data-raft="B6" data-slot="ES" data-kind="tent"><polygon points="2546.50,449.10 2582.50,449.10 2582.50,500.70 2546.50,500.70" fill="#f85d38" stroke="#83838b"/></g><g id="p-raft-A7" class="raft goods-raft" data-cluster="main-market"><polygon points="2602.00,240.00 2726.00,240.00 2726.00,364.00 2602.00,364.00" fill="#ffffff" stroke="#d6d6da"/></g><g id="p-v33" class="stall food" data-raft="A7" data-slot="WN" data-kind="box"><polygon points="2603.50,241.00 2627.90,241.00 2627.90,301.60 2603.50,301.60" fill="#f85d38" stroke="#83838b"/></g><g id="p-v35" class="stall community" data-raft="A7" data-slot="EN" data-kind="box"><polygon points="2700.10,241.00 2724.50,241.00 2724.50,301.60 2700.10,301.60" fill="#3632ae" stroke="#83838b"/></g><g id="p-v34" class="stall goods" data-raft="A7" data-slot="WS" data-kind="box"><polygon points="2603.50,302.60 2627.90,302.60 2627.90,363.20 2603.50,363.20" fill="#fcc653" stroke="#83838b"/></g><g id="p-v36" class="stall community" data-raft="A7" data-slot="ES" data-kind="tent"><polygon points="2688.50,307.10 2724.50,307.10 2724.50,358.70 2688.50,358.70" fill="#3632ae" stroke="#83838b"/></g><g id="p-raft-B7" class="raft goods-raft" data-cluster="main-market"><polygon points="2602.00,382.00 2726.00,382.00 2726.00,506.00 2602.00,506.00" fill="#ffffff" stroke="#d6d6da"/></g><g id="p-v37" class="stall goods" data-raft="B7" data-slot="WN" data-kind="box"><polygon points="2603.50,383.00 2627.90,383.00 2627.90,443.60 2603.50,443.60" fill="#fcc653" stroke="#83838b"/></g><g id="p-v39" class="stall food" data-raft="B7" data-slot="EN" data-kind="cart"><polygon points="2721.00,413.30 2720.63,410.45 2719.53,407.80 2717.78,405.52 2715.50,403.77 2712.85,402.67 2710.00,402.30 2707.15,402.67 2704.50,403.77 2702.22,405.52 2700.47,407.80 2699.37,410.45 2699.00,413.30 2699.37,416.15 2700.47,418.80 2702.22,421.08 2704.50,422.83 2707.15,423.93 2710.00,424.30 2712.85,423.93 2715.50,422.83 2717.78,421.08 2719.53,418.80 2720.63,416.15" fill="#f85d38" stroke="#83838b"/></g><g id="p-v38" class="stall goods" data-raft="B7" data-slot="WS" data-kind="box"><polygon points="2603.50,444.60 2627.90,444.60 2627.90,505.20 2603.50,505.20" fill="#fcc653" stroke="#83838b"/></g><g id="p-raft-C7" class="raft goods-raft" data-cluster="main-market"><polygon points="2602.00,524.00 2726.00,524.00 2726.00,648.00 2602.00,648.00" fill="#ffffff" stroke="#d6d6da"/></g><g id="p-v40" class="stall food" data-raft="C7" data-slot="WN" data-kind="box"><polygon points="2603.50,525.00 2627.90,525.00 2627.90,585.60 2603.50,585.60" fill="#f85d38" stroke="#83838b"/></g><g id="p-v41" class="stall food" data-raft="C7" data-slot="WS" data-kind="box"><polygon points="2603.50,586.60 2627.90,586.60 2627.90,647.20 2603.50,647.20" fill="#f85d38" stroke="#83838b"/></g><g id="p-raft-A8" class="raft goods-raft" data-cluster="main-market"><polygon points="2744.00,240.00 2868.00,240.00 2868.00,364.00 2744.00,364.00" fill="#ffffff" stroke="#d6d6da"/></g><g id="p-v43" class="stall community" data-raft="A8" data-slot="WN" data-kind="box"><polygon points="2745.50,241.00 2769.90,241.00 2769.90,301.60 2745.50,301.60" fill="#3632ae" stroke="#83838b"/></g><g id="p-v44" class="stall goods" data-raft="A8" data-slot="WS" data-kind="box"><polygon points="2745.50,302.60 2769.90,302.60 2769.90,363.20 2745.50,363.20" fill="#fcc653" stroke="#83838b"/></g><g id="p-v10" class="stall boat food" data-raft="C1" data-kind="boat"><polygon points="1767.00,697.25 1833.00,699.50 1857.00,684.50 1833.00,669.50 1767.00,671.75" fill="#f85d38" stroke="#83838b"/></g><g id="p-water-taxi" class="water-taxi"><polygon points="2188.00,553.40 2264.00,555.50 2288.00,541.50 2264.00,527.50 2188.00,529.60" fill="#ffffff" stroke="#23791b"/></g><g class="boat sail-boat visitor-boat"><polygon points="2021.50,695.40 2082.50,697.50 2106.50,683.50 2082.50,669.50 2021.50,671.60" fill="#ffffff" stroke="#a9a9b0"/></g><g class="boat motor-boat visitor-boat"><polygon points="2117.00,688.00 2152.00,689.50 2167.00,679.50 2152.00,669.50 2117.00,671.00" fill="#ffffff" stroke="#a9a9b0"/></g><g id="p-v42" class="stall boat food" data-raft="C7" data-kind="boat"><polygon points="2619.00,697.25 2685.00,699.50 2709.00,684.50 2685.00,669.50 2619.00,671.75" fill="#f85d38" stroke="#83838b"/></g><g id="p-gangway-1" class="gangway"><polygon points="1801.00,150.00 1823.00,150.00 1823.00,222.00 1801.00,222.00" fill="#ffffff" stroke="#23791b"/></g><g id="p-gangway-4" class="gangway"><polygon points="2227.00,150.00 2249.00,150.00 2249.00,222.00 2227.00,222.00" fill="#ffffff" stroke="#23791b"/></g><g id="p-gangway-7" class="gangway"><polygon points="2653.00,150.00 2675.00,150.00 2675.00,222.00 2653.00,222.00" fill="#ffffff" stroke="#23791b"/></g></g></g></svg></div>
   </div>
   <section id="pane-view" class="pane" aria-labelledby="view-h">
@@ -899,6 +908,7 @@ main{position:relative;flex:1 1 auto;min-height:420px;overflow:hidden}
 </footer>
 
 <div id="toast" role="status"></div>
+<div id="ghost" aria-hidden="true"></div>
 <div class="modal" id="modal"><div class="box" id="modal-box" role="dialog" aria-modal="true" aria-labelledby="modal-h"></div></div>
 
 <script type="application/json" id="eqm-data">{"about":"East Quay Market, peak season. Built by Source/web_axo.py from vendors.py (vendor list version 4).","axo":{"file":"axo.svg","width":3541,"height":2004,"scale_px_per_m":15.58,"projection":"page x = OX + S * 0.7071 * (x + y); page y = OY + S * (0.3536 * (x - y) - 0.8660 * z); world metres, x east, y north (dock wall y = 0, water y \u003c 0), z up","OX":1929.89,"OY":1069.96},"plan":{"file":"plan.svg","width":2958,"height":836,"scale_px_per_m":10.0,"projection":"page x = OX + S * x; page y = OY - S * y","OX":1608.0,"OY":150.0},"clusters":{"main-market":0.0,"stop-1":-95.0,"stop-2":-148.0},"groups":{"food":"#f85d38","goods":"#fcc653","community":"#3632ae","washrooms":"#15125f","storage and power":"#ffffff","storage line":"#8a8a90","gangways and water taxi":"#23791b"},"sections":{"Eat and drink":["Coffee and tea","Bakery","Hot food","Sweets"],"Fresh food":["Produce","Fish and seafood","Butcher","Honey and maple"],"Goods":["Ceramics","Soap and candles","Art and prints","Plants and flowers","Jewellery","Bags and hats","Gifts"],"Community":["Community"]},"season":"Peak season: Victoria Day weekend to mid October, Wednesday to Sunday. Night markets Friday and Saturday until 22:00.","vendors":[{"num":1,"id":"v1","name":"Mooring Coffee","group":"food","section":"Eat and drink","sub":"Coffee and tea","place":"A1 W north","where":{"area":"main","raft":"A1","i":1,"j":0,"slot":"WN"},"face":"E","hours":[["Wed, Thu","7:30 to 17:00"],["Fri, Sat","7:30 to 22:00"],["Sun","8:00 to 17:00"]],"about":"Espresso and batch brew from a small Toronto roaster: the first cup on the water.","good_to_know":"Opens earliest. Bring your own cup for 25 cents off.","axo":{"bbox":[1920.97,1156.09,2027.83,1244.47],"centre":[1974.4,1200.28],"top":[1967.79,1179.5]},"plan":{"bbox":[1751.5,241.0,1775.9,301.6],"centre":[1763.7,271.3]},"raft":"A1"},{"num":2,"id":"v2","name":"Greenbelt Greens","group":"food","section":"Fresh food","sub":"Produce","place":"A1 E north","where":{"area":"main","raft":"A1","i":1,"j":0,"slot":"EN"},"face":"W","hours":[["Wed, Thu","9:00 to 18:00"],["Fri, Sat","9:00 to 19:00"],["Sun","9:00 to 16:00"]],"about":"Salad greens, herbs and whatever the Greenbelt farms cut that morning.","good_to_know":"Best picks before noon.","axo":{"bbox":[2014.17,1202.69,2121.03,1291.07],"centre":[2067.6,1246.88],"top":[2074.21,1232.71]},"plan":{"bbox":[1848.1,241.0,1872.5,301.6],"centre":[1860.3,271.3]},"raft":"A1"},{"num":3,"id":"v3","name":"Quayside Crumb","group":"food","section":"Eat and drink","sub":"Bakery","place":"A1 E south","where":{"area":"main","raft":"A1","i":1,"j":0,"slot":"ES"},"face":"W","hours":[["Wed, Thu","8:00 to 15:00"],["Fri, Sat","8:00 to 15:00, 18:00 to 22:00"],["Sun","8:00 to 14:00"]],"about":"Croissants, morning buns and seeded loaves baked overnight.","good_to_know":"Often sold out by 13:00 on Saturdays.","axo":{"bbox":[1946.31,1236.62,2053.17,1325.0],"centre":[1999.74,1280.81],"top":[2006.35,1266.64]},"plan":{"bbox":[1848.1,302.6,1872.5,363.2],"centre":[1860.3,332.9]},"raft":"A1"},{"num":4,"id":"v4","name":"Root & Stem","group":"food","section":"Fresh food","sub":"Produce","place":"B1 W north","where":{"area":"main","raft":"B1","i":1,"j":1,"slot":"WN"},"face":"E","hours":[["Wed, Thu","9:00 to 18:00"],["Fri, Sat","9:00 to 19:00"],["Sun","9:00 to 16:00"]],"about":"Root vegetables, onions and garlic, heirloom tomatoes in season.","good_to_know":"Bulk boxes on Sundays.","axo":{"bbox":[1764.53,1234.31,1871.39,1322.69],"centre":[1817.96,1278.5],"top":[1811.35,1257.72]},"plan":{"bbox":[1751.5,383.0,1775.9,443.6],"centre":[1763.7,413.3]},"raft":"B1"},{"num":5,"id":"v5","name":"Two Farms Butcher","group":"food","section":"Fresh food","sub":"Butcher","place":"B1 W south","where":{"area":"main","raft":"B1","i":1,"j":1,"slot":"WS"},"face":"E","hours":[["Wed, Thu","9:00 to 17:00"],["Fri, Sat","9:00 to 18:00"],["Sun","9:00 to 15:00"]],"about":"Pasture raised beef and pork from two Grey County farms.","good_to_know":"Cooler bags at the counter; vacuum packing on request.","axo":{"bbox":[1696.67,1268.24,1803.53,1356.62],"centre":[1750.1,1312.43],"top":[1743.49,1291.65]},"plan":{"bbox":[1751.5,444.6,1775.9,505.2],"centre":[1763.7,474.9]},"raft":"B1"},{"num":6,"id":"v6","name":"Barnside Poultry","group":"food","section":"Fresh food","sub":"Butcher","place":"B1 E north","where":{"area":"main","raft":"B1","i":1,"j":1,"slot":"EN"},"face":"W","hours":[["Wed, Thu","9:00 to 17:00"],["Fri, Sat","9:00 to 18:00"],["Sun","9:00 to 15:00"]],"about":"Whole chickens, eggs and house sausages.","good_to_know":"Order whole birds by Thursday for the weekend.","axo":{"bbox":[1857.73,1280.91,1964.6,1369.29],"centre":[1911.16,1325.1],"top":[1917.77,1310.93]},"plan":{"bbox":[1848.1,383.0,1872.5,443.6],"centre":[1860.3,413.3]},"raft":"B1"},{"num":7,"id":"v7","name":"Balcony Jungle","group":"goods","section":"Goods","sub":"Plants and flowers","place":"B1 E south","where":{"area":"main","raft":"B1","i":1,"j":1,"slot":"ES"},"face":"W","hours":[["Wed, Thu","9:00 to 18:00"],["Fri, Sat","9:00 to 20:00"],["Sun","9:00 to 17:00"]],"about":"Houseplants and herbs sized for a condo balcony.","good_to_know":"Free repotting with any pot.","axo":{"bbox":[1789.87,1314.84,1896.73,1403.22],"centre":[1843.3,1359.03],"top":[1849.91,1344.86]},"plan":{"bbox":[1848.1,444.6,1872.5,505.2],"centre":[1860.3,474.9]},"raft":"B1"},{"num":8,"id":"v8","name":"Net & Scale","group":"food","section":"Fresh food","sub":"Fish and seafood","place":"C1 W north","where":{"area":"main","raft":"C1","i":1,"j":2,"slot":"WN"},"face":"E","hours":[["Wed, Thu","9:00 to 17:00"],["Fri, Sat","9:00 to 19:00"],["Sun","9:00 to 15:00"]],"about":"Lake fish and Atlantic seafood on ice.","good_to_know":"Filleting while you wait.","axo":{"bbox":[1608.09,1312.53,1714.96,1400.9],"centre":[1661.53,1356.72],"top":[1654.92,1335.94]},"plan":{"bbox":[1751.5,525.0,1775.9,585.6],"centre":[1763.7,555.3]},"raft":"C1"},{"num":9,"id":"v9","name":"Smoke & Pickerel","group":"food","section":"Fresh food","sub":"Fish and seafood","place":"C1 W south","where":{"area":"main","raft":"C1","i":1,"j":2,"slot":"WS"},"face":"E","hours":[["Wed, Thu","9:00 to 17:00"],["Fri, Sat","9:00 to 19:00"],["Sun","9:00 to 15:00"]],"about":"Hot and cold smoked fish, dips and pickled herring.","good_to_know":"Ask for a taste at the counter.","axo":{"bbox":[1540.23,1346.46,1647.09,1434.84],"centre":[1593.66,1390.65],"top":[1587.05,1369.87]},"plan":{"bbox":[1751.5,586.6,1775.9,647.2],"centre":[1763.7,616.9]},"raft":"C1"},{"num":10,"id":"v10","name":"Lake Catch Fishmonger","group":"food","section":"Fresh food","sub":"Fish and seafood","place":"C1 boat","where":{"area":"boat","raft":"C1","i":1,"j":2},"face":null,"hours":[["Wed to Sat","7:00 to 14:00, or until sold out"],["Sun","7:00 to 12:00"]],"about":"A working fish boat moored off raft C1, selling the morning catch from the deck.","good_to_know":"Whitefish and perch most days, while it lasts.","axo":{"bbox":[1499.69,1407.0,1631.89,1509.8],"centre":[1565.79,1458.4],"top":[1565.79,1440.05]},"plan":{"bbox":[1767.0,669.5,1857.0,699.5],"centre":[1812.0,684.5]},"raft":"C1"},{"num":11,"id":"v11","name":"Nori Dock","group":"food","section":"Eat and drink","sub":"Hot food","place":"A2 W north","where":{"area":"main","raft":"A2","i":2,"j":0,"slot":"WN"},"face":"E","hours":[["Wed, Thu","11:30 to 20:00"],["Fri, Sat","11:30 to 22:00"],["Sun","11:30 to 19:00"]],"about":"Hand rolls and rice bowls.","good_to_know":"Vegan rolls every day.","axo":{"bbox":[2077.41,1234.31,2184.27,1322.69],"centre":[2130.84,1278.5],"top":[2124.23,1257.72]},"plan":{"bbox":[1893.5,241.0,1917.9,301.6],"centre":[1905.7,271.3]},"raft":"A2"},{"num":12,"id":"v12","name":"Long Pier Noodles","group":"food","section":"Eat and drink","sub":"Hot food","place":"A2 W south","where":{"area":"main","raft":"A2","i":2,"j":0,"slot":"WS"},"face":"E","hours":[["Wed, Thu","11:30 to 20:00"],["Fri, Sat","11:30 to 22:00"],["Sun","11:30 to 19:00"]],"about":"Hand pulled noodles in broth or wok fried.","good_to_know":"Shortest line before 12:00.","axo":{"bbox":[2009.54,1268.24,2116.41,1356.62],"centre":[2062.98,1312.43],"top":[2056.37,1291.65]},"plan":{"bbox":[1893.5,302.6,1917.9,363.2],"centre":[1905.7,332.9]},"raft":"A2"},{"num":13,"id":"v13","name":"Knot & Canvas","group":"goods","section":"Goods","sub":"Bags and hats","place":"A2 E north","where":{"area":"main","raft":"A2","i":2,"j":0,"slot":"EN"},"face":"W","hours":[["Wed, Thu","11:00 to 19:00"],["Fri, Sat","11:00 to 22:00"],["Sun","11:00 to 18:00"]],"about":"Waxed canvas totes and rope hats, made in Toronto.","good_to_know":"Free repairs on anything they made.","axo":{"bbox":[2170.61,1280.91,2277.47,1369.29],"centre":[2224.04,1325.1],"top":[2230.65,1310.93]},"plan":{"bbox":[1990.1,241.0,2014.5,301.6],"centre":[2002.3,271.3]},"raft":"A2"},{"num":14,"id":"v14","name":"Orchard Row","group":"food","section":"Fresh food","sub":"Produce","place":"A2 E south","where":{"area":"main","raft":"A2","i":2,"j":0,"slot":"ES"},"face":"W","hours":[["Wed, Thu","9:00 to 18:00"],["Fri, Sat","9:00 to 19:00"],["Sun","9:00 to 16:00"]],"about":"Ontario apples, pears, stone fruit and fresh cider.","good_to_know":"Hot cider by the cup at night markets.","axo":{"bbox":[2102.75,1314.84,2209.61,1403.22],"centre":[2156.18,1359.03],"top":[2162.79,1344.86]},"plan":{"bbox":[1990.1,302.6,2014.5,363.2],"centre":[2002.3,332.9]},"raft":"A2"},{"num":15,"id":"v15","name":"Driftwood Cafe","group":"food","section":"Eat and drink","sub":"Coffee and tea","place":"A3 W north","where":{"area":"main","raft":"A3","i":3,"j":0,"slot":"WN"},"face":"E","hours":[["Wed, Thu","7:30 to 17:00"],["Fri, Sat","7:30 to 22:00"],["Sun","8:00 to 17:00"]],"about":"Pour over, iced tea and a slice of something.","good_to_know":"Tables on the A3 deck.","axo":{"bbox":[2233.84,1312.53,2340.71,1400.9],"centre":[2287.28,1356.72],"top":[2280.67,1335.94]},"plan":{"bbox":[2035.5,241.0,2059.9,301.6],"centre":[2047.7,271.3]},"raft":"A3"},{"num":16,"id":"v16","name":"Buoy Burger","group":"food","section":"Eat and drink","sub":"Hot food","place":"A3 W south","where":{"area":"main","raft":"A3","i":3,"j":0,"slot":"WS"},"face":"E","hours":[["Wed, Thu","11:30 to 20:00"],["Fri, Sat","11:30 to 22:00"],["Sun","11:30 to 19:00"]],"about":"Smash burgers and a plant based patty.","good_to_know":"Kids' meal under $9.","axo":{"bbox":[2165.98,1346.46,2272.84,1434.84],"centre":[2219.41,1390.65],"top":[2212.8,1369.87]},"plan":{"bbox":[2035.5,302.6,2059.9,363.2],"centre":[2047.7,332.9]},"raft":"A3"},{"num":17,"id":"v17","name":"Pier Pie Pizza","group":"food","section":"Eat and drink","sub":"Hot food","place":"B3 W north","where":{"area":"main","raft":"B3","i":3,"j":1,"slot":"WN"},"face":"E","hours":[["Wed, Thu","11:30 to 20:00"],["Fri, Sat","11:30 to 22:00"],["Sun","11:30 to 19:00"]],"about":"Wood fired pizza from a box oven.","good_to_know":"Slices until 15:00, whole pies after.","axo":{"bbox":[2077.41,1390.75,2184.27,1479.12],"centre":[2130.84,1434.93],"top":[2124.23,1414.16]},"plan":{"bbox":[2035.5,383.0,2059.9,443.6],"centre":[2047.7,413.3]},"raft":"B3"},{"num":18,"id":"v18","name":"Hen & Harbour","group":"food","section":"Eat and drink","sub":"Hot food","place":"B3 W south","where":{"area":"main","raft":"B3","i":3,"j":1,"slot":"WS"},"face":"E","hours":[["Wed, Thu","11:30 to 20:00"],["Fri, Sat","11:30 to 22:00"],["Sun","11:30 to 19:00"]],"about":"Fried chicken sandwiches and rice bowls.","good_to_know":"Gluten free batter on request.","axo":{"bbox":[2009.54,1424.68,2116.41,1513.05],"centre":[2062.98,1468.87],"top":[2056.37,1448.09]},"plan":{"bbox":[2035.5,444.6,2059.9,505.2],"centre":[2047.7,474.9]},"raft":"B3"},{"num":19,"id":"v19","name":"The Battered Anchor","group":"food","section":"Eat and drink","sub":"Hot food","place":"C3 W north","where":{"area":"main","raft":"C3","i":3,"j":2,"slot":"WN"},"face":"E","hours":[["Wed, Thu","11:30 to 20:00"],["Fri, Sat","11:30 to 22:00"],["Sun","11:30 to 19:00"]],"about":"Fish and chips made with the lake catch from the fish boat at C1.","good_to_know":"Halibut on weekends.","axo":{"bbox":[1920.97,1468.96,2027.83,1557.34],"centre":[1974.4,1513.15],"top":[1967.79,1492.37]},"plan":{"bbox":[2035.5,525.0,2059.9,585.6],"centre":[2047.7,555.3]},"raft":"C3"},{"num":20,"id":"v20","name":"Neighbour Table","group":"community","section":"Community","sub":"Community","place":"C3 W south","where":{"area":"main","raft":"C3","i":3,"j":2,"slot":"WS"},"face":"E","hours":[["Thu","12:00 to 18:00"],["Fri, Sat","12:00 to 21:00"],["Sun","10:00 to 17:00"]],"about":"A community kitchen table hosted by a different local group each week, with free tastings.","good_to_know":"See the board for this week's host.","axo":{"bbox":[1853.11,1502.9,1959.97,1591.27],"centre":[1906.54,1547.08],"top":[1899.93,1526.31]},"plan":{"bbox":[2035.5,586.6,2059.9,647.2],"centre":[2047.7,616.9]},"raft":"C3"},{"num":21,"id":"v21","name":"Gravy Boat Poutine","group":"food","section":"Eat and drink","sub":"Hot food","place":"C3 E north","where":{"area":"main","raft":"C3","i":3,"j":2,"slot":"EN"},"face":"W","hours":[["Wed, Thu","11:30 to 20:00"],["Fri, Sat","11:30 to 22:00"],["Sun","11:30 to 19:00"]],"about":"Poutine with a dozen toppings.","good_to_know":"Late poutine special on night markets.","axo":{"bbox":[2014.17,1515.56,2121.03,1603.94],"centre":[2067.6,1559.75],"top":[2074.21,1545.59]},"plan":{"bbox":[2132.1,525.0,2156.5,585.6],"centre":[2144.3,555.3]},"raft":"C3"},{"num":22,"id":"v22","name":"Little Dock","group":"community","section":"Community","sub":"Community","place":"A5 W north","where":{"area":"main","raft":"A5","i":5,"j":0,"slot":"WN"},"face":"W","hours":[["Wed to Fri","10:00 to 16:00"],["Sat, Sun","9:30 to 17:00"]],"about":"Free play corner and story time for small kids.","good_to_know":"Story time Saturday and Sunday at 10:30.","axo":{"bbox":[2533.5,1462.35,2640.36,1550.73],"centre":[2586.93,1506.54],"top":[2593.54,1492.37]},"plan":{"bbox":[2319.5,241.0,2343.9,301.6],"centre":[2331.7,271.3]},"raft":"A5"},{"num":23,"id":"v23","name":"Lakeshore Press","group":"food","section":"Eat and drink","sub":"Coffee and tea","place":"A5 E north","where":{"area":"main","raft":"A5","i":5,"j":0,"slot":"EN"},"face":"W","hours":[["Wed, Thu","7:30 to 17:00"],["Fri, Sat","7:30 to 22:00"],["Sun","8:00 to 17:00"]],"about":"Cold press juice and espresso from a tent beside the square.","good_to_know":"Juice of the week on the board.","axo":{"bbox":[2643.12,1499.49,2744.03,1602.56],"centre":[2693.57,1551.03],"top":[2693.57,1524.72]},"plan":{"bbox":[2404.5,245.5,2440.5,297.1],"centre":[2422.5,271.3]},"raft":"A5"},{"num":24,"id":"v24","name":"East Quay Goods","group":"goods","section":"Goods","sub":"Gifts","place":"A5 E south","where":{"area":"main","raft":"A5","i":5,"j":0,"slot":"ES"},"face":"W","hours":[["Wed, Thu","11:00 to 19:00"],["Fri, Sat","11:00 to 22:00"],["Sun","11:00 to 18:00"]],"about":"The market's own shop: maps, tote bags and local gifts.","good_to_know":"Lost and found and market information here too.","axo":{"bbox":[2572.06,1549.5,2678.92,1637.87],"centre":[2625.49,1593.69],"top":[2632.1,1579.52]},"plan":{"bbox":[2416.1,302.6,2440.5,363.2],"centre":[2428.3,332.9]},"raft":"A5"},{"num":25,"id":"v25","name":"Slip & Glaze","group":"goods","section":"Goods","sub":"Ceramics","place":"A6 W north","where":{"area":"main","raft":"A6","i":6,"j":0,"slot":"WN"},"face":"E","hours":[["Wed, Thu","11:00 to 19:00"],["Fri, Sat","11:00 to 22:00"],["Sun","11:00 to 18:00"]],"about":"Wheel thrown mugs and bowls.","good_to_know":"Seconds shelf at the back.","axo":{"bbox":[2703.16,1547.18,2810.02,1635.56],"centre":[2756.59,1591.37],"top":[2749.98,1570.59]},"plan":{"bbox":[2461.5,241.0,2485.9,301.6],"centre":[2473.7,271.3]},"raft":"A6"},{"num":26,"id":"v26","name":"Lather Lake Soap Co.","group":"goods","section":"Goods","sub":"Soap and candles","place":"A6 W south","where":{"area":"main","raft":"A6","i":6,"j":0,"slot":"WS"},"face":"E","hours":[["Wed, Thu","11:00 to 19:00"],["Fri, Sat","11:00 to 22:00"],["Sun","11:00 to 18:00"]],"about":"Cold process soaps and shampoo bars.","good_to_know":"Bring a tin for refills.","axo":{"bbox":[2635.29,1581.11,2742.16,1669.49],"centre":[2688.73,1625.3],"top":[2682.12,1604.52]},"plan":{"bbox":[2461.5,302.6,2485.9,363.2],"centre":[2473.7,332.9]},"raft":"A6"},{"num":27,"id":"v27","name":"Slipway Sourdough","group":"food","section":"Eat and drink","sub":"Bakery","place":"A6 E north","where":{"area":"main","raft":"A6","i":6,"j":0,"slot":"EN"},"face":"W","hours":[["Wed, Thu","8:00 to 15:00"],["Fri, Sat","8:00 to 15:00, 18:00 to 22:00"],["Sun","8:00 to 14:00"]],"about":"Long ferment sourdough and focaccia.","good_to_know":"Loaves sliced on request.","axo":{"bbox":[2796.36,1593.78,2903.22,1682.16],"centre":[2849.79,1637.97],"top":[2856.4,1623.8]},"plan":{"bbox":[2558.1,241.0,2582.5,301.6],"centre":[2570.3,271.3]},"raft":"A6"},{"num":28,"id":"v28","name":"Easel East","group":"goods","section":"Goods","sub":"Art and prints","place":"A6 E south","where":{"area":"main","raft":"A6","i":6,"j":0,"slot":"ES"},"face":"W","hours":[["Wed, Thu","11:00 to 19:00"],["Fri, Sat","11:00 to 22:00"],["Sun","11:00 to 18:00"]],"about":"Prints and small originals of the waterfront.","good_to_know":"Framing orders ready in a week.","axo":{"bbox":[2728.5,1627.72,2835.36,1716.09],"centre":[2781.93,1671.9],"top":[2788.54,1657.74]},"plan":{"bbox":[2558.1,302.6,2582.5,363.2],"centre":[2570.3,332.9]},"raft":"A6"},{"num":29,"id":"v29","name":"Kiln Dock Ceramics","group":"goods","section":"Goods","sub":"Ceramics","place":"B6 W north","where":{"area":"main","raft":"B6","i":6,"j":1,"slot":"WN"},"face":"E","hours":[["Wed, Thu","11:00 to 19:00"],["Fri, Sat","11:00 to 22:00"],["Sun","11:00 to 18:00"]],"about":"Planters and vases, with a small kiln on the raft.","good_to_know":"Kiln demo Sundays at 14:00.","axo":{"bbox":[2546.72,1625.4,2653.58,1713.78],"centre":[2600.15,1669.59],"top":[2593.54,1648.81]},"plan":{"bbox":[2461.5,383.0,2485.9,443.6],"centre":[2473.7,413.3]},"raft":"B6"},{"num":30,"id":"v30","name":"Tidewash Soapworks","group":"goods","section":"Goods","sub":"Soap and candles","place":"B6 W south","where":{"area":"main","raft":"B6","i":6,"j":1,"slot":"WS"},"face":"E","hours":[["Wed, Thu","11:00 to 19:00"],["Fri, Sat","11:00 to 22:00"],["Sun","11:00 to 18:00"]],"about":"Hand soaps and candles scented with Ontario plants.","good_to_know":"Gift boxes made up while you wait.","axo":{"bbox":[2478.86,1659.33,2585.72,1747.71],"centre":[2532.29,1703.52],"top":[2525.68,1682.74]},"plan":{"bbox":[2461.5,444.6,2485.9,505.2],"centre":[2473.7,474.9]},"raft":"B6"},{"num":31,"id":"v31","name":"Beach Glass Jewellery","group":"goods","section":"Goods","sub":"Jewellery","place":"B6 E north","where":{"area":"main","raft":"B6","i":6,"j":1,"slot":"EN"},"face":"W","hours":[["Wed, Thu","11:00 to 19:00"],["Fri, Sat","11:00 to 22:00"],["Sun","11:00 to 18:00"]],"about":"Jewellery set with lake glass found along the shore.","good_to_know":"Custom pieces in two weeks.","axo":{"bbox":[2643.12,1655.92,2744.03,1759.0],"centre":[2693.57,1707.46],"top":[2693.57,1681.15]},"plan":{"bbox":[2546.5,387.5,2582.5,439.1],"centre":[2564.5,413.3]},"raft":"B6"},{"num":32,"id":"v32","name":"Rooftop Hive Honey","group":"food","section":"Fresh food","sub":"Honey and maple","place":"B6 E south","where":{"area":"main","raft":"B6","i":6,"j":1,"slot":"ES"},"face":"W","hours":[["Wed, Thu","10:00 to 18:00"],["Fri, Sat","10:00 to 22:00"],["Sun","10:00 to 17:00"]],"about":"Honey from city rooftop hives, labelled by neighbourhood.","good_to_know":"Free tasting flight.","axo":{"bbox":[2575.25,1689.86,2676.17,1792.93],"centre":[2625.71,1741.39],"top":[2625.71,1715.08]},"plan":{"bbox":[2546.5,449.1,2582.5,500.7],"centre":[2564.5,474.9]},"raft":"B6"},{"num":33,"id":"v33","name":"Low Tide Tea Bar","group":"food","section":"Eat and drink","sub":"Coffee and tea","place":"A7 W north","where":{"area":"main","raft":"A7","i":7,"j":0,"slot":"WN"},"face":"E","hours":[["Wed, Thu","7:30 to 17:00"],["Fri, Sat","7:30 to 22:00"],["Sun","8:00 to 17:00"]],"about":"Loose leaf tea, iced tea and matcha.","good_to_know":"Refill your tin at a lower price.","axo":{"bbox":[2859.59,1625.4,2966.46,1713.78],"centre":[2913.03,1669.59],"top":[2906.42,1648.81]},"plan":{"bbox":[2603.5,241.0,2627.9,301.6],"centre":[2615.7,271.3]},"raft":"A7"},{"num":34,"id":"v34","name":"Made on the Lake","group":"goods","section":"Goods","sub":"Gifts","place":"A7 W south","where":{"area":"main","raft":"A7","i":7,"j":0,"slot":"WS"},"face":"E","hours":[["Wed, Thu","11:00 to 19:00"],["Fri, Sat","11:00 to 22:00"],["Sun","11:00 to 18:00"]],"about":"Gifts from twenty small makers around the lake.","good_to_know":"Maker of the month at the front.","axo":{"bbox":[2791.73,1659.33,2898.59,1747.71],"centre":[2845.16,1703.52],"top":[2838.55,1682.74]},"plan":{"bbox":[2603.5,302.6,2627.9,363.2],"centre":[2615.7,332.9]},"raft":"A7"},{"num":35,"id":"v35","name":"Student Stall","group":"community","section":"Community","sub":"Community","place":"A7 E north","where":{"area":"main","raft":"A7","i":7,"j":0,"slot":"EN"},"face":"W","hours":[["Thu","12:00 to 18:00"],["Fri, Sat","12:00 to 21:00"],["Sun","10:00 to 17:00"]],"about":"A rotating stall for student makers and designers.","good_to_know":"A new school each month.","axo":{"bbox":[2952.8,1672.0,3059.66,1760.38],"centre":[3006.23,1716.19],"top":[3012.84,1702.02]},"plan":{"bbox":[2700.1,241.0,2724.5,301.6],"centre":[2712.3,271.3]},"raft":"A7"},{"num":36,"id":"v36","name":"Swap Shelf","group":"community","section":"Community","sub":"Community","place":"A7 E south","where":{"area":"main","raft":"A7","i":7,"j":0,"slot":"ES"},"face":"W","hours":[["Wed to Sun","Open all market hours, self serve"]],"about":"Bring a book or a toy, take one home.","good_to_know":"Free, always.","axo":{"bbox":[2888.13,1689.86,2989.04,1792.93],"centre":[2938.58,1741.39],"top":[2938.58,1715.08]},"plan":{"bbox":[2688.5,307.1,2724.5,358.7],"centre":[2706.5,332.9]},"raft":"A7"},{"num":37,"id":"v37","name":"Suds & Cedar","group":"goods","section":"Goods","sub":"Soap and candles","place":"B7 W north","where":{"area":"main","raft":"B7","i":7,"j":1,"slot":"WN"},"face":"E","hours":[["Wed, Thu","11:00 to 19:00"],["Fri, Sat","11:00 to 22:00"],["Sun","11:00 to 18:00"]],"about":"Candles and bath goods that smell like a cottage.","good_to_know":"Candle wick trimming is free.","axo":{"bbox":[2703.16,1703.62,2810.02,1792.0],"centre":[2756.59,1747.81],"top":[2749.98,1727.03]},"plan":{"bbox":[2603.5,383.0,2627.9,443.6],"centre":[2615.7,413.3]},"raft":"B7"},{"num":38,"id":"v38","name":"Silver Shoal","group":"goods","section":"Goods","sub":"Jewellery","place":"B7 W south","where":{"area":"main","raft":"B7","i":7,"j":1,"slot":"WS"},"face":"E","hours":[["Wed, Thu","11:00 to 19:00"],["Fri, Sat","11:00 to 22:00"],["Sun","11:00 to 18:00"]],"about":"Silver rings and chains, made on site.","good_to_know":"Ring sizing while you wait.","axo":{"bbox":[2635.29,1737.55,2742.16,1825.93],"centre":[2688.73,1781.74],"top":[2682.12,1760.96]},"plan":{"bbox":[2603.5,444.6,2627.9,505.2],"centre":[2615.7,474.9]},"raft":"B7"},{"num":39,"id":"v39","name":"Sugar Bush Maple","group":"food","section":"Fresh food","sub":"Honey and maple","place":"B7 E north","where":{"area":"main","raft":"B7","i":7,"j":1,"slot":"EN"},"face":"W","hours":[["Wed, Thu","10:00 to 18:00"],["Fri, Sat","10:00 to 22:00"],["Sun","10:00 to 17:00"]],"about":"Maple syrup, maple butter and taffy from a cart.","good_to_know":"Maple taffy on ice at night markets.","axo":{"bbox":[2829.63,1769.69,2878.1,1826.04],"centre":[2853.87,1797.86],"top":[2853.87,1781.81]},"plan":{"bbox":[2699.0,402.3,2721.0,424.3],"centre":[2710.0,413.3]},"raft":"B7"},{"num":40,"id":"v40","name":"Bee Line Apiary","group":"food","section":"Fresh food","sub":"Honey and maple","place":"C7 W north","where":{"area":"main","raft":"C7","i":7,"j":2,"slot":"WN"},"face":"E","hours":[["Wed, Thu","10:00 to 18:00"],["Fri, Sat","10:00 to 22:00"],["Sun","10:00 to 17:00"]],"about":"Raw honey, comb and beeswax wraps.","good_to_know":"Ask to see the observation hive.","axo":{"bbox":[2546.72,1781.84,2653.58,1870.22],"centre":[2600.15,1826.03],"top":[2593.54,1805.25]},"plan":{"bbox":[2603.5,525.0,2627.9,585.6],"centre":[2615.7,555.3]},"raft":"C7"},{"num":41,"id":"v41","name":"Tap & Tin","group":"food","section":"Fresh food","sub":"Honey and maple","place":"C7 W south","where":{"area":"main","raft":"C7","i":7,"j":2,"slot":"WS"},"face":"E","hours":[["Wed, Thu","10:00 to 18:00"],["Fri, Sat","10:00 to 22:00"],["Sun","10:00 to 17:00"]],"about":"Maple and honey sodas on tap, or canned to go.","good_to_know":"Bring a growler for a fill.","axo":{"bbox":[2478.86,1815.77,2585.72,1904.15],"centre":[2532.29,1859.96],"top":[2525.68,1839.18]},"plan":{"bbox":[2603.5,586.6,2627.9,647.2],"centre":[2615.7,616.9]},"raft":"C7"},{"num":42,"id":"v42","name":"Cold Water Shellfish","group":"food","section":"Fresh food","sub":"Fish and seafood","place":"C7 boat","where":{"area":"boat","raft":"C7","i":7,"j":2},"face":null,"hours":[["Wed, Thu","11:00 to 19:00"],["Fri, Sat","11:00 to 22:00, oyster bar from 17:00"],["Sun","11:00 to 18:00"]],"about":"Oysters and mussels from a shellfish boat moored off raft C7.","good_to_know":"Oyster bar on Friday and Saturday nights.","axo":{"bbox":[2438.31,1876.31,2570.52,1979.11],"centre":[2504.42,1927.71],"top":[2504.42,1909.36]},"plan":{"bbox":[2619.0,669.5,2709.0,699.5],"centre":[2664.0,684.5]},"raft":"C7"},{"num":43,"id":"v43","name":"Fix-It Float","group":"community","section":"Community","sub":"Community","place":"A8 W north","where":{"area":"main","raft":"A8","i":8,"j":0,"slot":"WN"},"face":"E","hours":[["Thu","12:00 to 18:00"],["Fri, Sat","12:00 to 21:00"],["Sun","10:00 to 17:00"]],"about":"Volunteer repair cafe for bikes, lamps, zips and small electronics.","good_to_know":"Free; donations welcome.","axo":{"bbox":[3016.03,1703.62,3122.89,1792.0],"centre":[3069.46,1747.81],"top":[3062.85,1727.03]},"plan":{"bbox":[2745.5,241.0,2769.9,301.6],"centre":[2757.7,271.3]},"raft":"A8"},{"num":44,"id":"v44","name":"Harbour Light Photo","group":"goods","section":"Goods","sub":"Art and prints","place":"A8 W south","where":{"area":"main","raft":"A8","i":8,"j":0,"slot":"WS"},"face":"E","hours":[["Wed, Thu","11:00 to 19:00"],["Fri, Sat","11:00 to 22:00"],["Sun","11:00 to 18:00"]],"about":"Photo prints of the harbour and quick portraits on the deck.","good_to_know":"Portraits printed in ten minutes.","axo":{"bbox":[2948.17,1737.55,3055.03,1825.93],"centre":[3001.6,1781.74],"top":[2994.99,1760.96]},"plan":{"bbox":[2745.5,302.6,2769.9,363.2],"centre":[2757.7,332.9]},"raft":"A8"},{"num":45,"id":"v45","name":"Foghorn Roasters","group":"food","section":"Eat and drink","sub":"Coffee and tea","place":"Stop 1 west raft W north","where":{"area":"stop","stop":1,"raft":"West","i":0,"slot":"WN"},"face":"E","hours":[["Wed, Thu","7:30 to 17:00"],["Fri, Sat","7:30 to 22:00"],["Sun","8:00 to 17:00"]],"about":"A small batch roaster at Stop 1.","good_to_know":"Beans roasted on Tuesdays, sold Wednesday on.","axo":{"bbox":[717.94,554.58,824.81,642.95],"centre":[771.37,598.76],"top":[764.76,577.99]},"plan":{"bbox":[659.5,241.0,683.9,301.6],"centre":[671.7,271.3]},"raft":"stop1-west"},{"num":46,"id":"v46","name":"Butter & Buoy","group":"food","section":"Eat and drink","sub":"Bakery","place":"Stop 1 west raft W south","where":{"area":"stop","stop":1,"raft":"West","i":0,"slot":"WS"},"face":"E","hours":[["Wed, Thu","8:00 to 15:00"],["Fri, Sat","8:00 to 15:00, 18:00 to 22:00"],["Sun","8:00 to 14:00"]],"about":"Butter tarts, scones and hand pies.","good_to_know":"Runny or firm butter tarts, your call.","axo":{"bbox":[650.08,588.51,756.94,676.88],"centre":[703.51,632.7],"top":[696.9,611.92]},"plan":{"bbox":[659.5,302.6,683.9,363.2],"centre":[671.7,332.9]},"raft":"stop1-west"},{"num":47,"id":"v47","name":"Print Pier","group":"goods","section":"Goods","sub":"Art and prints","place":"Stop 1 middle raft E north","where":{"area":"stop","stop":1,"raft":"Middle","i":1,"slot":"EN"},"face":"W","hours":[["Wed, Thu","11:00 to 19:00"],["Fri, Sat","11:00 to 22:00"],["Sun","11:00 to 18:00"]],"about":"Riso prints and zines from a small press.","good_to_know":"Print your own card on Saturdays.","axo":{"bbox":[967.58,679.4,1074.44,767.77],"centre":[1021.01,723.58],"top":[1027.62,709.42]},"plan":{"bbox":[898.1,241.0,922.5,301.6],"centre":[910.3,271.3]},"raft":"stop1-middle"},{"num":48,"id":"v48","name":"Pop-Up Berth","group":"community","section":"Community","sub":"Community","place":"Stop 1 middle raft E south","where":{"area":"stop","stop":1,"raft":"Middle","i":1,"slot":"ES"},"face":"W","hours":[["Thu","12:00 to 18:00"],["Fri, Sat","12:00 to 21:00"],["Sun","10:00 to 17:00"]],"about":"A bookable stall for pop-ups and non profits.","good_to_know":"Book a day through the market office at stall 24.","axo":{"bbox":[899.72,713.33,1006.58,801.7],"centre":[953.15,757.52],"top":[959.76,743.35]},"plan":{"bbox":[898.1,302.6,922.5,363.2],"centre":[910.3,332.9]},"raft":"stop1-middle"},{"num":49,"id":"v49","name":"Portside Tacos","group":"food","section":"Eat and drink","sub":"Hot food","place":"Stop 1 east raft W north","where":{"area":"stop","stop":1,"raft":"East","i":2,"slot":"WN"},"face":"E","hours":[["Wed, Thu","11:30 to 20:00"],["Fri, Sat","11:30 to 22:00"],["Sun","11:30 to 19:00"]],"about":"Tacos and aguas frescas.","good_to_know":"Vegetarian tacos every day.","axo":{"bbox":[1030.82,711.01,1137.68,799.39],"centre":[1084.25,755.2],"top":[1077.64,734.42]},"plan":{"bbox":[943.5,241.0,967.9,301.6],"centre":[955.7,271.3]},"raft":"stop1-east"},{"num":50,"id":"v50","name":"Berry Slip","group":"food","section":"Fresh food","sub":"Produce","place":"Stop 1 east raft W south","where":{"area":"stop","stop":1,"raft":"East","i":2,"slot":"WS"},"face":"E","hours":[["Wed, Thu","9:00 to 18:00"],["Fri, Sat","9:00 to 19:00"],["Sun","9:00 to 16:00"]],"about":"Ontario berries in season, and jam the rest of the time.","good_to_know":"Pick your own box sizes.","axo":{"bbox":[962.96,744.95,1069.82,833.32],"centre":[1016.39,789.13],"top":[1009.78,768.36]},"plan":{"bbox":[943.5,302.6,967.9,363.2],"centre":[955.7,332.9]},"raft":"stop1-east"},{"num":51,"id":"v51","name":"First Ferry Cold Brew","group":"food","section":"Eat and drink","sub":"Coffee and tea","place":"Stop 2 W north","where":{"area":"stop","stop":2,"raft":"Raft","i":0,"slot":"WN"},"face":"E","hours":[["Wed, Thu","7:30 to 17:00"],["Fri, Sat","7:30 to 22:00"],["Sun","8:00 to 17:00"]],"about":"Cold brew on tap for the water taxi crowd.","good_to_know":"Nitro on weekends.","axo":{"bbox":[134.06,262.63,240.92,351.01],"centre":[187.49,306.82],"top":[180.88,286.04]},"plan":{"bbox":[129.5,241.0,153.9,301.6],"centre":[141.7,271.3]},"raft":"stop2"},{"num":52,"id":"v52","name":"Stem & Stern","group":"goods","section":"Goods","sub":"Plants and flowers","place":"Stop 2 W south","where":{"area":"stop","stop":2,"raft":"Raft","i":0,"slot":"WS"},"face":"E","hours":[["Wed, Thu","9:00 to 18:00"],["Fri, Sat","9:00 to 20:00"],["Sun","9:00 to 17:00"]],"about":"Cut flowers and bouquets.","good_to_know":"Bouquets wrapped for the walk home.","axo":{"bbox":[66.19,296.56,173.06,384.94],"centre":[119.63,340.75],"top":[113.02,319.97]},"plan":{"bbox":[129.5,302.6,153.9,363.2],"centre":[141.7,332.9]},"raft":"stop2"},{"num":53,"id":"v53","name":"Cold Front Gelato","group":"food","section":"Eat and drink","sub":"Sweets","place":"Stop 2 E north","where":{"area":"stop","stop":2,"raft":"Raft","i":0,"slot":"EN"},"face":"W","hours":[["Wed, Thu","12:00 to 20:00"],["Fri, Sat","12:00 to 22:00"],["Sun","12:00 to 20:00"]],"about":"Gelato and sorbet made daily.","good_to_know":"Dairy free sorbets always on.","axo":{"bbox":[227.26,309.23,334.12,397.61],"centre":[280.69,353.42],"top":[287.3,339.25]},"plan":{"bbox":[226.1,241.0,250.5,301.6],"centre":[238.3,271.3]},"raft":"stop2"},{"num":54,"id":"v54","name":"Sunline","group":"goods","section":"Goods","sub":"Bags and hats","place":"Stop 2 E south","where":{"area":"stop","stop":2,"raft":"Raft","i":0,"slot":"ES"},"face":"W","hours":[["Wed, Thu","11:00 to 19:00"],["Fri, Sat","11:00 to 22:00"],["Sun","11:00 to 18:00"]],"about":"Sun hats and beach bags.","good_to_know":"Hat fitting at the mirror.","axo":{"bbox":[159.4,343.17,266.26,431.54],"centre":[212.83,387.35],"top":[219.44,373.19]},"plan":{"bbox":[226.1,302.6,250.5,363.2],"centre":[238.3,332.9]},"raft":"stop2"}],"rafts":{"stop2":{"name":"stop2","cluster":"stop-2","kind":"G","world":[-148.0,-21.4,-135.6,-9.0],"axo":{"bbox":[63.66,261.26,336.87,440.9],"centre":[200.27,364.51]},"vendors":[51,52,53,54],"id":"raft-stop2","plan":{"bbox":[128.0,240.0,252.0,364.0],"centre":[190.0,302.0]}},"stop1-west":{"name":"stop1-west","cluster":"stop-1","kind":"F","world":[-95.0,-21.4,-82.6,-9.0],"axo":{"bbox":[647.55,553.2,920.76,732.85],"centre":[784.15,656.45]},"vendors":[45,46],"id":"raft-stop1-west","plan":{"bbox":[658.0,240.0,782.0,364.0],"centre":[720.0,302.0]}},"stop1-middle":{"name":"stop1-middle","cluster":"stop-1","kind":"G","world":[-80.8,-21.4,-68.4,-9.0],"axo":{"bbox":[803.98,631.42,1077.2,811.07],"centre":[940.59,734.67]},"vendors":[47,48],"id":"raft-stop1-middle","plan":{"bbox":[800.0,240.0,924.0,364.0],"centre":[862.0,302.0]}},"stop1-east":{"name":"stop1-east","cluster":"stop-1","kind":"F","world":[-66.6,-21.4,-54.2,-9.0],"axo":{"bbox":[960.42,709.64,1233.64,889.29],"centre":[1097.03,812.89]},"vendors":[49,50],"id":"raft-stop1-east","plan":{"bbox":[942.0,240.0,1066.0,364.0],"centre":[1004.0,302.0]}},"A0":{"name":"A0","cluster":"main-market","kind":"SV","world":[0.0,-21.4,12.4,-9.0],"axo":{"bbox":[1694.14,1076.49,1967.35,1256.14],"centre":[1830.74,1179.74]},"id":"raft-A0","plan":{"bbox":[1608.0,240.0,1732.0,364.0],"centre":[1670.0,302.0]},"vendors":[]},"A1":{"name":"A1","cluster":"main-market","kind":"F","world":[14.2,-21.4,26.6,-9.0],"axo":{"bbox":[1850.57,1154.71,2123.79,1334.36],"centre":[1987.18,1257.96]},"vendors":[1,2,3],"id":"raft-A1","plan":{"bbox":[1750.0,240.0,1874.0,364.0],"centre":[1812.0,302.0]}},"B1":{"name":"B1","cluster":"main-market","kind":"F","world":[14.2,-35.6,26.6,-23.2],"axo":{"bbox":[1694.14,1232.93,1967.35,1412.58],"centre":[1830.74,1336.18]},"vendors":[4,5,6,7],"id":"raft-B1","plan":{"bbox":[1750.0,382.0,1874.0,506.0],"centre":[1812.0,444.0]}},"C1":{"name":"C1","cluster":"main-market","kind":"F","world":[14.2,-49.8,26.6,-37.4],"axo":{"bbox":[1537.7,1311.15,1810.91,1490.8],"centre":[1674.31,1414.4]},"vendors":[8,9,10],"id":"raft-C1","plan":{"bbox":[1750.0,524.0,1874.0,648.0],"centre":[1812.0,586.0]}},"A2":{"name":"A2","cluster":"main-market","kind":"F","world":[28.4,-21.4,40.8,-9.0],"axo":{"bbox":[2007.01,1232.93,2280.23,1412.58],"centre":[2143.62,1336.18]},"vendors":[11,12,13,14],"id":"raft-A2","plan":{"bbox":[1892.0,240.0,2016.0,364.0],"centre":[1954.0,302.0]}},"A3":{"name":"A3","cluster":"main-market","kind":"F","world":[42.6,-21.4,55.0,-9.0],"axo":{"bbox":[2163.45,1311.15,2436.66,1490.8],"centre":[2300.06,1414.4]},"vendors":[15,16],"id":"raft-A3","plan":{"bbox":[2034.0,240.0,2158.0,364.0],"centre":[2096.0,302.0]}},"B3":{"name":"B3","cluster":"main-market","kind":"F","world":[42.6,-35.6,55.0,-23.2],"axo":{"bbox":[2007.01,1389.37,2280.23,1569.02],"centre":[2143.62,1492.62]},"vendors":[17,18],"id":"raft-B3","plan":{"bbox":[2034.0,382.0,2158.0,506.0],"centre":[2096.0,444.0]}},"C3":{"name":"C3","cluster":"main-market","kind":"F","world":[42.6,-49.8,55.0,-37.4],"axo":{"bbox":[1850.57,1467.59,2123.79,1647.24],"centre":[1987.18,1570.84]},"vendors":[19,20,21],"id":"raft-C3","plan":{"bbox":[2034.0,524.0,2158.0,648.0],"centre":[2096.0,586.0]}},"A4":{"name":"A4","cluster":"main-market","kind":"SQ","world":[56.8,-21.4,69.2,-9.0],"axo":{"bbox":[2319.89,1389.37,2593.1,1569.02],"centre":[2456.49,1492.62]},"id":"raft-A4","plan":{"bbox":[2176.0,240.0,2300.0,364.0],"centre":[2238.0,302.0]},"vendors":[]},"B4":{"name":"B4","cluster":"main-market","kind":"ST","world":[56.8,-35.6,69.2,-23.2],"axo":{"bbox":[2163.45,1467.59,2436.66,1647.24],"centre":[2300.06,1570.84]},"id":"raft-B4","plan":{"bbox":[2176.0,382.0,2300.0,506.0],"centre":[2238.0,444.0]},"vendors":[]},"A5":{"name":"A5","cluster":"main-market","kind":"G","world":[71.0,-21.4,83.4,-9.0],"axo":{"bbox":[2476.32,1467.59,2749.54,1647.24],"centre":[2612.93,1570.84]},"vendors":[22,23,24],"id":"raft-A5","plan":{"bbox":[2318.0,240.0,2442.0,364.0],"centre":[2380.0,302.0]}},"A6":{"name":"A6","cluster":"main-market","kind":"G","world":[85.2,-21.4,97.6,-9.0],"axo":{"bbox":[2632.76,1545.81,2905.97,1725.45],"centre":[2769.37,1649.06]},"vendors":[25,26,27,28],"id":"raft-A6","plan":{"bbox":[2460.0,240.0,2584.0,364.0],"centre":[2522.0,302.0]}},"B6":{"name":"B6","cluster":"main-market","kind":"G","world":[85.2,-35.6,97.6,-23.2],"axo":{"bbox":[2476.32,1624.02,2749.54,1803.67],"centre":[2612.93,1727.27]},"vendors":[29,30,31,32],"id":"raft-B6","plan":{"bbox":[2460.0,382.0,2584.0,506.0],"centre":[2522.0,444.0]}},"A7":{"name":"A7","cluster":"main-market","kind":"G","world":[99.4,-21.4,111.8,-9.0],"axo":{"bbox":[2789.2,1624.02,3062.41,1803.67],"centre":[2925.81,1727.27]},"vendors":[33,34,35,36],"id":"raft-A7","plan":{"bbox":[2602.0,240.0,2726.0,364.0],"centre":[2664.0,302.0]}},"B7":{"name":"B7","cluster":"main-market","kind":"G","world":[99.4,-35.6,111.8,-23.2],"axo":{"bbox":[2632.76,1702.24,2905.97,1881.89],"centre":[2769.37,1805.49]},"vendors":[37,38,39],"id":"raft-B7","plan":{"bbox":[2602.0,382.0,2726.0,506.0],"centre":[2664.0,444.0]}},"C7":{"name":"C7","cluster":"main-market","kind":"G","world":[99.4,-49.8,111.8,-37.4],"axo":{"bbox":[2476.32,1780.46,2749.54,1960.11],"centre":[2612.93,1883.71]},"vendors":[40,41,42],"id":"raft-C7","plan":{"bbox":[2602.0,524.0,2726.0,648.0],"centre":[2664.0,586.0]}},"A8":{"name":"A8","cluster":"main-market","kind":"G","world":[113.6,-21.4,126.0,-9.0],"axo":{"bbox":[2945.64,1702.24,3218.85,1881.89],"centre":[3082.24,1805.49]},"vendors":[43,44],"id":"raft-A8","plan":{"bbox":[2744.0,240.0,2868.0,364.0],"centre":[2806.0,302.0]}}},"service":{"wc":{"axo":{"bbox":[1764.53,1077.87,1858.17,1159.64],"centre":[1811.35,1118.75],"top":[1811.35,1101.28]},"plan":{"bbox":[1609.5,241.0,1633.9,301.6],"centre":[1621.7,271.3]}},"utility":{"axo":{"bbox":[1696.67,1111.8,1790.31,1193.57],"centre":[1743.49,1152.69],"top":[1743.49,1135.21]},"plan":{"bbox":[1609.5,302.6,1633.9,363.2],"centre":[1621.7,332.9]}},"square":{"axo":{"bbox":[2319.89,1389.37,2593.1,1569.02],"centre":[2456.49,1479.19]},"plan":{"bbox":[2176.0,240.0,2300.0,364.0],"centre":[2238.0,302.0]}},"stage":{"axo":{"bbox":[2270.31,1465.32,2393.7,1584.06],"centre":[2332.0,1524.69]},"plan":{"bbox":[2208.0,392.0,2268.0,438.0],"centre":[2238.0,415.0]}},"water-taxi":{"axo":{"bbox":[2122.14,1566.35,2263.15,1667.89],"centre":[2192.64,1617.12],"top":[2192.64,1595.94]},"plan":{"bbox":[2188.0,527.5,2288.0,555.5],"centre":[2238.0,541.5]}},"gangway-1":{"axo":{"bbox":[2063.2,1147.26,2166.75,1221.84],"centre":[2114.97,1184.55]},"plan":{"bbox":[1801.0,150.0,1823.0,222.0],"centre":[1812.0,186.0]}},"gangway-4":{"axo":{"bbox":[2532.51,1381.92,2636.07,1456.5],"centre":[2584.29,1419.21]},"plan":{"bbox":[2227.0,150.0,2249.0,222.0],"centre":[2238.0,186.0]}},"gangway-7":{"axo":{"bbox":[3001.82,1616.57,3105.38,1691.16],"centre":[3053.6,1653.86]},"plan":{"bbox":[2653.0,150.0,2675.0,222.0],"centre":[2664.0,186.0]}},"gangway-stop1":{"axo":{"bbox":[1016.61,623.97,1120.16,698.55],"centre":[1068.39,661.26]},"plan":{"bbox":[851.0,150.0,873.0,222.0],"centre":[862.0,186.0]}},"gangway-stop2":{"axo":{"bbox":[276.28,253.81,379.84,328.39],"centre":[328.06,291.1]},"plan":{"bbox":[179.0,150.0,201.0,222.0],"centre":[190.0,186.0]}}},"open_slots":[{"place":"A1 W south","raft":"A1","slot":"WS"},{"place":"C1 E north","raft":"C1","slot":"EN"},{"place":"C1 E south","raft":"C1","slot":"ES"},{"place":"A3 E north","raft":"A3","slot":"EN"},{"place":"A3 E south","raft":"A3","slot":"ES"},{"place":"B3 E north","raft":"B3","slot":"EN"},{"place":"B3 E south","raft":"B3","slot":"ES"},{"place":"C3 E south","raft":"C3","slot":"ES"},{"place":"A5 W south","raft":"A5","slot":"WS"},{"place":"B7 E south","raft":"B7","slot":"ES"},{"place":"C7 E north","raft":"C7","slot":"EN"},{"place":"C7 E south","raft":"C7","slot":"ES"},{"place":"A8 E north","raft":"A8","slot":"EN"},{"place":"A8 E south","raft":"A8","slot":"ES"},{"place":"stop1-west E north","raft":"stop1-west","slot":"EN"},{"place":"stop1-west E south","raft":"stop1-west","slot":"ES"},{"place":"stop1-middle W north","raft":"stop1-middle","slot":"WN"},{"place":"stop1-middle W south","raft":"stop1-middle","slot":"WS"},{"place":"stop1-east E north","raft":"stop1-east","slot":"EN"},{"place":"stop1-east E south","raft":"stop1-east","slot":"ES"}]}</script>
@@ -1150,12 +1160,18 @@ async function write(coll, id, obj) {
 }
 const put = (coll, id, obj) => write(coll, id, obj);
 const drop = (coll, id) => write(coll, id, undefined);
+/* a booking or change made in another tab or frame (for example the vendor sign-up page) shows without a reload */
 window.addEventListener('storage', e => {
   if (store.mode !== 'local') return;
   if (e.key === MINEKEY) mine = readMine();
   else if (e.key === LSKEY || e.key === null) loadLocal();
   else return;
   derive(); renderAll();
+});
+/* and again when the tab comes back into view, in case a storage event was missed */
+document.addEventListener('visibilitychange', () => {
+  if (document.visibilityState !== 'visible' || store.mode !== 'local' || ui.drag) return;
+  mine = readMine(); loadLocal(); derive(); renderAll();
 });
 /* one step undo: the documents an action changed, as they were before it */
 let undoRec = null;
@@ -1227,12 +1243,10 @@ const vendorAt = (season, sid) => { const a = PLANS[season][sid]; return a && a.
 const booksOn = (sid, s, e) => BOOKS.filter(b => b.slot === sid && b.sd <= e && b.ed >= s);
 
 /* ================================================================ ui state */
-const ui = {tl:lsGet('eqm-tl2', 'month'), wi:WEEKS.findIndex(w => w.s <= dn('2027-06-05') && w.e >= dn('2027-06-05')), mi:5, view:lsGet('eqm-view', 'plan'), role:lsGet('eqm-role', 'com'), sel:null, moving:null, moveKey:'', kfoc:null, floats:false, fsel:null, fmove:null, fmoveKey:'', vp:{}};
+const ui = {tl:lsGet('eqm-tl2', 'month'), wi:WEEKS.findIndex(w => w.s <= dn('2027-06-05') && w.e >= dn('2027-06-05')), mi:5, view:lsGet('eqm-view', 'plan'), role:'com', sel:null, moving:null, moveKey:'', kfoc:null, fsel:null, fmove:null, fmoveKey:'', placing:null, drag:null, trayOpen:innerWidth >= 700};
 if (!['week','month'].includes(ui.tl)) ui.tl = 'week';
-if (!['com','ven'].includes(ui.role)) ui.role = 'com';
-/* a page for one role (13 Dec): ?role=com or ?role=ven fixes the role for this visit and hides the switch */
-const ROLE_LOCK = new URLSearchParams(location.search).get('role');
-if (['com','ven'].includes(ROLE_LOCK)) { ui.role = ROLE_LOCK; if (ROLE_LOCK === 'ven') ui.view = 'plan'; document.getElementById('role-seg').style.display = 'none'; }
+/* the commission's planner only (14 Dec): vendors book on their own sign-up page, which writes pending bookings into the
+   same store. No role switch; a stored 'eqm-role' and any ?role= in the address are ignored */
 if (!['plan','axo'].includes(ui.view)) ui.view = 'plan';
 const isCom = () => ui.role === 'com';
 const weekPeriod = wi => { const w = WEEKS[wi]; return {s:w.s, e:w.e, weeks:[w], season:weekSeason(w), label:'Week ' + (w.i+1) + ', ' + fmtR(w.s, w.e) + ' ' + dp(w.e).y}; };
@@ -1363,11 +1377,24 @@ function makeView(svg, presets) {
     zgoal = g; if (!zraf) { zlast = performance.now(); zraf = requestAnimationFrame(zstep); }
   };
   svg.addEventListener('wheel', e => { e.preventDefault(); const dy = e.deltaMode === 1 ? e.deltaY * 33 : e.deltaY; zoomAt(Math.exp(Math.max(-300, Math.min(300, dy)) * 0.0015), e.clientX, e.clientY, true); }, {passive:false});
+  /* one pointer pans, two pinch. On the top view a pointer that goes down on something movable (v.grab) drags it
+     instead: after 6 px with a mouse or pen; on touch after a hold (a float's name tag at once), so a finger that
+     moves straight away still pans */
+  let hold = 0;
   svg.addEventListener('pointerdown', e => {
     v.stop();
     pts.set(e.pointerId, [e.clientX, e.clientY]);
-    if (pts.size === 1) { down = {x:e.clientX, y:e.clientY, vb:{...v.vb}, target:e.target}; moved = false; }
-    if (pts.size === 2) { const [a, b] = [...pts.values()]; pinch = {d:Math.hypot(a[0]-b[0], a[1]-b[1]), w:v.vb.w}; moved = true; }
+    if (pts.size === 1) {
+      down = {x:e.clientX, y:e.clientY, lx:e.clientX, ly:e.clientY, vb:{...v.vb}, target:e.target, cand:e.button > 0 || !v.grab ? null : v.grab(e.target)}; moved = false;
+      if (down.cand && e.pointerType === 'touch' && !down.cand.handle) {
+        clearTimeout(hold);
+        hold = setTimeout(() => { if (down && down.cand && !moved && pts.size === 1) { moved = true; down.drag = true; dragStart(down.cand, down.lx, down.ly); } }, HOLD_MS);
+      }
+    }
+    if (pts.size === 2) {
+      clearTimeout(hold); if (down) { if (down.drag) dragCancel(); down.cand = null; down.drag = false; }
+      const [a, b] = [...pts.values()]; pinch = {d:Math.hypot(a[0]-b[0], a[1]-b[1]), w:v.vb.w}; moved = true;
+    }
     try { svg.setPointerCapture(e.pointerId); } catch (er) {}
   });
   svg.addEventListener('pointermove', e => {
@@ -1379,18 +1406,31 @@ function makeView(svg, presets) {
       return;
     }
     if (!down) return;
-    const dx = e.clientX - down.x, dy = e.clientY - down.y;
-    if (!moved && Math.hypot(dx, dy) < 5) return;
+    down.lx = e.clientX; down.ly = e.clientY;
+    if (down.drag) { if (ui.drag) dragMove(e.clientX, e.clientY); return; }
+    const dx = e.clientX - down.x, dy = e.clientY - down.y, dist = Math.hypot(dx, dy);
+    if (down.cand && !moved) {
+      if (dist < DRAG_PX) return;
+      clearTimeout(hold);
+      if (e.pointerType !== 'touch' || down.cand.handle) { moved = true; down.drag = true; dragStart(down.cand, e.clientX, e.clientY); return; }
+      down.cand = null;   /* touch that moved before the hold ended: a pan */
+    }
+    if (!moved && dist < 5) return;
     moved = true; svg.classList.add('drag');
     const r = svg.getBoundingClientRect(), k = down.vb.w / r.width;
     v.vb = {...down.vb, x:down.vb.x - dx * k, y:down.vb.y - dy * k}; v.apply(); v.cur = null;
   });
   const up = e => {
-    pts.delete(e.pointerId); svg.classList.remove('drag');
+    pts.delete(e.pointerId); svg.classList.remove('drag'); clearTimeout(hold);
     if (pts.size < 2) pinch = null;
-    if (pts.size === 0) { if (down && !moved) mapClick(down.target, true); down = null; }
+    if (pts.size === 0) {
+      if (down && down.drag) { if (ui.drag) { if (e.type === 'pointercancel') dragCancel(); else dragDrop(); } }
+      else if (down && !moved) mapClick(down.target, true);
+      down = null;
+    }
   };
   svg.addEventListener('pointerup', up); svg.addEventListener('pointercancel', up);
+  svg.addEventListener('contextmenu', e => { if (down && down.cand) e.preventDefault(); });   /* a touch hold opens no menu */
   return v;
 }
 const ub = list => list.reduce((a, b) => [Math.min(a[0], b[0]), Math.min(a[1], b[1]), Math.max(a[2], b[2]), Math.max(a[3], b[3])]);
@@ -1631,13 +1671,14 @@ function applySeason(season) {
 const slotName = (sl, st) => sl.label + ': ' + (st.cat === 'vendor' ? VEND[st.a.id].num + ' ' + VEND[st.a.id].name : st.a ? USES[st.a.use].label
   : st.cat === 'booked' ? 'booked' : st.cat === 'pending' ? 'booking pending' : st.cat === 'part' ? 'open, some weeks booked' : 'open');
 const keyAttrs = (sl, st, main) => `class="slot" tabindex="${main && ui.kfoc === sl.id ? 0 : -1}" role="button" aria-label="${esc(slotName(sl, st))}"${main ? '' : ' aria-hidden="true"'}`;
-/* Edit floats mode: the floats and the free cells beside them are the map targets (ids f:<float> and c:<column>,<row>) */
-const editingFloats = P => ui.floats && isCom() && P.season !== 'CLOSED';
+/* floats on the top view (no mode since 14 Dec): each float has a name tag to pick or drag it, and the free cells beside
+   the market are faint + cells to add a float (ids f:<float> and c:<column>,<row>) */
+const movingFloat = () => ui.fmove || (ui.drag && ui.drag.kind === 'float' ? ui.drag.fid : null);
 function floatTargets(P) {
-  const L = LAY[P.season], out = [], near = new Set();
+  const L = LAY[P.season], out = [], near = new Set(), mv = movingFloat();
   for (const [id, p] of Object.entries(L.pos)) {
     out.push({id:'f:' + id, f:id, c:p[0], r:p[1]});
-    if (ui.fmove === id) continue;   /* a float being moved does not hold a cell open for itself */
+    if (mv === id) continue;   /* a float being moved does not hold a cell open for itself */
     for (const [dc, dr] of NB) { const c = p[0] + dc, r = p[1] + dr; if (c >= 0 && c < GC && r >= 0 && r < GR && !L.at[ck(c, r)]) near.add(ck(c, r)); }
   }
   for (const k of near) { const [c, r] = k.split(',').map(Number); out.push({id:'c:' + k, c, r}); }
@@ -1662,7 +1703,10 @@ function idBox(id, season) {
 }
 function renderPlan(P, issues) {
   const v = VIEWS.plan, k = v.k(), main = ui.view === 'plan', r = Math.max(Math.min(9.5 * k, 11.2), 8.5 * k), out = [];
-  const bad = new Set(issues.map(i => i.sid)), edit = editingFloats(P);
+  const bad = new Set(issues.map(i => i.sid)), d = ui.drag, over = d && d.over && d.over.ok ? d.over.id : null;
+  const fl = main && P.season !== 'CLOSED';   /* float tags and + cells: on the large top view, in an open season */
+  const pick = fl && !!(ui.moving || ui.placing || (d && d.kind === 'item'));   /* every container slot is a target */
+  const mvf = movingFloat(), canDrag = fl && !store.readonly;
   for (const sl of [...SLOTS, ...SPACES]) {
     const st = slotState(sl, P); if (st.away) continue;
     let [x0, y0, x1, y1] = slotBox(sl, P.season);
@@ -1676,31 +1720,37 @@ function renderPlan(P, issues) {
     else if (st.cat === 'seating' || st.cat === 'event') { stroke = COL.community; sw = 1.5; dash = '5 3'; }
     else { stroke = COL.ink; dash = '4 3'; }
     if (sl.space) { fill = '#fff'; if (st.cat === 'booked') { stroke = st.colour; sw = 2.5; dash = ''; } }
-    if (ui.moving && st.vacant && !sl.space) { sw = 2.5; }
-    out.push(`<g ${edit ? 'aria-hidden="true" pointer-events="none"' : `data-sid="${sl.id}" ${keyAttrs(sl, st, main)} style="cursor:pointer"`}><rect x="${f1(x0)}" y="${f1(y0)}" width="${f1(w)}" height="${f1(h)}" fill="${fill}"${sl.space ? ' fill-opacity="0.01"' : ''} stroke="${stroke}" stroke-width="${sw}" ${dash ? `stroke-dasharray="${dash}"` : ''} ${NS1}/>`);
+    const src = (d && d.from === sl.id) || ui.moving === sl.id, dim = src || (pick && sl.space);   /* the thing being moved, and spaces it cannot go to */
+    const grab = canDrag && !sl.space && !!PLANS[P.season][sl.id];
+    out.push(`<g data-sid="${sl.id}" ${keyAttrs(sl, st, main)} style="cursor:${grab ? 'grab' : 'pointer'}"${dim ? ' opacity="0.35"' : ''}><rect x="${f1(x0)}" y="${f1(y0)}" width="${f1(w)}" height="${f1(h)}" fill="${fill}"${sl.space ? ' fill-opacity="0.01"' : ''} stroke="${stroke}" stroke-width="${sw}" ${dash ? `stroke-dasharray="${dash}"` : ''} ${NS1}/>`);
     out.push(`<rect class="fr" x="${f1(x0 - 5*k)}" y="${f1(y0 - 5*k)}" width="${f1(w + 10*k)}" height="${f1(h + 10*k)}" fill="none" ${NS1}/>`);
-    if (sl.id === ui.sel) out.push(`<rect x="${f1(x0 - 3*k)}" y="${f1(y0 - 3*k)}" width="${f1(w + 6*k)}" height="${f1(h + 6*k)}" fill="none" stroke="#111" stroke-width="2.5" ${NS1}/>`);
+    if (sl.id === ui.sel && !pick) out.push(`<rect x="${f1(x0 - 3*k)}" y="${f1(y0 - 3*k)}" width="${f1(w + 6*k)}" height="${f1(h + 6*k)}" fill="none" stroke="#111" stroke-width="2.5" ${NS1}/>`);
+    if (pick && !sl.space && !src) { const hot = sl.id === over; out.push(`<rect x="${f1(x0 - 3*k)}" y="${f1(y0 - 3*k)}" width="${f1(w + 6*k)}" height="${f1(h + 6*k)}" fill="none" stroke="${hot ? COL.ink : COL.community}" stroke-width="${hot ? 3 : 1.5}" ${NS1}/>`); }
     if (!st.vacant) out.push(bubble(cx, cy, r, st.colour, st.tag, k, bshape(st)));
     else if (r / k >= 6.5) out.push(`<text x="${f1(cx)}" y="${f1(cy)}" font-size="${f1(r * 1.4)}" text-anchor="middle" dominant-baseline="central" fill="#111">+</text>`);
     if (bad.has(sl.id)) out.push(warnMark(x0 - 2*k, y0 + 4*k, Math.min(8*k, 9)));
     out.push('</g>');
   }
-  if (edit) for (const t of floatTargets(P)) {
+  if (fl) for (const t of floatTargets(P)) {
     const tab = `tabindex="${main && ui.kfoc === t.id ? 0 : -1}"${main ? '' : ' aria-hidden="true"'}`;
     if (t.f) {
-      const [x0, y0, x1, y1] = floatRect(t.f, P.season), on = t.f === ui.fsel, mv = t.f === ui.fmove, hf = LAY[P.season].half[t.f];
-      const tx = hf === 'W' ? x0 + 0.68 * (x1 - x0) : hf === 'E' ? x0 + 0.32 * (x1 - x0) : (x0 + x1) / 2;   /* the name sits on open deck, clear of the containers */
-      out.push(`<g data-sid="${t.id}" class="slot fl" ${tab} role="button" aria-label="${esc(floatLabel(t.f, P) + (mv ? ', being moved' : ''))}" style="cursor:pointer">` +
-        `<rect class="fr" x="${f1(x0 - 6*k)}" y="${f1(y0 - 6*k)}" width="${f1(x1 - x0 + 12*k)}" height="${f1(y1 - y0 + 12*k)}" fill="none" ${NS1}/>` +
-        `<rect x="${f1(x0)}" y="${f1(y0)}" width="${f1(x1 - x0)}" height="${f1(y1 - y0)}" fill="#fff" fill-opacity="0.01" stroke="${mv ? COL.community : on ? COL.ink : 'none'}" stroke-width="3"${mv ? ' stroke-dasharray="6 4"' : ''} ${NS1}/>` +
-        `<text x="${f1(tx)}" y="${f1((y0 + y1) / 2)}" font-size="${f1(Math.min(13 * k, 26))}" text-anchor="middle" dominant-baseline="central" fill="#111" font-weight="600" font-family="PP Neue Montreal, Helvetica Neue, Helvetica, Arial, sans-serif">${esc(floatName(t.f, P.season))}</text></g>`);
-    } else {
-      const [x0, y0, x1, y1] = cellBox([t.c, t.r]), m = 8, nm = cellName([t.c, t.r]);
-      const lab = ui.fmove ? 'Move float ' + floatName(ui.fmove, P.season) + ' to ' + nm : 'Add a float at ' + nm;
-      out.push(`<g data-sid="${t.id}" class="slot cell" ${tab} role="button" aria-label="${esc(lab)}" style="cursor:pointer">` +
+      const [x0, y0, x1, y1] = floatRect(t.f, P.season), on = t.f === ui.fsel, mv = t.f === mvf, hf = LAY[P.season].half[t.f];
+      const tx = hf === 'W' ? x0 + 0.68 * (x1 - x0) : hf === 'E' ? x0 + 0.32 * (x1 - x0) : (x0 + x1) / 2, ty = (y0 + y1) / 2;   /* the tag sits on open deck, clear of the containers */
+      const name = floatName(t.f, P.season), fs = Math.min(11 * k, 22), tw = (name.length * 0.62 + 1.5) * fs, th = fs * 1.75;
+      if (mv) out.push(`<rect x="${f1(x0)}" y="${f1(y0)}" width="${f1(x1 - x0)}" height="${f1(y1 - y0)}" fill="none" stroke="${COL.community}" stroke-width="3" stroke-dasharray="6 4" ${NS1}/>`);
+      out.push(`<g data-sid="${t.id}" class="slot fl" ${tab} role="button" aria-label="${esc(floatLabel(t.f, P) + (mv ? ', being moved' : '. Drag to move it, or press Enter for its details'))}" style="cursor:${canDrag ? 'grab' : 'pointer'}">` +
+        `<title>${esc('Float ' + name + ': drag to move, click for details')}</title>` +
+        `<rect class="fr" x="${f1(tx - tw / 2 - 4*k)}" y="${f1(ty - th / 2 - 4*k)}" width="${f1(tw + 8*k)}" height="${f1(th + 8*k)}" rx="${f1(th / 2 + 4*k)}" fill="none" ${NS1}/>` +
+        `<rect x="${f1(tx - tw / 2)}" y="${f1(ty - th / 2)}" width="${f1(tw)}" height="${f1(th)}" rx="${f1(th / 2)}" fill="#fff" stroke="${on || mv ? COL.ink : '#a9a9b0'}" stroke-width="${on || mv ? 2 : 1}" ${NS1}/>` +
+        `<text x="${f1(tx)}" y="${f1(ty)}" font-size="${f1(fs)}" text-anchor="middle" dominant-baseline="central" fill="#111" font-weight="600" font-family="PP Neue Montreal, Helvetica Neue, Helvetica, Arial, sans-serif">${esc(name)}</text></g>`);
+    } else if (!pick) {
+      const [x0, y0, x1, y1] = cellBox([t.c, t.r]), m = 8, nm = cellName([t.c, t.r]), strong = !!mvf, hot = t.id === over;
+      const lab = mvf ? 'Move float ' + floatName(mvf, P.season) + ' to ' + nm : 'Add a float at ' + nm;
+      const sc = hot ? COL.ink : strong ? COL.community : '#c9c9ce';
+      out.push(`<g data-sid="${t.id}" class="slot cell${strong ? '' : ' add'}" ${tab} role="button" aria-label="${esc(lab)}" style="cursor:pointer"><title>${esc(lab)}</title>` +
         `<rect class="fr" x="${f1(x0 + m - 5*k)}" y="${f1(y0 + m - 5*k)}" width="${f1(x1 - x0 - 2*m + 10*k)}" height="${f1(y1 - y0 - 2*m + 10*k)}" fill="none" ${NS1}/>` +
-        `<rect x="${f1(x0 + m)}" y="${f1(y0 + m)}" width="${f1(x1 - x0 - 2*m)}" height="${f1(y1 - y0 - 2*m)}" fill="#fff" fill-opacity="0.01" stroke="${ui.fmove ? COL.community : COL.ink}" stroke-width="${ui.fmove ? 2 : 1.2}" stroke-dasharray="6 4" ${NS1}/>` +
-        `<text x="${f1((x0 + x1) / 2)}" y="${f1((y0 + y1) / 2)}" font-size="${f1(Math.min(26 * k, 60))}" text-anchor="middle" dominant-baseline="central" fill="${ui.fmove ? COL.community : '#111'}">+</text></g>`);
+        `<rect x="${f1(x0 + m)}" y="${f1(y0 + m)}" width="${f1(x1 - x0 - 2*m)}" height="${f1(y1 - y0 - 2*m)}" fill="#fff" fill-opacity="0.01" stroke="${sc}" stroke-width="${hot ? 2.5 : strong ? 2 : 1}" stroke-dasharray="6 4" ${NS1}/>` +
+        `<text x="${f1((x0 + x1) / 2)}" y="${f1((y0 + y1) / 2)}" font-size="${f1(strong ? Math.min(26 * k, 60) : Math.min(18 * k, 40))}" text-anchor="middle" dominant-baseline="central" fill="${hot ? COL.ink : strong ? COL.community : '#a9a9b0'}">+</text></g>`);
     }
   }
   planOver.innerHTML = out.join('');
@@ -1759,18 +1809,21 @@ function renderAxo(P, issues) {
 let mapQueued = false;
 function queueMap() { if (mapQueued) return; mapQueued = true; requestAnimationFrame(() => { mapQueued = false; renderMap(); }); }
 const mainOver = () => ui.view === 'plan' ? planOver : axoOver;
+/* the keyboard order: the slots west to east, the square and the stage, then (top view) the float tags and the + cells */
 const visibleSlots = P => {
-  if (editingFloats(P)) return floatTargets(P).map(t => t.id);
   const bx = sl => slotBox(sl, P.season);
-  return SLOTS.filter(sl => inLayout(sl, P.season)).sort((a, b) => bx(a)[0] - bx(b)[0] || bx(a)[1] - bx(b)[1]).concat(SPACES.filter(sl => inLayout(sl, P.season))).map(sl => sl.id);
+  const ids = SLOTS.filter(sl => inLayout(sl, P.season)).sort((a, b) => bx(a)[0] - bx(b)[0] || bx(a)[1] - bx(b)[1]).concat(SPACES.filter(sl => inLayout(sl, P.season))).map(sl => sl.id);
+  if (ui.view !== 'plan' || P.season === 'CLOSED') return ids;
+  const ft = floatTargets(P), pk = ui.moving || ui.placing;
+  return ids.concat(ft.filter(t => t.f).map(t => t.id), pk ? [] : ft.filter(t => !t.f).map(t => t.id));
 };
 function renderMap() {
-  const P = period(), issues = gapIssues(P), vis = visibleSlots(P), pick = editingFloats(P) && ui.fsel ? 'f:' + ui.fsel : ui.sel;
+  const P = period(), issues = gapIssues(P), vis = visibleSlots(P), pick = ui.fsel ? 'f:' + ui.fsel : ui.sel;
   if (!vis.includes(ui.kfoc)) ui.kfoc = vis.includes(pick) ? pick : vis.find(id => idBox(id, P.season)[0] >= VIEWS.plan.presets.main[0]) || vis[0] || null;
   const a = document.activeElement, fsid = a && a.closest && (planOver.contains(a) || axoOver.contains(a)) ? a.getAttribute('data-sid') : null;
   applySeason(P.season);
   /* the axo moves the kit's pieces by fixed grid offsets: close, but railings and depth order are simplified once floats are edited */
-  const approx = !!LAY[P.season].edited, vn = k => esc(VNAME[k]) + (k === 'axo' && approx ? ' <span>approximate, floats edited</span>' : '');
+  const approx = !!LAY[P.season].edited, vn = k => esc(VNAME[k]) + (k === 'axo' ? ' <span>' + (approx ? 'approximate, floats edited. ' : '') + 'To drag and add, use the top view</span>' : '');
   $('#main-tag').innerHTML = vn(ui.view); $('#side-name').innerHTML = vn(other(ui.view));
   /* the second view shows only in the View panel: while that is closed it is not redrawn, so each frame of a zoom or a
      fit draws one map, not two */
@@ -1782,17 +1835,17 @@ function renderMap() {
 }
 function mapClick(target, pointer) {
   const g = target && target.closest && target.closest('[data-sid]');
-  if (editingFloats(period())) { floatPick(g ? g.getAttribute('data-sid') : null); return; }
-  if (g && /^[fc]:/.test(g.getAttribute('data-sid'))) return;
-  if (!g) { if (ui.moving) return; ui.sel = null; renderAll(); return; }
+  if (g && /^[fc]:/.test(g.getAttribute('data-sid'))) { floatPick(g.getAttribute('data-sid')); return; }
+  if (!g) { if (ui.moving || ui.placing || ui.fmove) return; if (ui.sel || ui.fsel) { ui.sel = null; ui.fsel = null; renderAll(); } return; }
   const sid = g.getAttribute('data-sid'), P = period(), st = slotState(SLOT[sid], P);
   if (st.away) return;
+  if (ui.fmove) { toast('Pick a dashed cell with a + to move float ' + floatName(ui.fmove, P.season) + ' to, or press Esc to stop.'); return; }
+  if (ui.placing) { if (SLOT[sid].space) { toast('The square and the stage are event spaces: pick a container slot.'); return; } const a = ui.placing.a; cancelPlace(); assign(sid, a); return; }
   if (ui.moving) { if (SLOT[sid].space) { toast('The square and the stage are event spaces: pick a container slot to move to.'); return; } doMove(ui.moving, sid); return; }
-  /* picking a slot names it in the footer and leaves the panel as it is; picking it again opens the details.
-     A vendor or event planner picks a slot to book it, so their panel opens */
+  /* picking a slot names it in the footer and leaves the panel as it is; picking it again opens the details */
   const again = ui.sel === sid;
-  ui.sel = sid; ui.kfoc = sid; renderAll();
-  if (!isCom() || again) openPane('info', false);
+  ui.sel = sid; ui.fsel = null; ui.kfoc = sid; renderAll();
+  if (again) openPane('info', false);
 }
 /* keyboard moves can reach slots off screen (the stops), and an open panel covers the map's right side:
    pan the main view so the slot shows in the part of the map that is free */
@@ -1857,6 +1910,8 @@ async function assign(sid, a, pre) {
 async function doMove(from, to) {
   const P = period(), sn = SEASON[P.season].name.toLowerCase();
   cancelMove();
+  if (store.readonly) { writeFail({code:'invalid_argument'}); renderAll(); return; }
+  if (P.season === 'CLOSED') { renderAll(); return; }
   if (from === to) { renderAll(); return; }
   const before = gapIssues(P), a = PLANS[P.season][from], b = PLANS[P.season][to] || null;
   if (!a) { renderAll(); return; }
@@ -1881,13 +1936,15 @@ function floatGuard() {
   return P;
 }
 function cancelFloatMove(msg) { if (!ui.fmove) return; ui.fmove = null; ui.fmoveKey = ''; $('#banner').style.display = 'none'; if (msg) toast(msg); }
+/* a click (or Enter) on a float tag picks the float and opens its details; on a + cell it adds a float there, or
+   during a keyboard float move, moves the float there */
 function floatPick(id) {
   const P = period();
-  if (!id) { if (!ui.fmove) { ui.fsel = null; renderAll(); } return; }
+  if (ui.moving || ui.placing) { toast('Pick a container slot, or press Esc to stop.'); return; }
   if (id.startsWith('f:')) {
     const f = id.slice(2);
     if (ui.fmove) { if (f === ui.fmove) { cancelFloatMove(); renderAll(); } else toast('Pick a dashed cell with a + to move float ' + floatName(ui.fmove, P.season) + ' to, or press Esc to stop.'); return; }
-    ui.fsel = f; ui.kfoc = id; renderAll(); openPane('info', false); return;
+    ui.fsel = f; ui.sel = null; ui.kfoc = id; renderAll(); openPane('info', false); return;
   }
   if (id.startsWith('c:')) { const [c, r] = id.slice(2).split(',').map(Number); if (ui.fmove) moveFloat(ui.fmove, c, r); else addFloat(c, r); }
 }
@@ -1916,7 +1973,7 @@ async function removeFloat(id) {
   const was = layoutProblems(L.pos), now = layoutProblems(rest).filter(t => !was.includes(t)), sp = SPECIAL[floatKind(id)];
   const why = [];
   if (sp) why.push(`<div class="warn"><span class="tri"></span><span>Float ${esc(name)} is ${esc(sp)}.${floatKind(id) === 'SV' ? ' Without it the ' + sn + ' market has no washrooms, storage or power.' : floatKind(id) === 'SQ' ? ' Without it there is no square to book for events.' : ' Without it there is no stage.'}</span></div>`);
-  if (plan.length) why.push(`<p>${plan.length === 1 ? 'This goes' : 'These go'} to the vendors not placed in the ${sn} plan. Assign them again from any open slot (the Put here list):</p><ul class="list">${plan.map(x => `<li>${esc(whatName(PLANS[s][x]))}, ${esc(SLOT[x].label)}</li>`).join('')}</ul>`);
+  if (plan.length) why.push(`<p>${plan.length === 1 ? 'This goes' : 'These go'} to the vendors not placed in the ${sn} plan. Place them again from the tray on the map, or from an open slot's Put here list:</p><ul class="list">${plan.map(x => `<li>${esc(whatName(PLANS[s][x]))}, ${esc(SLOT[x].label)}</li>`).join('')}</ul>`);
   if (bks.length) why.push(`<p>${bks.length === 1 ? 'This booking stays' : 'These bookings stay'} on the bookings list, flagged as on a removed float, until cancelled or the float is back:</p>${bookingItems(bks)}`);
   if (now.length) why.push(sayProblems(now));
   if (why.length && !(await confirmBox('Remove float ' + name + '?', `<p>Float ${esc(name)} comes out of the ${sn} plan.</p>` + why.join('') + `<p class="muted">The change applies to every ${sn} week (${seasonDates(s)}). Undo is in the bar at the bottom.</p>`, 'Remove float'))) return;
@@ -1937,7 +1994,7 @@ function startFloatMove(id) {
   closePane(false); renderAll();
   const n = planOver.querySelector('.slot[tabindex="0"]'); if (n) n.focus({preventScroll:true});
 }
-async function moveFloat(id, c, r) {
+async function moveFloat(id, c, r, quiet) {   /* quiet: a drag, so the details panel stays as it is */
   const P = floatGuard(); if (!P) { cancelFloatMove(); return; }
   const s = P.season, L = LAY[s], sn = SEASON[s].name.toLowerCase(), from = floatName(id, s), to = cellName([c, r]), before = gapIssues(P);
   cancelFloatMove();
@@ -1947,7 +2004,7 @@ async function moveFloat(id, c, r) {
   const items = snapDocs([['layout', s]]);
   if (!(await put('layout', s, layoutDoc(s, pos, L.compact)))) return;
   setUndo('move float', items);
-  ui.fsel = id; ui.kfoc = 'f:' + id; derive(); renderAll(); openPane('info', false);
+  ui.fsel = id; ui.sel = null; ui.kfoc = 'f:' + id; derive(); renderAll(); if (!quiet) openPane('info', false);
   const g = gapText(before);
   toast('Float ' + from + ' moved to ' + to + ' (whole ' + sn + ' plan). Its vendors and bookings moved with it; its slots are now named ' + to + '.' + (now.length ? ' ' + now.join(' ') : '') + g, !!(g || now.length), true);
 }
@@ -2050,6 +2107,136 @@ async function fitFloats() {
   const g = gapText(before);
   toast('Fitted the ' + sn + ' plan: ' + r.drops.length + ' float' + (r.drops.length === 1 ? '' : 's') + ' dropped, ' + r.moves.length + ' moved to other floats.' + g, !!g, true);
 }
+
+/* ================================================================ direct editing on the top view (14 Dec)
+   Drag a vendor or a use to another slot (an open slot moves it, a filled slot swaps), drag a float by its name tag to a
+   dashed cell, drag from the tray of things not placed onto a slot, or drag onto Remove. Each drop calls the same
+   functions as the buttons (doMove, assign, moveFloat, removeFloat): the same season plan, checks, confirms and one Undo.
+   A drag starts after 6 px with a mouse or pen; on touch after a short hold (a float tag at once), so one finger still
+   pans and two still zoom. Esc cancels. The axo stays view only for drags. */
+const DRAG_PX = 6, HOLD_MS = 350;
+const ghost = $('#ghost'), dzone = $('#dropzone');
+const canEdit = () => ui.view === 'plan' && period().season !== 'CLOSED' && !store.readonly;
+const aBub = a => a.t === 'v' ? `<span class="bub" style="--c:${COL[VEND[a.id].group]}" aria-hidden="true">${VEND[a.id].num}</span>` : `<span class="bub sq" style="--c:${a.use === 'storage' ? COL.grey : COL.community}" aria-hidden="true">${USES[a.use].tag}</span>`;
+function planPt(x, y) { const m = planSvg.getScreenCTM(); if (!m) return null; const p = new DOMPoint(x, y).matrixTransform(m.inverse()); return [p.x, p.y]; }
+/* what a pointer down on the top view can drag: a placed vendor or use, or a float by its tag */
+function dragFrom(target) {
+  if (!canEdit() || ui.moving || ui.placing || ui.fmove) return null;
+  const g = target && target.closest && target.closest('#p-overlay [data-sid]'); if (!g) return null;
+  const id = g.getAttribute('data-sid'), P = period();
+  if (id.startsWith('f:')) return LAY[P.season].pos[id.slice(2)] ? {kind:'float', fid:id.slice(2), handle:true} : null;
+  if (!SLOT[id] || SLOT[id].space || !inLayout(SLOT[id], P.season)) return null;
+  const a = PLANS[P.season][id]; return a ? {kind:'item', from:id, a} : null;
+}
+VIEWS.plan.grab = dragFrom;
+function dragStart(d, x, y) {
+  const P = period();
+  cancelMove(); cancelFloatMove(); cancelPlace();
+  ui.drag = {...d, key:ui.tl + P.s, over:null};
+  ghost.dataset.base = d.kind === 'float' ? '<span class="sw" aria-hidden="true"></span>' : aBub(d.a);
+  dzone.textContent = d.kind === 'float' ? 'Drop here to remove the float' : 'Drop here to take it off the plan';
+  dzone.classList.toggle('on', d.kind === 'float' || !!d.from);
+  document.body.classList.add('dragging'); ghost.classList.add('on');
+  try { getSelection().removeAllRanges(); } catch (e) {}
+  ui.drag.over = undefined; dragMove(x, y);
+}
+/* the target under the pointer, with what a drop there would do */
+function dropTarget(x, y) {
+  const d = ui.drag, P = period(), s = P.season, el = document.elementFromPoint(x, y);
+  if (el && dzone.contains(el) && dzone.classList.contains('on')) return {id:'remove', ok:true, say:d.kind === 'float' ? 'Remove float ' + floatName(d.fid, s) : 'Take off the plan'};
+  if (!el || !planSvg.contains(el)) return null;
+  const p = planPt(x, y); if (!p) return null;
+  if (d.kind === 'float') {
+    const S = PL.scale_px_per_m * PITCH, c = Math.floor((p[0] - PL.OX) / S), r = Math.floor((p[1] - PL.OY - PL.scale_px_per_m * 9) / S);
+    if (c < 0 || c >= GC || r < 0 || r >= GR || LAY[s].at[ck(c, r)] === d.fid) return null;
+    const id = 'c:' + ck(c, r), ok = floatTargets(P).some(t => t.id === id);
+    return {id, c, r, ok, say:ok ? 'Move to ' + cellName([c, r]) : LAY[s].at[ck(c, r)] ? 'Not here: float ' + cellName([c, r]) + ' is there' : 'Not here: floats join the market side to side'};
+  }
+  const hit = q => { const b = slotBox(q, s); return p[0] >= b[0] - 2 && p[0] <= b[2] + 2 && p[1] >= b[1] - 2 && p[1] <= b[3] + 2; };
+  const sl = SLOTS.find(q => inLayout(q, s) && hit(q)) || SPACES.find(q => inLayout(q, s) && hit(q));
+  if (!sl || sl.id === d.from) return null;
+  if (sl.space) return {id:sl.id, ok:false, say:'Not here: the ' + sl.code + ' is an event space'};
+  const there = PLANS[s][sl.id];
+  return {id:sl.id, ok:true, say:there ? (d.from ? 'Swap with ' : 'Replace ') + whatName(there) : 'Put at ' + sl.label};
+}
+function dragMove(x, y) {
+  const d = ui.drag; if (!d) return;
+  ghost.style.transform = `translate3d(${Math.round(x + 14)}px,${Math.round(y + 12)}px,0)`;
+  const t = dropTarget(x, y), was = d.over;
+  d.over = t;
+  const lab = t ? t.say : d.kind === 'float' ? 'Float ' + floatName(d.fid, period().season) : whatName(d.a);
+  if (ghost.dataset.lab !== lab) { ghost.innerHTML = ghost.dataset.base + '<span>' + esc(lab) + '</span>'; ghost.dataset.lab = lab; fixBubs(ghost); }
+  ghost.classList.toggle('bad', !!t && !t.ok);
+  document.body.classList.toggle('nodrop', !!t && !t.ok);
+  dzone.classList.toggle('hot', !!t && t.id === 'remove');
+  if (was === undefined || (was ? was.id : '') !== (t ? t.id : '')) renderMap();
+}
+function dragClear() {
+  ui.drag = null; ghost.classList.remove('on', 'bad'); ghost.dataset.lab = ''; dzone.classList.remove('on', 'hot');
+  document.body.classList.remove('dragging', 'nodrop'); renderMap();
+}
+function dragCancel() { if (ui.drag) dragClear(); }
+async function dragDrop() {
+  const d = ui.drag; if (!d) return;
+  const t = d.over, P = period(); dragClear();
+  if (!t || d.key !== ui.tl + P.s) return;
+  if (!t.ok) { toast(t.say + '.'); return; }
+  if (t.id === 'remove') { if (d.kind === 'float') await removeFloat(d.fid); else await assign(d.from, null); return; }
+  if (d.kind === 'float') await moveFloat(d.fid, t.c, t.r, true);
+  else if (d.from) await doMove(d.from, t.id);
+  else await assign(t.id, d.a);
+}
+/* the tray: the vendors not placed in the shown season's plan and the three uses; drag one onto a slot, or click it
+   and then click a slot (the keyboard route: Enter on it, then arrows and Enter on the map) */
+function renderTray() {
+  const t = $('#tray'), P = period();
+  if (ui.view !== 'plan' || P.season === 'CLOSED' || store.readonly) { t.hidden = true; t.innerHTML = ''; return; }
+  const sn = SEASON[P.season].name.toLowerCase(), placed = new Set(Object.values(PLANS[P.season]).filter(a => a.t === 'v').map(a => a.id));
+  const np = Object.values(VEND).filter(v => !placed.has(v.id)).sort((a, b) => a.num - b.num);
+  const chip = (put, a, title) => `<button type="button" class="chip" data-put="${esc(put)}" title="${esc(title)}" aria-label="${esc(title)}">${aBub(a)}</button>`;
+  let h = `<div class="th"><button type="button" class="link" id="tray-t" aria-expanded="${ui.trayOpen}" aria-controls="tray-b">Add to the ${esc(sn)} plan${np.length ? ' (' + np.length + ' not placed)' : ''}</button></div>`;
+  if (ui.trayOpen) {
+    h += `<div id="tray-b"><div class="chips">` + Object.entries(USES).map(([k, u]) => chip('u:' + k, {t:'u', use:k}, u.label + ': drag onto a slot, or click then pick a slot')).join('') +
+      (np.length ? '<span class="sep"></span>' + np.map(v => chip(v.id, {t:'v', id:v.id}, v.num + ' ' + v.name + ', ' + v.sub + ' (not placed): drag onto a slot, or click then pick a slot')).join('') : '') + '</div>' +
+      `<p class="muted">${np.length ? 'Drag one onto a slot, or click it and then a slot.' : 'Every vendor is placed. Drag a use onto a slot, or click it and then a slot.'}</p></div>`;
+  }
+  t.innerHTML = h; t.hidden = false; fixBubs(t);
+  $('#tray-t').onclick = () => { ui.trayOpen = !ui.trayOpen; renderTray(); $('#tray-t').focus(); };
+}
+const putOf = v => v.startsWith('u:') ? {t:'u', use:v.slice(2)} : {t:'v', id:v};
+let tdown = null, tdragAt = 0;
+$('#tray').addEventListener('pointerdown', e => {
+  const c = e.target.closest('[data-put]'); if (!c || e.button > 0 || !canEdit()) return;
+  tdown = {x:e.clientX, y:e.clientY, a:putOf(c.dataset.put), id:e.pointerId, el:c};
+});
+window.addEventListener('pointermove', e => {
+  if (!tdown || e.pointerId !== tdown.id) return;
+  if (ui.drag) { dragMove(e.clientX, e.clientY); return; }
+  if (Math.hypot(e.clientX - tdown.x, e.clientY - tdown.y) < DRAG_PX) return;
+  const a = tdown.a; if (a.t === 'v' && !VEND[a.id]) { tdown = null; return; }
+  try { tdown.el.releasePointerCapture(e.pointerId); } catch (er) {}
+  tdown.dragged = true; dragStart({kind:'item', from:null, a}, e.clientX, e.clientY);
+});
+window.addEventListener('pointerup', e => { if (!tdown || e.pointerId !== tdown.id) return; const t = tdown; tdown = null; if (t.dragged) { tdragAt = performance.now(); if (ui.drag) dragDrop(); } });
+window.addEventListener('pointercancel', e => { if (!tdown || e.pointerId !== tdown.id) return; tdown = null; dragCancel(); });
+$('#tray').addEventListener('click', e => {
+  const c = e.target.closest('[data-put]'); if (!c || performance.now() - tdragAt < 400) return;
+  armPlace(putOf(c.dataset.put));
+});
+/* click to place: the banner says what is being placed; the next slot clicked takes it */
+function armPlace(a) {
+  const P = period();
+  if (store.readonly) { writeFail({code:'invalid_argument'}); return; }
+  if (P.season === 'CLOSED') { toast('The market is closed this week. Pick an open week to edit the plan.'); return; }
+  cancelMove(); cancelFloatMove();
+  ui.placing = {a, key:ui.tl + P.s}; ui.sel = null; ui.fsel = null; ui.kfoc = null;
+  const b = $('#banner'); b.style.display = 'block';
+  b.textContent = 'Click a slot to put ' + whatName(a) + ' there (whole ' + SEASON[P.season].name.toLowerCase() + ' plan). A filled slot asks first. Press Esc to stop.';
+  if (innerWidth < 700) closePane(false);
+  renderAll();
+  const n = mainOver().querySelector('.slot[tabindex="0"]'); if (n) n.focus({preventScroll:true});
+}
+function cancelPlace(msg) { if (!ui.placing) return; ui.placing = null; $('#banner').style.display = 'none'; if (msg) toast(msg); }
 
 /* ================================================================ timeline */
 const tlBox = $('#tl');
@@ -2308,7 +2495,7 @@ function renderSlot() {
   const keep = {}, act = document.activeElement;
   if (el.dataset.sid && el.dataset.sid === (ui.sel || '')) el.querySelectorAll('input[id],select[id]').forEach(i => { keep[i.id] = i.value; });
   const fk = act && el.contains(act) ? (act.hasAttribute('data-wk') ? 'wk' : act.id ? '#' + act.id : null) : null;
-  if (ui.floats && isCom()) { el.dataset.sid = 'floats'; renderFloats(el); if (fk && fk !== 'wk') { const n = el.querySelector(fk); if (n) n.focus({preventScroll:true}); } return; }
+  if (!ui.sel && ui.fsel && LAY[P.season].pos[ui.fsel]) { el.dataset.sid = 'f:' + ui.fsel; renderFloatCard(el); if (fk && fk !== 'wk') { const n = el.querySelector(fk); if (n) n.focus({preventScroll:true}); } return; }
   el.dataset.sid = ui.sel || '';
   if (!ui.sel) { renderOverview(el); return; }
   const sl = SLOT[ui.sel], st = slotState(sl, P), sn = SEASON[P.season].name.toLowerCase();
@@ -2344,7 +2531,7 @@ function renderSlot() {
       <div id="nv" hidden><label for="nv-name">New vendor name</label><input type="text" id="nv-name" maxlength="60">
       <div class="grid2"><div><label for="nv-group">Group</label><select id="nv-group"><option value="food">Food</option><option value="goods">Goods</option><option value="community">Community</option></select></div>
       <div><label for="nv-sub">Type</label><select id="nv-sub">${subOpts('food')}</select></div></div></div>`;
-    if (st.a) more += `<div class="row" style="margin-top:0"><button id="mv-go" type="button">Move</button><button id="cl-go" type="button">Clear</button></div>`;
+    if (st.a) h += `<div class="row"><button id="mv-go" type="button" title="Or drag it on the map">Move to another slot</button><button id="cl-go" type="button">Take off the plan</button></div>`;
   }
   if (st.cat === 'part') more += `<p class="muted" style="margin:8px 0 0">Booked in ${esc(P.label)}: ${st.taken.map(w => 'week ' + (w.i + 1)).join(', ')}. The other weeks are free.</p>`;
   if (st.cat === 'vendor' && VEND[st.a.id].about) { const v = VEND[st.a.id]; more += `<p style="margin:8px 0 0;font-size:14px">${esc(v.about)}</p><p class="muted" style="margin:6px 0 0">${esc(v.know)} (Sample details.)</p>`; }
@@ -2393,51 +2580,21 @@ function renderSlot() {
   if (canBook) wireBookingForm(sl.id, Object.keys(keep).length ? keep : null);
   if (fk) { const n = fk === 'wk' ? strip.querySelector('[tabindex="0"]') : el.querySelector(fk); if (n) n.focus({preventScroll:true}); }
 }
-/* the Edit floats panel: what the edit applies to, the picked float, fit to vendors, the vendors not placed */
-function renderFloats(el) {
-  const P = period(), s = P.season, sn = SEASON[s].name.toLowerCase();
-  let h = `<h2>Edit floats${s === 'CLOSED' ? '' : ', ' + esc(sn) + ' plan'}</h2>`;
-  if (s === 'CLOSED') h += '<p class="muted" style="margin:4px 0 0">The market is closed this week. Pick an open week to edit floats.</p>';
-  else {
-    const L = LAY[s], n = Object.keys(L.pos).length, def = Object.keys(L.def).length, nh = Object.keys(L.half).length;
-    h += `<p class="meta">Every ${esc(sn)} week (${esc(seasonDates(s))}). The other seasons keep their own floats.</p>`;
-    h += `<div class="stat" style="margin-top:8px"><span>Floats in the ${esc(sn)} layout</span><b>${n}${L.edited ? ' (default ' + def + ')' : ''}</b></div>`;
-    if (L.compact) h += `<div class="stat"><span>Half floats (compact)</span><b>${nh}</b></div>`;
-    h += sayProblems(layoutProblems(L.pos));
-    const id = ui.fsel && L.pos[ui.fsel] ? ui.fsel : null;
-    const vb = a => a.t === 'v' ? `<span class="bub" style="--c:${COL[VEND[a.id].group]}">${VEND[a.id].num}</span>` : `<span class="bub sq" style="--c:${a.use === 'storage' ? COL.grey : COL.community}">${USES[a.use].tag}</span>`;
-    if (id) {
-      const name = floatName(id, s), home = HOME[id], items = floatSlots(id).filter(x => PLANS[s][x]), bks = [...new Set(floatSlots(id).flatMap(x => seasonBookings(x, s)))];
-      h += `<h3>Float ${esc(name)}</h3><p class="meta">${esc(floatLabel(id, P).replace(/^Float [^,:]+[,:] ?/, ''))}${home && cellName(home) !== name ? '. Kit raft ' + esc(id) + ', moved from ' + esc(cellName(home)) : NEWF.has(id) ? '. Added in the planner' : ''}.</p>`;
-      if (items.length) h += `<ul class="list">${items.map(x => `<li class="vhead" style="gap:8px;align-items:center">${vb(PLANS[s][x])}<span>${esc(PLANS[s][x].t === 'v' ? VEND[PLANS[s][x].id].name : USES[PLANS[s][x].use].label)}, ${esc(SLOT[x].label)}</span></li>`).join('')}</ul>`;
-      if (bks.length) h += `<p class="meta" style="margin:6px 0 0">Bookings in ${esc(sn)} weeks: ${bks.map(b => esc(b.name) + ', ' + fmtR(b.sd, b.ed)).join('; ')}.</p>`;
-      h += `<div class="row"><button id="fl-move" type="button"${ui.fmove ? ' disabled' : ''}>Move</button><button id="fl-rem" type="button">Remove</button><button id="fl-desel" type="button">Pick another</button></div>`;
-    } else h += '<div class="empty" style="margin-top:12px"><span class="sw open lg" aria-hidden="true">+</span><p class="meta" style="margin-top:6px">Click a float to move or remove it, or a dashed + beside the market to add one.</p></div>';
-    h += `<h3>Whole layout</h3><div class="row" style="margin-top:0"><button id="fit-go" type="button">Fit floats to vendors</button></div>`;
-    h += `<label class="chk" style="margin-top:10px"><input type="checkbox" id="cb-compact"${L.compact ? ' checked' : ''}><span>Compact floats: draw floats with 2 or fewer used slots as half floats</span></label>`;
-    const placed = new Set(Object.values(PLANS[s]).filter(a => a.t === 'v').map(a => a.id)), np = Object.values(VEND).filter(v => !placed.has(v.id)).sort((a, b) => a.num - b.num);
-    h += `<details style="margin-top:12px"><summary style="cursor:pointer;font-size:14px">Vendors not placed in the ${esc(sn)} plan (${np.length})</summary><p class="meta" style="margin:4px 0 0">To place one: Done, click an open slot, then Put here.</p><ul class="list">${np.map(v => `<li class="vhead" style="gap:8px;align-items:center"><span class="bub" style="--c:${COL[v.group]}">${v.num}</span><span>${esc(v.name)}, ${esc(v.sub)}</span></li>`).join('') || '<li>None.</li>'}</ul></details>`;
-  }
-  h += `<div class="row"><button class="primary" id="fl-done" type="button">Done editing floats</button></div>`;
+/* a picked float (its tag on the top view): what is on it, its bookings, Move (the keyboard route) and Remove */
+function renderFloatCard(el) {
+  const P = period(), s = P.season, sn = SEASON[s].name.toLowerCase(), L = LAY[s], id = ui.fsel;
+  const name = floatName(id, s), home = HOME[id], items = floatSlots(id).filter(x => PLANS[s][x]), bks = [...new Set(floatSlots(id).flatMap(x => seasonBookings(x, s)))];
+  let h = `<div class="vhead"><span class="sw lg" aria-hidden="true"></span><div><h2>Float ${esc(name)}</h2><p class="meta">${esc(floatLabel(id, P).replace(/^Float [^,:]+[,:] ?/, ''))}${home && cellName(home) !== name ? '. Kit raft ' + esc(id) + ', moved from ' + esc(cellName(home)) : NEWF.has(id) ? '. Added in the planner' : ''}.</p></div></div>`;
+  if (items.length) h += `<ul class="list">${items.map(x => `<li class="vhead" style="gap:8px;align-items:center">${aBub(PLANS[s][x])}<span>${esc(PLANS[s][x].t === 'v' ? VEND[PLANS[s][x].id].name : USES[PLANS[s][x].use].label)}, ${esc(SLOT[x].label)}</span></li>`).join('')}</ul>`;
+  if (bks.length) h += `<p class="meta" style="margin:6px 0 0">Bookings in ${esc(sn)} weeks: ${bks.map(b => esc(b.name) + ', ' + fmtR(b.sd, b.ed)).join('; ')}.</p>`;
+  h += sayProblems(layoutProblems(L.pos));
+  h += `<div class="row"><button id="fl-move" type="button"${ui.fmove ? ' disabled' : ''}>Move to another cell</button><button id="fl-rem" type="button">Remove float</button></div>`;
+  h += `<p class="muted" style="margin:8px 0 0">Or drag its name tag on the map to a dashed cell, or onto Remove. The change applies to every ${esc(sn)} week (${esc(seasonDates(s))}); the other seasons keep their own floats.</p>`;
+  h += '<div class="row"><button class="link" id="sel-x" type="button">Back to the overview</button></div>';
   el.innerHTML = h;
-  const on = (q, f) => { const b = el.querySelector(q); if (b) b.onclick = f; };
-  { const cb = el.querySelector('#cb-compact'); if (cb) cb.onchange = e => setCompact(e.target.checked); }
-  on('#fl-done', () => setFloats(false));
-  on('#fit-go', () => fitFloats());
-  on('#fl-move', () => startFloatMove(ui.fsel));
-  on('#fl-rem', () => removeFloat(ui.fsel));
-  on('#fl-desel', () => { const f = ui.fsel; cancelFloatMove(); ui.fsel = null; ui.kfoc = 'f:' + f; renderAll(); const n = planOver.querySelector('.slot[data-sid="f:' + f + '"]'); if (n) n.focus({preventScroll:true}); });
-}
-function setFloats(on) {
-  if (on && !isCom()) return;
-  cancelMove(); cancelFloatMove();
-  ui.floats = on; ui.fsel = null; ui.kfoc = null;
-  if (on && ui.view !== 'plan') setView('plan');
-  renderAll();
-  if (on) openPane('info', false);   /* the floats panel holds Done, fit, compact, move and remove */
-  const s = period().season;
-  if (on) toast(s === 'CLOSED' ? 'Edit floats: the market is closed this week. Pick an open week.' : 'Edit floats: changes go to the ' + SEASON[s].name.toLowerCase() + ' plan. Click a float, or a dashed cell with a + to add one.');
-  else $('#more summary').focus();
+  $('#fl-move').onclick = () => startFloatMove(ui.fsel);
+  $('#fl-rem').onclick = () => removeFloat(ui.fsel);
+  $('#sel-x').onclick = () => { const f = ui.fsel; ui.fsel = null; ui.kfoc = 'f:' + f; renderAll(); $('#info-h').focus({preventScroll:true}); };
 }
 function renderWarn() {
   const P = period(), is = gapIssues(P), cl = BOOKS.filter(b => !SLOT[b.slot].space && (isCom() || mine.includes(b.id)) && bookingClash(b));
@@ -2483,7 +2640,9 @@ function renderNumbers() {
   }
   h += `<div class="mixkey">` + ['food','goods','community'].map(k => `<span><span class="bub" style="--c:${COL[k]}">${g[k]}</span>${GNAME[k]}</span>`).join('') + '</div>';
   { const L = LAY[P.season], nf = Object.keys(L.pos).length, nh = Object.keys(L.half).length;
-    h += `<div class="stat" style="margin-top:10px"><span>Floats in the ${esc(SEASON[P.season].name.toLowerCase())} layout${L.compact ? ', ' + nh + ' half (compact)' : ''}</span><b>${nf}${L.edited ? ' (default ' + Object.keys(L.def).length + ')' : ''}</b></div>`; }
+    h += `<div class="stat" style="margin-top:10px"><span>Floats in the ${esc(SEASON[P.season].name.toLowerCase())} layout${L.compact ? ', ' + nh + ' half (compact)' : ''}</span><b>${nf}${L.edited ? ' (default ' + Object.keys(L.def).length + ')' : ''}</b></div>`;
+    h += `<div class="row"><button id="num-fit" type="button">Fit floats to vendors</button></div>` +
+      `<label class="chk" style="margin-top:8px"><input type="checkbox" id="num-compact"${L.compact ? ' checked' : ''}><span>Compact floats: draw floats with 2 or fewer used slots as half floats</span></label>`; }
   if (uses.seating + uses.event + uses.storage) h += `<div class="stat"><span>Seating, event space, storage</span><b>${uses.seating}, ${uses.event}, ${uses.storage}</b></div>`;
   const sp = SPACES.map(s => { const st = slotState(s, P); return st.away ? null : s.label.replace(/ \(.*\)$/, '') + ': ' + (st.cat === 'booked' ? 'booked' : st.cat === 'pending' ? 'pending' : st.cat === 'part' ? 'some weeks booked' : 'free'); }).filter(Boolean);
   if (sp.length) h += `<div class="muted" style="margin-top:6px">Event spaces. ${sp.join('. ')}.</div>`;
@@ -2494,127 +2653,9 @@ function renderNumbers() {
   }
   h += '<p class="muted" style="margin:10px 0 0">2027 season from the Stalls and Seasons file. Vendors, events and bookings are samples.</p>';
   $('#c-num').innerHTML = disc('num', 'Mix, floats and types', h);
-}
-/* ---------------------------------------------------------------- the vendor or event planner: map, calendar, book */
-const OPEN_WD = {'Sat and Sun':[6,0], 'Thu to Sun':[4,5,6,0], 'Wed to Sun':[3,4,5,6,0], 'Closed':[]};
-const DAYNAME = {free:'open, free', taken:'taken', pend:'someone has asked for it', away:'not out', closed:'market closed', out:''};
-/* one day of a slot: closed (the market is shut that day), away (its float is not out), taken (plan or a booking), free */
-function dayState(sid, d) {
-  if (d < dn('2027-01-01') || d > dn('2027-12-31')) return 'out';
-  const w = WEEKS[Math.floor((d - T0) / 7)], season = weekSeason(w);
-  if (season === 'CLOSED' || !(OPEN_WD[periodAt(d).days] || []).includes(dp(d).wd)) return 'closed';
-  const sl = SLOT[sid];
-  if (!inLayout(sl, season)) return 'away';
-  if (!sl.space && PLANS[season][sid]) return 'taken';
-  const b = booksOn(sid, d, d);
-  return b.length ? (b.some(x => x.status === 'confirmed') ? 'taken' : 'pend') : 'free';
-}
-/* the lease a run of days makes: a Saturday and Sunday, a whole month, a whole season, or own dates */
-function leaseOf(s, e) {
-  if (dp(s).wd === 6 && e === s + 1) return 'weekend';
-  if (MONTHS.some(m => m.s === s && m.e === e)) return 'month';
-  if (LEASE_BLOCKS.some(b => b.s === s && b.e === e)) return 'season';
-  return 'custom';
-}
-const whatOpts = sel => ['food','goods','community'].map(g => `<optgroup label="${GNAME[g]}">${SUBS[g].map(s => `<option value="${g}|${esc(s)}"${sel === g + '|' + s ? ' selected' : ''}>${esc(s)}</option>`).join('')}</optgroup>`).join('') +
-  `<option value="event|Event"${sel === 'event|Event' ? ' selected' : ''}>An event</option>`;
-function renderVendor() {
-  const el = $('#c-slot'), sid = ui.sel;
-  const keep = {}, act = document.activeElement;
-  if (el.dataset.sid === (sid || '')) el.querySelectorAll('input[id],select[id]').forEach(i => { keep[i.id] = i.value; });
-  const fk = act && el.contains(act) ? (act.dataset.d ? '[data-d="' + act.dataset.d + '"]' : act.id ? '#' + act.id : null) : null;
-  el.dataset.sid = sid || '';
-  if (!sid) {
-    el.innerHTML = `<div class="empty"><span class="sw open lg" aria-hidden="true">+</span><div><h2>Pick a slot on the map</h2><p class="meta">Open slots are dashed with a +. The square and the stage (blue outline) are for events. Then pick your days here and book.</p></div></div>`;
-    return;
-  }
-  if (ui.vp.sid !== sid) ui.vp = {sid};
-  const sl = SLOT[sid], sp = !!sl.space, vp = ui.vp, P = period();
-  const mi = P.month ? ui.mi : dp(P.s + 5).m, M = MONTHS[mi], lead = (dp(M.s).wd + 6) % 7, e1 = vp.e != null ? vp.e : vp.s;
-  const days = []; for (let d = M.s; d <= M.e; d++) days.push(d);
-  const st = d => dayState(sid, d), foc = [vp.e, vp.s].find(d => d != null && d >= M.s && d <= M.e) || days.find(d => st(d) === 'free') || M.s;
-  const chk = vp.s != null ? freeProblems(sid, vp.s, e1) : null;
-  const cell = d => {
-    const s = st(d), on = vp.s != null && d >= vp.s && d <= e1, off = s === 'closed' || s === 'out';
-    const lab = fmtW(d) + ': ' + DAYNAME[s] + (on ? ', picked' : '');
-    return `<button type="button" data-d="${d}" class="${s}${on && !off ? ' in' + (s !== 'free' ? ' bad' : '') : ''}" tabindex="${d === foc ? 0 : -1}" aria-label="${esc(lab)}" title="${esc(lab)}"${off ? ' aria-disabled="true"' : ''}${on ? ' aria-pressed="true"' : ''}>${dp(d).d}</button>`;
-  };
-  let msg;
-  if (vp.s == null) msg = 'Pick your first day, then your last. Days with an outline are open and free.';
-  else if (chk.length) msg = fmtW(vp.s) + (e1 !== vp.s ? ' to ' + fmtW(e1) : '') + ': not free, ' + chk.slice(0, 2).join('; ') + '. Pick other days.';
-  else msg = fmtW(vp.s) + (e1 !== vp.s ? ' to ' + fmtW(e1) : '') + ': free.' + (vp.e == null ? ' Pick a last day, or book this one day.' : '');
-  const ev = sp && vp.s != null ? EVENTS.filter(e => e.sd <= e1 && e.ed >= vp.s) : [];
-  if (ev.length) msg += ' Market event then: ' + ev.map(e => e.name).join(', ') + '; the commission checks it fits.';
-  const mark = sp ? `<span class="sw lg" style="border-color:${COL.community}" aria-hidden="true"></span>` : '<span class="sw open lg" aria-hidden="true">+</span>';
-  el.innerHTML = `<div class="vhead">${mark}<div><h2>${esc(sl.label)}</h2><p class="meta">${sp ? 'For events. ' + (sl.code === 'stage' ? 'Out in the peak layout only.' : 'Out in every layout.') : 'A container slot for a stall.'}</p></div></div>
-    <div class="cal" role="group" aria-labelledby="cal-m">
-      <div class="calhead"><button class="icon" id="cal-prev" type="button" aria-label="Previous month"${mi === 0 ? ' disabled' : ''}><svg width="12" height="12" viewBox="0 0 14 14" aria-hidden="true"><path d="M9 2 L4 7 L9 12" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></button>
-      <b id="cal-m">${MONL[mi]} 2027</b>
-      <button class="icon" id="cal-next" type="button" aria-label="Next month"${mi === 11 ? ' disabled' : ''}><svg width="12" height="12" viewBox="0 0 14 14" aria-hidden="true"><path d="M5 2 L10 7 L5 12" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></button></div>
-      <div class="calgrid">${['Mon','Tue','Wed','Thu','Fri','Sat','Sun'].map(w => `<span class="wd" aria-hidden="true">${w}</span>`).join('')}${'<span class="blank"></span>'.repeat(lead)}${days.map(cell).join('')}</div>
-      <div class="calkey" aria-hidden="true"><span><i></i>Open</span><span><i style="background:#e0e0e4;border-color:#e0e0e4"></i>Taken</span><span><i style="border-color:#e0e0e4"></i>Market closed</span><span><i style="background:#111"></i>Your days</span></div>
-    </div>
-    <p class="meta" id="vb-msg" style="margin:8px 0 0" aria-live="polite">${esc(msg)}</p>
-    <label for="vb-name">Your name or business</label><input type="text" id="vb-name" maxlength="60" autocomplete="organization">
-    ${sp ? '<label for="vb-what">The event</label><input type="text" id="vb-what" maxlength="40" placeholder="For example, a craft fair">'
-      : `<label for="vb-what">What you sell, or an event</label><select id="vb-what">${whatOpts(keep['vb-what'])}</select>`}
-    <label for="vb-contact">Email or phone</label><input type="text" id="vb-contact" maxlength="120" autocomplete="email">
-    <div class="row"><button class="primary" id="vb-go" type="button"${vp.s == null || chk.length ? ' disabled' : ''}>Ask to book</button></div>
-    <p class="muted" style="margin:4px 0 0">Pending until the commission confirms it.</p>`;
-  for (const k of ['vb-name','vb-what','vb-contact']) if (keep[k] != null && $('#' + k)) $('#' + k).value = keep[k];
-  const grid = el.querySelector('.calgrid');
-  const pickDay = d => {
-    if (st(d) === 'closed' || st(d) === 'out') return;
-    if (vp.s == null || vp.e != null || d < vp.s) { vp.s = d; vp.e = null; } else vp.e = d;
-    renderVendor(); const n = el.querySelector('[data-d="' + d + '"]'); if (n) n.focus({preventScroll:true});
-  };
-  grid.onclick = e => { const b = e.target.closest('[data-d]'); if (b) pickDay(+b.dataset.d); };
-  grid.onkeydown = e => {   /* arrows move a day or a week, Home and End the month's ends; Enter or Space picks */
-    const b = e.target.closest('[data-d]'); if (!b) return;
-    const d0 = +b.dataset.d, k = {ArrowLeft:-1, ArrowRight:1, ArrowUp:-7, ArrowDown:7}[e.key];
-    let d = k ? d0 + k : e.key === 'Home' ? M.s : e.key === 'End' ? M.e : null; if (d == null) return;
-    e.preventDefault(); d = Math.max(M.s, Math.min(M.e, d));
-    grid.querySelectorAll('[data-d]').forEach(x => x.tabIndex = +x.dataset.d === d ? 0 : -1); grid.querySelector('[data-d="' + d + '"]').focus();
-  };
-  const month = n => { ui.mi = Math.max(0, Math.min(11, mi + n)); ui.tl = 'month'; renderAll(); };
-  $('#cal-prev').onclick = () => month(-1); $('#cal-next').onclick = () => month(1);
-  $('#vb-go').onclick = () => vendorBook(sid);
-  if (fk) { const n = el.querySelector(fk); if (n && !n.disabled) n.focus({preventScroll:true}); else if (fk.startsWith('#cal')) { const g = grid.querySelector('[tabindex="0"]'); if (g) g.focus({preventScroll:true}); } }
-}
-let vBusy = false;
-async function vendorBook(sid) {
-  if (vBusy) return;
-  const vp = ui.vp, name = $('#vb-name').value.trim(), contact = $('#vb-contact').value.trim(), what = $('#vb-what').value.trim(), msg = t => { $('#vb-msg').textContent = t; };
-  if (vp.s == null) { msg('Pick your days on the calendar first.'); return; }
-  if (!name || !contact) { msg('Add your name and an email or phone, so the commission can answer.'); (name ? $('#vb-contact') : $('#vb-name')).focus(); return; }
-  if (store.readonly) { writeFail({code:'invalid_argument'}); return; }
-  const go = $('#vb-go'); vBusy = true; go.disabled = true; go.textContent = 'Sending';
-  try {
-    if (store.mode === 'shared') {   /* re-check against the latest shared plan and bookings just before writing */
-      for (const c of ['bookings','assign','layout']) { try { const snap = await store.db.collection(c).get(); const o2 = {}; snap.docs.forEach(d => o2[d.id] = d.data()); store.data[c] = o2; } catch (e) {} }
-      derive();
-    }
-    const s = vp.s, e = vp.e != null ? vp.e : vp.s, pr = freeProblems(sid, s, e);
-    if (pr.length) { renderAll(); toast('Not free any more: ' + pr[0] + '. Nothing was booked.', true); return; }
-    const sp = !!SLOT[sid].space, [g, sub] = sp ? ['event', what || 'Event'] : what.split('|'), kind = sp || g === 'event' ? 'event' : 'vendor';
-    const id = 'b' + Date.now().toString(36) + Math.random().toString(36).slice(2, 6);
-    const doc = {slot:sid, s:ds(s), e:ds(e), lease:leaseOf(s, e), name, kind, group:kind === 'event' ? 'community' : g, sub:kind === 'event' ? str(sub, 40) || 'Event' : sub, contact, status:'pending', made:Date.now(), by:'ven'};
-    mineAdd(id);
-    if (!(await put('bookings', id, doc))) { mineDel(id); return; }
-    ui.vp = {sid}; derive(); renderAll();
-    toast('Asked to book: ' + name + ', ' + SLOT[sid].label + ', ' + fmtR(s, e) + '. It shows as pending under Your requests.');
-    const h = $('#mine-h'); if (h) { h.scrollIntoView({block:'nearest', behavior:RM.matches ? 'auto' : 'smooth'}); h.focus({preventScroll:true}); }
-  } finally {
-    vBusy = false;
-    if (document.body.contains(go)) { go.textContent = 'Ask to book'; go.disabled = false; }
-  }
+  $('#num-fit').onclick = () => fitFloats(); $('#num-compact').onchange = e => setCompact(e.target.checked);
 }
 function renderBookings() {
-  if (!isCom()) {   /* the vendor's own requests (made on this device): pending until confirmed, each with Cancel */
-    const list = BOOKS.filter(b => mine.includes(b.id)), act = b => `<button data-bcan="${esc(b.id)}" type="button">Cancel</button><button data-bgo="${esc(b.id)}" type="button">Show</button>`;
-    $('#c-book').innerHTML = `<h2 id="mine-h" tabindex="-1">Your requests</h2>` + (list.length ? `<ul class="list">${list.map(b => bookingLine(b, act(b))).join('')}</ul>` : '<p class="muted">None yet.</p>');
-    return;
-  }
   /* requests waiting for the commission come first, each with Confirm and Decline; the rest behind one disclosure */
   const wait = BOOKS.filter(b => b.status === 'pending'), done = BOOKS.filter(b => b.status !== 'pending');
   let h = wait.length ? `<h2>Waiting to confirm (${wait.length})</h2><ul class="list">${wait.map(b => bookingLine(b, bookActions(b))).join('')}</ul>` : '';
@@ -2681,10 +2722,12 @@ function confirmBox(title, body, ok) {
 document.addEventListener('keydown', e => {
   if (e.key !== 'Escape') return;
   const mo = $('#more');
-  if (keyOpen()) setKey(false, true);
+  if (ui.drag) { dragCancel(); toast('Drag cancelled.'); }
+  else if (keyOpen()) setKey(false, true);
   else if (mo.open) { mo.open = false; mo.querySelector('summary').focus(); }
   else if (modal.classList.contains('open')) closeModal();
   else if (ui.moving) { cancelMove(); renderMap(); }
+  else if (ui.placing) { cancelPlace(); renderMap(); const n = $('#tray [data-put]'); if (n) n.focus({preventScroll:true}); }
   else if (ui.fmove) { const f = ui.fmove; cancelFloatMove(); ui.kfoc = 'f:' + f; renderAll(); const n = planOver.querySelector('.slot[data-sid="f:' + f + '"]'); if (n) n.focus({preventScroll:true}); }
   else if (ui.pane) closePane(true);
 });
@@ -2729,7 +2772,7 @@ $('#btn-reset').onclick = () => {
   $('#rs-x').onclick = closeModal;
   $('#rs-go').onclick = async () => {
     for (const c of COLLS) for (const id of Object.keys(store.data[c])) await drop(c, id);
-    mine = []; lsSet(MINEKEY, mine); ui.sel = null; ui.fsel = null; undoRec = null; renderUndo(); cancelMove(); cancelFloatMove(); closeModal(); derive(); renderAll(); toast('Reset to the default plan.');
+    mine = []; lsSet(MINEKEY, mine); ui.sel = null; ui.fsel = null; undoRec = null; renderUndo(); cancelMove(); cancelFloatMove(); cancelPlace(); closeModal(); derive(); renderAll(); toast('Reset to the default plan.');
   };
 };
 function exportText() {
@@ -2802,6 +2845,7 @@ function renderLegend() {
     li('<i class="sw open" style="width:20px">+</i>', 'Open slot'), li(d(COL.food, 'B'), 'Booked'), li(d(COL.food, 'P', 'ring'), 'Pending'),
     li(`<i class="sw" style="border:2px dashed ${COL.food}"></i>`, 'Some weeks booked'), li(`<i class="sw" style="border-color:${COL.community}"></i>`, com ? 'Square and stage' : 'Square and stage, for events'),
     ...(com ? [li(d(COL.community, 'Se', 'sq') + d(COL.community, 'Ev', 'sq') + d(COL.grey, 'St', 'sq'), 'Seating, event, storage'), li('<span class="tri"></span>', 'Gap rule broken'),
+      li('<i class="sw" style="width:28px;height:16px;border-radius:999px;border-color:#a9a9b0"></i>', 'Float tag: drag to move the float'), li('<i class="sw open" style="width:20px;border-color:#c9c9ce;color:#a9a9b0">+</i>', 'Free cell: click to add a float'),
       li(`<i class="sw" style="background:${COL.navy};border-color:${COL.navy}"></i>`, 'Washrooms'), li(`<i class="sw" style="border-color:${COL.grey}"></i>`, 'Storage and power'), li(`<i class="sw" style="border-color:${COL.green}"></i>`, 'Gangway')] : [])
   ].join('');
   fixBubs($('#legend'));
@@ -2812,16 +2856,13 @@ function renderHead() {
   const L = LAY[P.season], nf = Object.keys(L.pos).length, sum = P.label + ': ' + (s.rafts ? s.name + ' layout, ' + nf + ' rafts, open ' + pr.days : 'closed, switching to winter');
   $('#tl').title = sum; if ($('#pick-live').textContent !== sum) $('#pick-live').textContent = sum;
   $('#tl-month').classList.toggle('on', ui.tl === 'month'); $('#tl-week').classList.toggle('on', ui.tl === 'week');
-  $('#role-com').classList.toggle('on', isCom()); $('#role-ven').classList.toggle('on', !isCom());
-  $('#role-com').setAttribute('aria-pressed', isCom() ? 'true' : 'false'); $('#role-ven').setAttribute('aria-pressed', isCom() ? 'false' : 'true');
   $('#v-plan').classList.toggle('on', ui.view === 'plan'); $('#v-axo').classList.toggle('on', ui.view === 'axo');
-  /* the menu (Edit floats, add event, export, reset), week view and the View panel are the commission's */
-  $('#tl-seg').hidden = !isCom();
-  const more = $('#more'); more.hidden = !isCom(); if (!isCom()) more.open = false;
-  const bf = $('#btn-floats'); bf.textContent = ui.floats ? 'Stop editing floats' : 'Edit floats'; bf.setAttribute('aria-pressed', ui.floats ? 'true' : 'false');
-  $('#btn-view').hidden = !isCom();
-  $('#btn-info').textContent = isCom() ? 'Details' : 'Booking';
-  $('#info-h').textContent = isCom() ? (ui.floats ? 'Edit floats' : 'Details') : 'Booking';
+  /* the menu: the whole layout tools of the shown season (fit, compact), add an event, export, reset */
+  const sn = SEASON[P.season].name.toLowerCase(), cl = P.season === 'CLOSED';
+  $('#btn-fit').textContent = cl ? 'Fit floats to vendors' : 'Fit floats to vendors, ' + sn + ' plan';
+  $('#btn-compact').textContent = 'Compact floats' + (cl ? '' : ', ' + sn + ' plan') + ': ' + (L.compact ? 'on' : 'off');
+  $('#btn-compact').setAttribute('aria-pressed', L.compact ? 'true' : 'false');
+  $('#btn-fit').disabled = $('#btn-compact').disabled = cl;
 }
 /* one disclosure per extra; which ones are open is kept across redraws */
 ui.open = new Set();
@@ -2831,7 +2872,7 @@ function unpick() { const s = ui.sel; ui.sel = null; renderAll(); const n = s &&
 /* nothing picked: one line on what to click, the three counts */
 function renderOverview(el) {
   const P = period(), u = usage(P);
-  el.innerHTML = '<p class="lead1">Click a slot on the map to see it here.</p>' + (u.n
+  el.innerHTML = '<p class="lead1">Click a slot on the map to see it here. On the top view, drag vendors, uses and float tags to rearrange.</p>' + (u.n
     ? `<div class="tiles" title="The plan plus confirmed bookings"><div><b>${u.f} <small>of ${u.n}</small></b><span>filled</span></div><div><b>${u.n - u.f - u.p}</b><span>open</span></div><div><b>${u.b}</b><span>booked${u.p ? ', ' + u.p + ' waiting' : ''}</span></div></div>`
     : '<p class="muted" style="margin:6px 0 0">The market is closed this week.</p>');
 }
@@ -2852,8 +2893,12 @@ function renderWhen() {
 /* the footer hint: the picked slot's name and number, without opening anything */
 function renderHint(id) {
   const h = $('#hint'), P = period(), sid = id || ui.sel;
-  if (ui.floats && isCom()) { h.innerHTML = ui.fsel && LAY[P.season].pos[ui.fsel] ? 'Float <b>' + esc(floatName(ui.fsel, P.season)) + '</b> picked' : 'Editing floats: pick a float or a dashed +'; return; }
-  if (!sid || !SLOT[sid]) { h.textContent = isCom() ? 'Click a slot to pick it, again for its details' : 'Click an open slot or the square to book'; h.title = ''; return; }
+  if (!id && !ui.sel && ui.fsel && LAY[P.season].pos[ui.fsel]) { h.innerHTML = 'Float <b>' + esc(floatName(ui.fsel, P.season)) + '</b>: ' + esc(floatLabel(ui.fsel, P).replace(/^Float [^,:]+[,:] ?/, '')); h.title = h.textContent; return; }
+  if (id && /^[fc]:/.test(id)) { const t = id.slice(2); h.innerHTML = id[0] === 'f' ? esc(floatLabel(t, P)) : 'Add a float at <b>' + esc(cellName(t.split(',').map(Number))) + '</b>'; h.title = h.textContent; return; }
+  if (!sid || !SLOT[sid]) {
+    h.textContent = P.season === 'CLOSED' ? 'Closed this week: pick an open week to edit the plan' : ui.view === 'plan' ? 'Click a slot for its details. Drag a vendor, a use or a float tag to move it' : 'Click a slot to pick it, again for its details';
+    h.title = h.textContent; return;
+  }
   const sl = SLOT[sid], st = slotState(sl, P);
   const what = st.away ? 'not out now' : st.cat === 'vendor' ? '<b>' + VEND[st.a.id].num + '</b> ' + esc(VEND[st.a.id].name) : st.a ? esc(USES[st.a.use].label)
     : st.cat === 'booked' ? 'booked' : st.cat === 'pending' ? 'booking pending' : st.cat === 'part' ? 'open, some weeks booked' : sl.space ? 'free for events' : 'open';
@@ -2864,33 +2909,19 @@ function renderAll() {
   GSEASON = P.season;
   if (ui.moving && ui.moveKey !== ui.tl + P.s) cancelMove('Move stopped: the picked week or month changed. Start it again in the season you want.');
   if (ui.fmove && ui.fmoveKey !== ui.tl + P.s) cancelFloatMove('Float move stopped: the picked week or month changed. Start it again in the season you want.');
-  if (ui.floats && !isCom()) { ui.floats = false; cancelFloatMove(); }
+  if (ui.placing && ui.placing.key !== ui.tl + P.s) cancelPlace('Stopped: the picked week or month changed. Pick it again from the tray in the season you want.');
+  if (ui.drag && ui.drag.key !== ui.tl + P.s) dragCancel();
   if (ui.fmove && !LAY[P.season].pos[ui.fmove]) cancelFloatMove();
   if (ui.fsel && !LAY[P.season].pos[ui.fsel]) ui.fsel = null;
-  if (ui.sel && !isCom()) { const st = slotState(SLOT[ui.sel], P); if (st.away) ui.sel = null; }
-  if (legendRole !== ui.role) { legendRole = ui.role; renderLegend(); }
+  if (!legendRole) { legendRole = 'com'; renderLegend(); }
   renderHead(); drawTimeline(); renderMap();
-  const com = isCom();
-  const ov = com && !ui.sel && !ui.floats;   /* the overview shows only when nothing is picked */
-  if (com) { renderSlot(); if (ov) { renderWhen(); renderWarn(); renderNumbers(); renderBookings(); } } else { renderVendor(); renderBookings(); }
-  for (const id of ['c-when','c-warn','c-num']) $('#' + id).hidden = !ov;
-  $('#c-book').hidden = !(ov || !com); renderSave(); renderUndo(); renderHint(); fixBubs($('#side'));
+  const ov = !ui.sel && !ui.fsel;   /* the overview shows only when nothing is picked */
+  renderSlot(); if (ov) { renderWhen(); renderWarn(); renderNumbers(); renderBookings(); }
+  for (const id of ['c-when','c-warn','c-num','c-book']) $('#' + id).hidden = !ov;
+  renderTray(); renderSave(); renderUndo(); renderHint(); fixBubs($('#side'));
 }
-/* the role is a view, not a login. A vendor or event planner sees the map, a calendar and the booking form only:
-   month view, top view, no panels of the commission's */
-function setRole(r) {
-  if (r === ui.role) return;
-  ui.role = r; lsSet('eqm-role', r); cancelMove(); cancelFloatMove(); closePane(false);
-  ui.sel = null; ui.kfoc = null; ui.vp = {};
-  if (r !== 'com') { ui.floats = false; ui.fsel = null; venTime(); if (ui.view !== 'plan') setView('plan', true); }
-  else { const t = lsGet('eqm-tl2', 'month'); if (t === 'week' && ui.tl !== 'week') { const m0 = MONTHS[ui.mi]; ui.wi = Math.max(0, WEEKS.findIndex(w => w.s + 5 >= m0.s)); ui.tl = 'week'; }
-    const v = lsGet('eqm-view', 'plan'); if (v !== ui.view && ['plan','axo'].includes(v)) setView(v); }
-  undoRec = null; renderAll();
-}
-/* month view for vendors, without changing the commission's saved choice */
-function venTime() { if (ui.tl === 'week') { ui.mi = dp(Math.max(dn('2027-01-01'), Math.min(dn('2027-12-31'), WEEKS[ui.wi].s + 5))).m; ui.tl = 'month'; } }
-$('#btn-floats').onclick = () => setFloats(!ui.floats);
-$('#role-com').onclick = () => setRole('com'); $('#role-ven').onclick = () => setRole('ven');
+$('#btn-fit').onclick = () => fitFloats();
+$('#btn-compact').onclick = () => setCompact(!LAY[period().season].compact);
 /* one view fills the map; the View panel shows the other beside it, with the switch and the fit buttons.
    Both show the same selection and both take clicks */
 const other = v => v === 'plan' ? 'axo' : 'plan';
@@ -2934,8 +2965,8 @@ document.addEventListener('click', e => { if (keyOpen() && !e.target.closest('.k
 function setView(v, quiet) {
   if (ui.view === v) return;
   const m = VIEWS[ui.view]; m.stop(); VIEWS[other(ui.view)].stop(); m.mainBox = m.region();
-  ui.view = v; if (!quiet) lsSet('eqm-view', v); cancelMove();
-  if (ui.floats && v !== 'plan') { cancelFloatMove(); ui.floats = false; ui.fsel = null; toast('Edit floats works in the top view; it is off now.'); }
+  ui.view = v; if (!quiet) lsSet('eqm-view', v); cancelMove(); dragCancel();
+  if (v !== 'plan') { cancelFloatMove(); cancelPlace(); }   /* float moves and the tray work in the top view */
   layoutViews(); renderAll();
   /* the swap is a short cross fade (opacity only), so neither drawing jumps into place */
   if (!RM.matches) for (const h of [VIEWS[v].host, VIEWS[other(v)].host]) h.animate([{opacity:0}, {opacity:1}], {duration:220, easing:'cubic-bezier(.45,0,.25,1)'});
@@ -2963,7 +2994,6 @@ new ResizeObserver(() => {
 
 /* ================================================================ start */
 derive();
-if (!isCom()) { venTime(); ui.view = 'plan'; }   /* a vendor or event planner: month view, top view */
 layoutViews();
 renderAll();
 (async () => {
