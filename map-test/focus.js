@@ -12,7 +12,7 @@
   const ROOM = [380, 156];       // the largest a focused place may be
   /* with its card open (cluster.js) a place rests in the room left of the card */
   const LIFT = 2.1, LIFT_PHONE = 1.6;   // the waterfront path lifts this much bigger, too long for the page:
-  const LOWER = 14;              // it rests this far below the room's middle, its east end just short of the card
+  /* it rests at the room's middle like every other place, its east end just short of the card */
   const SHORT = 6;               // and its west end runs off the left edge of the page
   const ARRIVE = .7;             // how far along its route a place is when its card starts to unroll (as on the Vendors map)
 
@@ -76,9 +76,9 @@
     function rest(pl) {
       const b = pl.box;
       if (pl.stay) {
-        if (AreaCluster.compact()) return { x: CENTRE[0], y: CENTRE[1] + LOWER / 2, scale: LIFT_PHONE };
+        if (AreaCluster.compact()) return { x: CENTRE[0], y: CENTRE[1], scale: LIFT_PHONE };
         const r = AreaCluster.room();
-        return { x: r.x + r.w / .86 / 2 - SHORT - b.width * LIFT / 2, y: r.y + LOWER, scale: LIFT };
+        return { x: r.x + r.w / .86 / 2 - SHORT - b.width * LIFT / 2, y: r.y, scale: LIFT };
       }
       if (AreaCluster.compact()) return { x: CENTRE[0], y: CENTRE[1], scale: Math.min(SIZE, ROOM[0] / b.width, ROOM[1] / b.height) };
       const r = AreaCluster.room();
