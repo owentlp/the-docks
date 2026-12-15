@@ -31,11 +31,15 @@
   background: var(--events-bg);
   color: var(--events-ink);
   font-family: var(--events-font-sans);
-  overflow: hidden;
+  overflow: visible; /* the bubbles are only ever cut by the edge of the page (Owen, 15 Dec) */
+  z-index: 1;        /* and pass over the next section, not under it */
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
   text-rendering: optimizeLegibility;
 }
+
+/* main is as wide as the page: trim there, sideways only, so the bubbles never widen the page */
+main:has(> .events) { overflow-x: clip; }
 
 .events,
 .events *,
@@ -130,7 +134,7 @@
 .events-right {
   position: relative;
   height: 100%;
-  overflow: hidden;
+  overflow: visible;
   overscroll-behavior: contain;
   cursor: ns-resize;
   -webkit-tap-highlight-color: transparent;
@@ -155,7 +159,7 @@
   position: relative;
   width: 100%;
   height: 100%;
-  overflow: hidden;
+  overflow: visible;
 }
 
 .events-arc-guide {

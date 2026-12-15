@@ -1056,6 +1056,7 @@
 
         n.el.style.transform = `translate3d(${clampedX.toFixed(2)}px, ${anchorY.toFixed(2)}px, 0)`;
         n.el.style.opacity = itemOpacity.toFixed(3);
+        n.el.style.visibility = itemOpacity < 0.001 ? "hidden" : ""; // nothing clips it now, so it must not catch clicks
         n.el.style.zIndex = String(Math.round(20 - absOff * 5));
         n.el.classList.toggle("events-item--active", b01 > 0.52);
 

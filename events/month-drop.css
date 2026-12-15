@@ -9,7 +9,7 @@
 }
 
 .md-section .events-month { display: none; } /* the heading names the month */
-.md-section .events-left { z-index: 40; display: block; padding: 0; min-width: 0; container-type: size; }
+.md-section .events-left { z-index: 1; background: none; /* under the bubbles, and see-through */ display: block; padding: 0; min-width: 0; container-type: size; }
 
 .md-board {
   --out: cubic-bezier(0.23, 1, 0.32, 1);
