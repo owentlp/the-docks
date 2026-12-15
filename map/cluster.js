@@ -102,7 +102,7 @@
       picture(pair, 'ac-big', b.caption ? Object.assign({}, pic, { caption: b.caption }) : pic, i, b.pic || 0, pic.soon);
     });
     const credits = [...new Set(used.filter(pic => pic.credit && HAVE.has(pic.src)).map(pic => pic.credit))];
-    if (credits.length) make('p', 'ac-credit', pair || scroller, 'Photos: ' + credits.join('; ') + '.');
+    if (credits.length) make('p', 'ac-credit', pair || scroller, 'Pictures: ' + credits.join('; ') + '.');
     now.querySelector('h2').textContent = p.name;
     now.querySelector('p').textContent = p.line || p.kind;
     wrap.setAttribute('aria-label', p.name);

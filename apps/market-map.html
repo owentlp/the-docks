@@ -104,6 +104,8 @@ button.text:focus-visible { outline: 1.5px solid #55555d; outline-offset: 3px; }
 #drop .row:hover { color: #2c2c31; }
 #drop b { flex: none; width: 22px; height: 22px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: 400; font-size: 11px; color: #fff; font-variant-numeric: lining-nums tabular-nums; }
 @media (prefers-reduced-motion: reduce) { #drop, #drop.open { transform: none; } }
+/* Owen, 15 Dec: the list floats over the map, so keep it short enough to leave most of the drawing in view; it scrolls inside */
+#drop { max-height: min(40vh, 340px); }
 #options { position: fixed; right: var(--edge); bottom: 20px; z-index: 2; display: flex; gap: 18px; }
 /* the card: an outline drawn round whatever of it has unrolled so far */
 #cardwrap { position: fixed; z-index: 3; width: 320px; filter: drop-shadow(1px 0 0 #d6d6da) drop-shadow(-1px 0 0 #d6d6da) drop-shadow(0 1px 0 #d6d6da) drop-shadow(0 -1px 0 #d6d6da); }
@@ -133,7 +135,7 @@ button.text:focus-visible { outline: 1.5px solid #55555d; outline-offset: 3px; }
 
 @media (max-width: 759px) {
   #options { top: 20px; bottom: auto; flex-direction: column; align-items: flex-end; gap: 0; }
-  #drop { left: var(--edge); right: var(--edge); width: auto; bottom: 182px; max-height: 46vh; }
+  #drop { left: calc(var(--edge) + 172px); right: var(--edge); width: auto; bottom: 20px; max-height: 150px; }   /* Owen, 15 Dec: beside the legend, in the space under the map, so the map stays in view */
   #cardwrap { top: auto; bottom: 0; left: 0; right: 0; width: auto; }
   #card { max-height: 46vh; border-radius: 9px 9px 0 0; }
 }
@@ -1356,7 +1358,9 @@ var HL = (() => {
     const wide = innerWidth >= 760;
     /* room for the card on the right, or, with the list open, for the list on the left */
     const top = headRoom();
-    const room = wide ? { x: 40 + 320 * aside, y: top + 8, w: innerWidth - 400, h: innerHeight - top - 100 } : { x: 12, y: top + 8, w: innerWidth - 24, h: innerHeight * .42 };
+    /* Owen, 15 Dec: the lifted island sits right of the legend's list, so the list can open beside it */
+    const edge = $("legend").getBoundingClientRect().left, x0 = edge + 220, keep = edge + 120;
+    const room = wide ? { x: x0, y: top + 8, w: innerWidth - x0 - keep, h: innerHeight - top - 100 } : { x: 12, y: top + 8, w: innerWidth - 24, h: innerHeight * .42 };
     const m = svg.getScreenCTM(), b = isle.box;
     const mid = new DOMPoint(room.x + room.w / 2, room.y + room.h / 2).matrixTransform(m.inverse());
     return { x: mid.x, y: mid.y, scale: Math.min(SIZE, room.w / m.a / b.width, room.h / m.a / b.height) };
@@ -1395,13 +1399,24 @@ var HL = (() => {
     }
   }
 
+  /* Owen, 15 Dec: as an island lifts, the page glides so the bottom of the map, and the legend with it, meets the bottom of the
+     window. Only on the site page around the map; it never fights the reader's own scrolling */
+  function bringLegend() {
+    try {
+      if (!frameElement || parent === window) return;
+      const d = frameElement.getBoundingClientRect().bottom - parent.innerHeight;
+      if (Math.abs(d) < 2) return;
+      parent.scrollBy({ top: d, behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
+    } catch (e) {}
+  }
+
   /* let go: spring back, then act. Letting go elsewhere only springs back */
   function release(go) {
     if (!held) return;
     const { target, at: since, island, press: squeeze } = held;
     held = null;
     const wait = go ? Math.max(HOLD - (performance.now() - since), 0) : 0;
-    if (go && island) { hover = null; focus = target; stage.removeAttribute("data-over"); }
+    if (go && island) { hover = null; focus = target; stage.removeAttribute("data-over"); bringLegend(); }
     let sprung = false, moving = false;
     run(target, (t) => {
       if (t < wait) return false;
@@ -1661,19 +1676,10 @@ var HL = (() => {
     if (kept) document.querySelector(`[data-focus="${CSS.escape(kept)}"]`)?.focus({ preventScroll: true });
   }
 
-  /* the focused island steps aside while the list is up */
-  const slider = {};
+  /* Owen, 15 Dec: the list floats over the map; the island and the view stay exactly where they are (aside stays 0) */
   function showList(open) {
     listOpen = open;
     legend();
-    const from = aside, to = open && $("drop").classList.contains("open") && innerWidth >= 760 ? 1 : 0;
-    if (from === to) return;
-    run(slider, (ms) => {
-      const u = clamp(ms / 300);
-      aside = from + (to - from) * easy(u);
-      if (focus && !focus.travelling && focus.flight) { pose(focus, 1, 0); if (chosen?.flight?.k === 1) stallAt(chosen.flight, 1); }
-      return u === 1;
-    });
   }
 
   function setFilter(key, open = false) {

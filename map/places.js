@@ -13,37 +13,40 @@
    story (optional): the column's body, in order. { pic: n } is photos[n], { shot: n } is seating.shots[n]
      (caption here replaces the shot's own), { title, text } is a block of words. Places without a story
      get one built from their photos, intro and facts.
+   Written as if it is 2035 and everything on the map is built: present tense, no "planned" or "proposed".
+   Seating words and pictures for Sherbourne Common and the path are to come from Owen.
    Walking times are from the market's middle gangway, at an easy pace: check before publishing.
-   Photos from Wikimedia Commons, licences as credited; full list in
+   Renders and Waterfront Toronto photos belong to the people credited. Wikimedia Commons photos carry their
+   licence in the credit; sources are in In the Area - Pictures to Supply.txt and
    Assignment 3/_to_delete/area layouts backup/commons-credits.json. */
 (function () {
   const C = (who, licence) => who + ' (' + licence + ')';
   window.AREA_PLACES = [
     { id: 'sugar-beach', tab: 1, name: 'Sugar Beach', kind: 'Urban beach', walk: 'About 7 min walk west',
       line: 'Pink umbrellas and sand at the foot of Jarvis Street.',
-      headline: 'A beach in the middle of the city', lede: 'Sand, sun and a view of the sugar ships, seven minutes west.',
-      intro: 'Canada’s Sugar Beach puts sand, pink umbrellas and white Muskoka chairs at the foot of Jarvis Street. ' +
-             'Across the slip, lake freighters unload raw sugar at the Redpath refinery.',
-      facts: [['Good for', 'Eating lunch from the market in the sun, with a view of the harbour.'],
-              ['Look for', 'The big granite rocks to climb on, and the sugar ships tied up next door.'],
-              ['Getting there', 'West along the water’s edge, past George Brown College.']],
+      headline: 'Sand between the streetcar and the lake', lede: 'Pink umbrellas, white chairs and a front row seat on the harbour, seven minutes west.',
+      intro: 'Canada’s Sugar Beach has been the city’s easiest escape for 25 years. Pick a white Muskoka chair, dig your feet into ' +
+             'the sand and stay for the sunset. After dark, the umbrellas light up.',
+      facts: [['Bring your lunch', 'Pick something up at the market and walk it over. Everything on the menu tastes better with sand underfoot.'],
+              ['Look for', 'The candy-striped granite rocks, made for climbing, and the lake freighters tied up across the slip.'],
+              ['Getting there', 'West along the water’s edge, past Sherbourne Common and George Brown.']],
       photos: [
-        { src: 'sugar-beach-1', alt: 'Pink umbrellas and white chairs on the sand beside the boardwalk', credit: C('Jeff Hitchcock', 'CC BY 2.0') },
-        { src: 'sugar-beach-2', alt: 'A sugar freighter moored behind the beach umbrellas', credit: C('Vladislav Litvinov', 'CC0') },
+        { src: 'sugar-beach-1', alt: 'Pink umbrellas lit up over the sand at dusk', credit: 'Waterfront Toronto' },
+        { src: 'sugar-beach-2', alt: 'White chairs under a pink umbrella at sunset, with a freighter behind', credit: 'Waterfront Toronto' },
         { src: 'sugar-beach-3', alt: 'The large rock at the edge of the beach, with a freighter behind', credit: C('Daniel', 'CC BY 2.0') }] },
 
     { id: 'george-brown', tab: 2, name: 'George Brown College', kind: 'College campus', walk: 'About 3 min walk west',
-      line: 'The college next door, and the market’s weekday lunch crowd.',
-      headline: 'The neighbours on the water', lede: 'A glass campus facing the lake, three minutes west.',
-      intro: 'George Brown’s Waterfront Campus opened in 2012 and is home to the college’s health sciences programs. ' +
-             'Its glass front faces the lake, between Corus Quay and Sherbourne Common.',
-      facts: [['At the market', 'Students and staff are the weekday lunch crowd. The Student Stall on Makers’ island shows work by local students.'],
-              ['Look for', 'The big glass atrium. It opens to the public during Doors Open Toronto.'],
-              ['Getting there', 'Next door to Sherbourne Common, on Dockside Drive.']],
+      line: 'A timber tower, a glass campus and the market’s weekday lunch crowd.',
+      headline: 'A campus built from wood and light', lede: 'Ten storeys of timber on Queens Quay, and a glass front on the lake, three minutes west.',
+      intro: 'You will see Limberlost Place before you reach it: a ten-storey tower held up by wood instead of steel, home to the ' +
+             'college’s architecture school. Across the way, the health sciences campus looks straight out over the lake.',
+      facts: [['Look inside', 'Timber columns, big stairs and sunlight from top to bottom. The warm wood you see is the structure itself.'],
+              ['At the market', 'Students and staff are the weekday lunch crowd. The Student Stall on Makers’ island sells work by local students.'],
+              ['Getting there', 'West along the promenade, just past Sherbourne Common.']],
       photos: [
-        { src: 'george-brown-1', alt: 'The glass and steel front of the Waterfront Campus', credit: C('Jeff Hitchcock', 'CC BY 2.0') },
-        { src: 'george-brown-2', alt: 'The campus seen from Queens Quay', credit: C('Jeff Hitchcock', 'CC BY 2.0') },
-        { src: 'george-brown-3', alt: 'The main doors, with the George Brown College sign above them', credit: C('Karen Stintz', 'CC BY 2.0') }] },
+        { src: 'george-brown-1', alt: 'Limberlost Place, a ten-storey timber tower with a sloped roof, at dusk', credit: 'Salina Kassam' },
+        { src: 'george-brown-2', alt: 'Timber stairs, tall windows and red chairs inside Limberlost Place', credit: 'Tom Arban' },
+        { src: 'george-brown-3', alt: 'People walking between the trees and the glass campus, toward the lake', credit: 'Waterfront Toronto' }] },
 
     { id: 'sherbourne-common', tab: 4, name: 'Sherbourne Common', kind: 'Park', walk: 'Right beside the market',
       line: 'A park right beside the market, from Queens Quay to the lake.',
@@ -54,7 +57,7 @@
               ['Look for', 'Light Showers, the three sculptures that rain water into the channel.'],
               ['Getting there', 'Step off the market’s gangway and you are in the park.']],
       photos: [
-        { src: 'sherbourne-common-1', alt: 'The lawn and the stone water channel, with the downtown skyline behind', credit: C('JasonParis', 'CC BY 2.0') },
+        { src: 'sherbourne-common-1', alt: 'A person on a bench under the trees, with the lawn and splash pad behind', credit: 'Waterfront Toronto' },
         { src: 'sherbourne-common-2', alt: 'A steel sculpture over the planted water channel', credit: C('Stephen Allen', 'CC BY-SA 3.0') },
         { src: 'sherbourne-common-3', alt: 'The shallow pebble pool at the foot of a sculpture', credit: C('JasonParis', 'CC BY 2.0') }],
       seating: {
@@ -97,91 +100,89 @@
         { src: 'the-docks-3', alt: 'People dancing in the market square' }] },
 
     { id: 'parliament-slip', tab: 6, name: 'Parliament Slip', kind: 'Harbour slip', walk: 'About 8 min walk east',
-      line: 'A quiet notch of harbour at the foot of Parliament Street.',
-      headline: 'What is left of the working harbour', lede: 'Silos, freighters and a calm look at the water, eight minutes east.',
-      intro: 'A long notch of water in the dock wall at the foot of Parliament Street, left over from the working harbour. ' +
-             'The old Victory Soya Mills silos stand across the water.',
-      facts: [['Good for', 'A quiet look at the harbour, away from the crowds.'],
-              ['Look for', 'The silos, the lake freighters, and the edge of the old dock wall.'],
-              ['Getting there', 'East along the promenade, past Bonnycastle Street.']],
+      line: 'Floating pools, kayaks and dinner on the dock.',
+      headline: 'Swim in the harbour', lede: 'Floating pools, a kayak launch and food on the dock, eight minutes east.',
+      intro: 'Freighters once loaded here. Now the slip is where the city gets in the water. Two pools float at its mouth, ' +
+             'one for laps and play, one small and shallow for a soak, with the skyline on one side and open lake on the other.',
+      facts: [['Stay for the evening', 'String lights come on over the floating dock, the kitchens open, and the footbridge fills with people watching the boats.'],
+              ['Get on the water', 'Launch a kayak or canoe from the dock, or sit on the wide wooden steps and watch everyone else do it.'],
+              ['Getting there', 'East along the promenade to the foot of Parliament Street.']],
       photos: [
-        { src: 'parliament-slip-1', alt: 'The slip with the Victory Soya Mills silos across the water', credit: C('OldYorkGuy', 'CC BY-SA 3.0') },
-        { src: 'parliament-slip-2', alt: 'Looking out to the harbour along the dock wall', credit: C('OldYorkGuy', 'CC BY-SA 3.0') },
-        { src: 'parliament-slip-3', alt: 'Aerial photograph of the harbour piers in the early 1900s' }] },
+        { src: 'parliament-slip-1', alt: 'Swimmers in the floating pool, with red umbrellas and a footbridge behind', credit: 'West 8 + DTAH for Waterfront Toronto' },
+        { src: 'parliament-slip-2', alt: 'Parliament Slip from above in the evening: lit pools, the footbridge and boats', credit: 'West 8 + DTAH for Waterfront Toronto' },
+        { src: 'parliament-slip-3', alt: 'People strolling a wide wooden boardwalk beside the slip', credit: 'West 8 + DTAH for Waterfront Toronto' }] },
 
-    { id: 'arts-centre', tab: 7, name: 'Arts Centre', kind: 'An idea for the future', walk: 'About 10 min walk east',
-      line: 'Our idea for an arts centre at the east end.',
-      headline: 'A stage for the east end', lede: 'An idea for music, theatre and workshops, open all year. Nothing is planned or approved.',
-      intro: 'Our proposal for an arts centre at Parliament Slip: a home for music, theatre and workshops at the east end ' +
-             'of the waterfront, open all year. It is drawn here as an idea; nothing is planned or approved.',
-      facts: [['What it could hold', 'Shows, rehearsal rooms, workshops and exhibitions.'],
-              ['Why here', 'It gives people a reason to keep walking east past the market, rain or shine.'],
-              ['With the market', 'Evening shows could start as the night market winds down.']],
+    { id: 'arts-centre', tab: 7, name: 'Arts Centre', kind: 'Arts and culture', walk: 'About 10 min walk east',
+      line: 'Music, theatre and workshops beside Parliament Slip.',
+      headline: 'A stage for the east end', lede: 'Music, theatre and workshops under a rooftop meadow, ten minutes east.',
+      intro: 'The building curves along the water beside Parliament Slip, wrapped in wood that glows when the lights come on inside. ' +
+             'Climb to the roof first: a path winds through the meadow up there, with the harbour all around you.',
+      facts: [['On stage', 'Concerts, plays and dance, all year. When the market closes for the winter, this is where the music goes.'],
+              ['Make something', 'Workshops run by local artists, from weaving to printmaking. No experience needed.'],
+              ['Make a night of it', 'Eat at the night market on Friday or Saturday, then walk over for the show.']],
       photos: [
+        { src: 'arts-centre-3', alt: 'The Arts Centre at dusk: a curved wooden building with a planted roof beside the water', credit: 'West 8 + DTAH for Waterfront Toronto' },
         { src: 'arts-centre-1', alt: 'Saxophone players on stage' },
         { src: 'arts-centre-2', alt: 'Hands weaving a basket' }] },
 
-    { id: 'biidaasige-park', tab: 8, name: 'Biidaasige Park', kind: 'Park', walk: 'About 25 min walk east',
-      line: 'A new river park where the Don meets the harbour.',
-      headline: 'Wetlands, trails and room to run', lede: 'Toronto’s newest park, about 25 minutes east.',
-      intro: 'A new park on Ookwemin Minising, the island made when the mouth of the Don River was rebuilt to protect ' +
-             'the Port Lands from flooding. It opened in 2025 with wetlands, river trails, lookouts and a large play area.',
-      facts: [['Good for', 'A long walk or ride after the market, and room for kids to run.'],
-              ['Look for', 'Birds in the new wetlands, and the skyline from the river paths.'],
-              ['Getting there', 'East along Queens Quay, then south over the Cherry Street bridge.']],
+    { id: 'biidaasige-park', tab: 8, name: 'Biidaasige Park', kind: 'Park', walk: 'About 15 min walk east',
+      line: 'A river, its wetlands and a giant wooden moose.',
+      headline: 'Where the river meets the lake', lede: 'Sixty acres of river, wetland and play, across the bridge from Parliament Slip.',
+      intro: 'The Don River used to end in a concrete channel. Now it bends through wetlands and meadows on its way to the lake, and the ' +
+             'park follows it. Biidaasige (bee-daw-sih-geh) means “sunlight shining toward us” in Anishinaabemowin.',
+      facts: [['Bring the kids', 'Slide out of a treetop, cross the rope bridges and meet a wooden moose twelve metres tall.'],
+              ['Slow down', 'Follow the river trails, look for herons in the reeds, or find the sculptures along the art trail.'],
+              ['Getting there', 'Walk or ride over the Keating Channel bridge at Parliament Slip, or take the streetcar or water taxi.']],
       photos: [
-        { src: 'biidaasige-park-1', alt: 'Aerial view of the new river valley, wetlands and paths', credit: C('Canmenwalker', 'CC BY 4.0') },
-        { src: 'biidaasige-park-2', alt: 'People walking a park path at sunset, the skyline behind', credit: C('Dillan Payne', 'CC BY-SA 4.0') },
-        { src: 'biidaasige-park-3', alt: 'Stepping stones along a quiet channel', credit: C('Dillan Payne', 'CC BY-SA 4.0') }] },
+        { src: 'biidaasige-park-1', alt: 'The finished island from above: the river winding through the park, with the new neighbourhood and downtown behind', credit: 'Norm Li for Waterfront Toronto' },
+        { src: 'biidaasige-park-2', alt: 'Children on slides that twist out of tree towers, beside a giant wooden moose', credit: 'Waterfront Toronto' },
+        { src: 'biidaasige-park-3', alt: 'A family walking among stones and carved white sculptures', credit: 'Andrew Williamson for Waterfront Toronto' },
+        { src: 'biidaasige-park-4', alt: 'The Keating Channel bridge, hung from a tall white arch, with people crossing into the park', credit: 'WilkinsonEyre for Waterfront Toronto' }] },
 
-    /* the transit pieces (map/quay-clean.js). Photos to come. */
+    /* the transit pieces (map/quay-clean.js) */
     { id: 'streetcar', tab: 9, name: 'Streetcar West', kind: 'Transit, westbound', walk: 'Stops along Queens Quay',
-      line: 'Streetcars along Queens Quay, in their own lanes.',
-      headline: 'Ride along the waterfront', lede: 'Streetcars on Queens Quay East, linking the market to Union Station and the Port Lands.',
-      intro: 'Queens Quay East is planned to get streetcars in their own lanes, linking Union Station to the East Bayfront ' +
-             'and the Port Lands. The map shows the line as it could run, just up from the market.',
-      facts: [['Why it matters', 'People can reach the market without a car, and the east end joins up with the rest of the city.'],
-              ['Getting on', 'Stops along Queens Quay, a short walk up from the gangways.'],
-              ['Keep in mind', 'Planned, not built yet. Check TTC routes before you travel.']],
+      line: 'Along Queens Quay to Union Station.',
+      headline: 'Leave the car at home', lede: 'Westbound streetcars run from the market straight to Union Station.',
+      intro: 'The streetcar has its own track along Queens Quay, with trees and the bike trail beside it. No traffic to sit in, ' +
+             'and at Union you step off beside the subway, GO trains and the airport train.',
+      facts: [['Getting on', 'Walk up from the gangways to Queens Quay. Westbound cars are signed for Union.'],
+              ['On the way', 'Get off early for Sugar Beach, or stay on and watch the waterfront go by.']],
       photos: [
-        { src: 'streetcar-1', alt: 'A streetcar on Queens Quay', soon: 'Photo to come' },
-        { src: 'streetcar-2', alt: 'A streetcar stop beside the bike path', soon: 'Photo to come' }] },
+        { src: 'streetcar-1', alt: 'A red streetcar on its own track beside the trees and the bike trail', credit: 'Waterfront Toronto' },
+        { src: 'streetcar-2', alt: 'People resting on a carved wooden bench as a streetcar passes on Queens Quay', credit: 'Waterfront Toronto' }] },
 
     { id: 'streetcar-east', tab: 10, name: 'Streetcar East', kind: 'Transit, eastbound', walk: 'Stops along Queens Quay',
-      line: 'Eastbound on Queens Quay, toward the Port Lands.',
-      headline: 'On to the Port Lands', lede: 'Eastbound streetcars carry on past the market toward the Port Lands and Biidaasige Park.',
-      intro: 'Heading the other way, the planned Queens Quay streetcar runs east past Sugar Beach and the market toward ' +
-             'the new neighbourhoods and parks of the Port Lands.',
-      facts: [['Good for', 'Getting to Biidaasige Park without the long walk.'],
-              ['Getting on', 'Stops along Queens Quay, a short walk up from the gangways.'],
-              ['Keep in mind', 'Planned, not built yet. Check TTC routes before you travel.']],
+      line: 'Past the market to Ookwemin Minising and the park.',
+      headline: 'Ride out to the island', lede: 'Eastbound streetcars carry on from the market to Ookwemin Minising and Biidaasige Park.',
+      intro: 'From Union, the streetcar comes up into the daylight near Yonge Street and follows Queens Quay east to the market. ' +
+             'Stay on, and it turns down Cherry Street and over the water to the island.',
+      facts: [['At the end of the line', 'Ookwemin Minising, “place of the black cherry trees”: a new neighbourhood with cafés and car-free streets, and the park at its edge.'],
+              ['Getting on', 'Walk up from the gangways to Queens Quay and take any eastbound car.']],
       photos: [
-        { src: 'streetcar-3', alt: 'An eastbound streetcar on Queens Quay', soon: 'Photo to come' },
-        { src: 'streetcar-4', alt: 'The streetcar lanes in the middle of Queens Quay', soon: 'Photo to come' }] },
+        { src: 'streetcar-3', alt: 'A streetcar coming up from the tunnel onto Queens Quay', credit: 'TTC' },
+        { src: 'streetcar-4', alt: 'Families on a car-free street under autumn trees on Ookwemin Minising', credit: 'Norm Li for Waterfront Toronto' }] },
 
     { id: 'bike-lock-up', tab: 11, name: 'Bike Lock-up', kind: 'Bike parking', walk: 'About 6 min walk west',
-      line: 'Bike parking where Sugar Beach meets Queens Quay.',
-      headline: 'Ride in, lock up, wander', lede: 'A covered bike station off the Martin Goodman Trail, at the corner of Sugar Beach.',
-      intro: 'Riders on the Martin Goodman Trail can leave their bikes here and carry on by foot: down to Sugar Beach, ' +
-             'then east along the promenade to the market.',
-      facts: [['Good for', 'Cyclists on the trail who want to stay a while.'],
-              ['Look for', 'The green roof at the corner of Sugar Beach and Queens Quay.'],
-              ['Getting there', 'Off the bike path on Queens Quay, at the head of Jarvis Slip.']],
+      line: 'Covered bike parking where Sugar Beach meets Queens Quay.',
+      headline: 'Ride in, lock up, wander', lede: 'Covered bike parking just off the Martin Goodman Trail, at the corner of Sugar Beach.',
+      intro: 'The trail runs the length of the waterfront and passes right by the door. Roll in under the green roof, lock up out of the ' +
+             'rain, and do the rest on foot: sand first, then the promenade, then the market.',
+      facts: [['Look for', 'The green roof at the corner of Sugar Beach and Queens Quay.'],
+              ['Getting there', 'Straight off the bike path on Queens Quay, at the head of Jarvis Slip.']],
       photos: [
-        { src: 'bike-lock-up-1', alt: 'Bikes locked under the green roof', soon: 'Photo to come' },
-        { src: 'bike-lock-up-2', alt: 'The bike path on Queens Quay beside Sugar Beach', soon: 'Photo to come' }] },
+        { src: 'bike-lock-up-2', alt: 'A cyclist with a red backpack on a bike lane by the waterfront', credit: C('Maksim Sokolov', 'CC BY-SA 4.0') },
+        { src: 'bike-lock-up-1', alt: 'Bikes locked under the green roof', soon: 'Picture to come' }] },
 
     { id: 'water-taxi', tab: 12, name: 'Water Taxi', kind: 'Boat service', walk: 'Stops at the market',
       line: 'Boats between the market, the Arts Centre and Biidaasige Park.',
-      headline: 'Arrive by water', lede: 'A water taxi that stops at the middle of the market, the Arts Centre and Biidaasige Park.',
-      intro: 'Our proposed water taxi links the east waterfront by boat. It docks beside the market\u2019s middle raft, ' +
-             'so you step off the boat and straight into the stalls, then it carries on west along the harbour.',
-      facts: [['Stops', 'The market (middle raft), the Arts Centre and Biidaasige Park, then west along the harbour.'],
-              ['Good for', 'Reaching the parks at the east end without the long walk.'],
-              ['Keep in mind', 'An idea for the future: drawn here, not running yet.']],
+      headline: 'Arrive by water', lede: 'The best view of the waterfront is from the lake. Hop on at the middle of the market.',
+      intro: 'The boat pulls up beside the market’s middle raft, so you step off the deck and straight into the stalls. ' +
+             'It is the short way to the park, and the long way to look at the skyline.',
+      facts: [['Stops', 'The market, the Arts Centre at Parliament Slip and Biidaasige Park, then west along the harbour.'],
+              ['Good to know', 'Sit outside if you can, and bring a layer. It is always cooler on the water.']],
       photos: [
-        { src: 'water-taxi-1', alt: 'The water taxi pulling up to the market', soon: 'Photo to come' },
-        { src: 'water-taxi-2', alt: 'The water taxi stop at Biidaasige Park', soon: 'Photo to come' }] },
+        { src: 'water-taxi-1', alt: 'A yellow water taxi crossing the harbour on a sunny day', credit: C('Dillan Payne', 'CC BY-SA 4.0') },
+        { src: 'water-taxi-2', alt: 'Yellow water taxis at the dock beside the floating pools, in the evening', credit: 'West 8 + DTAH for Waterfront Toronto' }] },
 
     { id: 'waterfront-path', tab: 5, name: 'Waterfront Path', kind: 'Promenade and bike trail', walk: 'Runs past the market', along: true,
       line: 'The promenade that ties every place on this map together.',
@@ -192,7 +193,7 @@
               ['Keep in mind', 'Walkers keep to the promenade; bikes keep to the trail.'],
               ['At the market', 'The gangways step straight off the promenade.']],
       photos: [
-        { src: 'waterfront-path-1', alt: 'The promenade along the water’s edge, looking east to the Port Lands', credit: C('Dillan Payne', 'CC BY-SA 4.0') },
+        { src: 'waterfront-path-1', alt: 'People walking, cycling and sitting along a tree-lined promenade beside the water', credit: 'Waterfront Toronto' },
         { src: 'waterfront-path-2', alt: 'The boardwalk at Sugar Beach, with umbrellas and a parked bike', credit: C('Chris Tyler', 'CC BY-SA 2.0') },
         { src: 'waterfront-path-3', alt: 'Aerial view of the Toronto waterfront' }],
       seating: {
