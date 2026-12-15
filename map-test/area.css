@@ -1,0 +1,118 @@
+/* In the Area: the pop-up pieces, the path highlight and the place buttons.
+   Base rules for the map are in site.css (.area-map) and in the page head. */
+.area-map { position: relative; --area-ease: cubic-bezier(.22, 1, .36, 1); --area-line: #d6d6da; }
+#stage[data-hairline] > svg g[data-place] .orange { fill: #ff7a3d; }
+
+/* the stage is taller than the map: its empty top lies over the page's header and heading,
+   so it lets the pointer through, except over the map band (.pane) and the drawn places */
+#stage, #stage > svg { pointer-events: none; }
+#stage > .pane { position: absolute; left: 0; right: 0; top: 25%; bottom: 20%; pointer-events: auto; }
+#stage > svg { position: relative; }
+#stage > svg g[data-place] :is(path, ellipse) { pointer-events: visiblePainted; }
+
+/* behind open pieces the rest of the map steps further back, so their text reads without a plate */
+#stage > svg > g.dim { opacity: .16; }
+/* the waterfront path takes the full accent colour while it is open */
+#stage[data-trail] > svg g[data-place] .orange { fill: #ff562c; }
+#stage[data-trail] > svg g[data-place].going:not(.on) path.nf { stroke: #fff; }
+
+/* place buttons: the map itself takes the pointer, these take the keyboard */
+.area-spots { position: absolute; pointer-events: none; left: clamp(12px, 1.6vw, 28px); right: clamp(12px, 1.6vw, 28px); top: 12px; aspect-ratio: 400 / 166; }
+.area-spot {
+  position: absolute; left: var(--x); top: var(--y); width: var(--w); height: var(--h);
+  margin: 0; padding: 0; border: 0; background: none; color: #000; font: inherit; pointer-events: none;
+}
+.area-spot:focus { outline: none; }
+.area-spot:focus-visible { outline: 1.5px solid #ff562c; outline-offset: 6px; }
+.area-spot span {
+  position: absolute; left: 50%; bottom: calc(100% + 14px); transform: translate(-50%, 4px);
+  white-space: nowrap; font-size: 15px; line-height: 1.2; padding: 3px 8px;
+  opacity: 0; transition: opacity 160ms ease, transform 260ms var(--area-ease);
+}
+.area-spot:is(.is-near, :focus-visible) span { opacity: 1; transform: translate(-50%, 0); }
+.has-open .area-spot span { opacity: 0; }
+.has-open .area-spot:focus-visible { outline-color: transparent; }
+
+.area-spot.is-along span { bottom: calc(50% + 22px); }
+
+/* ---------- the story column (cluster.js): unrolled like the stall card on the Vendors map ---------- */
+.area-head, .area-map .hint { transition: opacity 250ms linear; }
+.area-head.dim, .area-map .hint.dim { opacity: .16; transition-duration: 400ms; }
+.area-page { position: relative; }
+.area-card { position: absolute; z-index: 5; }
+.area-card[hidden] { display: none; }
+
+/* the place's name and one line, on the left under the faded heading */
+.area-now {
+  position: absolute; z-index: 4; pointer-events: none; opacity: 0; transform: translateY(6px);
+  transition: opacity 200ms ease, transform 260ms cubic-bezier(0.23, 1, 0.32, 1);
+}
+.area-now.is-on { opacity: 1; transform: none; transition-delay: 380ms; transition-duration: 320ms, 420ms; }
+.area-now h2 { margin: 0; font-size: clamp(26px, 2.6vw, 38px); line-height: 1.1; font-weight: 400; color: #000; }
+.area-now p { margin: 8px 0 0; font-size: 16px; line-height: 1.4; color: #666664; }
+
+/* the paper is a frame; .ac-scroll scrolls inside it and fades into the page at the top and foot
+   (--ft and --fb are set by cluster.js only where there is more to scroll to) */
+.ac-paper {
+  box-sizing: border-box; background: #fff; border-radius: 9px; color: #000;
+  display: flex; flex-direction: column; --fade-top: 140px; --fade-foot: 180px;
+  -webkit-mask-image: linear-gradient(to bottom, transparent, #000 var(--ft, 0px), #000 calc(100% - var(--fb, 0px)), transparent);
+          mask-image: linear-gradient(to bottom, transparent, #000 var(--ft, 0px), #000 calc(100% - var(--fb, 0px)), transparent);
+}
+.ac-scroll {
+  flex: 1 1 auto; min-height: 0; overflow: auto; overscroll-behavior: contain; padding: 24px 24px 120px;
+  display: grid; gap: 28px; align-content: start; scrollbar-width: none;
+}
+.ac-scroll::-webkit-scrollbar { display: none; }
+.ac-paper :is(h2, h3, p, figure) { margin: 0; font-weight: 400; }
+.ac-head { display: flex; justify-content: space-between; align-items: start; gap: 16px; }
+.ac-head h2 { font-size: 26px; line-height: 1.15; }
+.ac-kicker { display: none; font-size: 13px; line-height: 1.4; color: #666664; margin-bottom: 6px !important; }
+.ac-lede { font-size: 16px; line-height: 1.4; color: #666664; margin-top: 8px !important; }
+.ac-shut { flex: none; padding: 4px 0; border: 0; background: none; font: inherit; font-size: 13px; color: #000; cursor: pointer; }
+.ac-shut:hover { color: #ff562c; }
+.ac-shut:focus-visible { outline: 1.5px solid #ff562c; outline-offset: 3px; }
+
+.ac-pair { display: grid; gap: 16px; }
+.ac-block { display: grid; gap: 6px; }
+.ac-block h3 { font-size: 18px; line-height: 1.25; }
+.ac-block p { font-size: 15px; line-height: 1.5; }
+.ac-frame { position: relative; aspect-ratio: 3 / 2; overflow: hidden; border-radius: 6px; background: #f4f4f5; }
+.ac-frame img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.ac-tocome { display: flex; align-items: center; justify-content: center; background: #fff; border: 1px dashed #a9a9b0; box-sizing: border-box; }
+.ac-tocome span { font-size: 12px; line-height: 1.3; color: #666664; text-align: center; padding: 0 10px; }
+.ac-drawn[data-hairline] {
+  background: #fff; border: 1px solid #d6d6da; box-sizing: border-box;
+  --hairline-plate: #fff; --hairline-lo: #d6d6da; --hairline-mid: #a9a9b0; --hairline-edge: #83838b; --hairline-hi: #55555d; --hairline-stroke: .8;
+}
+.ac-drawn svg { display: block; width: 100%; height: 100%; opacity: .5; }
+.ac-drawn svg .pink { fill: #ff69b4; } .ac-drawn svg .green { fill: #1fa84a; } .ac-drawn svg .yellow { fill: #f5a800; }
+.ac-drawn svg .blue { fill: #1b8ce3; } .ac-drawn svg .red { fill: #ff4f3a; } .ac-drawn svg .orange { fill: #ff7a3d; }
+.ac-soon { position: absolute; left: 0; bottom: 0; padding: 4px 9px 6px; color: #666664; font-size: 12px; line-height: 1.2; }
+.ac-paper figcaption { font-size: 13px; line-height: 1.3; color: #666664; margin-top: 6px; }
+.ac-credit { font-size: 12px; line-height: 1.4; color: #83838b; padding-top: 10px; border-top: 1px solid #d6d6da; }
+
+/* ---------- narrow: a row of names, then the pieces stacked under the map ---------- */
+@container area-map (max-width: 859.98px) {
+  .area-spots { position: static; aspect-ratio: auto; pointer-events: auto; display: flex; gap: 8px; margin: 22px calc(clamp(12px, 1.6vw, 28px) * -1) 0; padding: 4px clamp(12px, 1.6vw, 28px); overflow-x: auto; scrollbar-width: none; }
+  .area-spots::-webkit-scrollbar { display: none; }
+  .area-spot {
+    position: static; flex: none; width: auto; height: auto; min-height: 40px; padding: 0 12px; pointer-events: auto; cursor: pointer;
+    border: 1px solid var(--area-line); font-size: 15px; line-height: 1.2; -webkit-tap-highlight-color: transparent;
+  }
+  .area-spot:focus-visible, .has-open .area-spot:focus-visible { outline-color: #ff562c; outline-offset: 2px; }
+  .area-spot span, .has-open .area-spot span, .area-spot:is(.is-near, :focus-visible) span { position: static; padding: 0; opacity: 1; transform: none; background: none; }
+  .area-spot[aria-expanded=true] { border-color: #000; }
+  .area-map .hint { margin-top: 20px; }
+  .area-card { position: relative; margin-top: 24px; }
+  .ac-paper { border-radius: 0; -webkit-mask-image: none; mask-image: none; }
+  .ac-scroll { overflow: visible; padding: 0 0 8px; gap: 24px; }
+  .area-now { display: none; }
+  .ac-kicker { display: block; }
+}
+/* the width of the map itself decides, at the same point as COMPACT in cluster.js */
+.area-map { container: area-map / inline-size; }
+
+@media (prefers-reduced-motion: reduce) {
+  .area-map *, .area-map *::before { transition-duration: .01ms !important; transition-delay: 0s !important; }
+}
