@@ -12,7 +12,7 @@ const DUR = 950, STEP = 55;
 function mount({ stage, svg, read }, value) {
   const bag = disposer();
   const C = Cam(14, 0.56, 1.0);
-  fit(C, [[-64, -80, 34], [372, -80, 34], [-64, 30, 0], [372, 82, 0]], 200, 166);
+  fit(C, [[-64, -80, 34], [372, -80, 34], [-64, 30, 0], [372, 82, 0]], 200, 152);   // 152: lifted from 166 so the waterfront sits higher in the band
   const P = proj(C), front = facing(C);
   let lift = value, act = -1;
 
