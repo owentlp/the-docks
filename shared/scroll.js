@@ -287,6 +287,9 @@
   window.DocksScroll = {
     lock() { stop(); root.classList.add('scroll-locked'); addEventListener('touchmove', hold, { passive: false }); },
     unlock() { root.classList.remove('scroll-locked'); removeEventListener('touchmove', hold); stop(); layout(); },
+    // glide, with the site's own motion, to the resting point nearest a page position (used by the recap page)
+    glide(y) { if (locked()) return; layout(); pos = scrollY; glideTo(nearest(y)); },
+    rests: () => rests.slice(),
   };
 
   layout();

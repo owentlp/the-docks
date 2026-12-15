@@ -37,6 +37,7 @@ Every page of the site scrolls this way. It is one script, `scroll.js`, so the f
 - Give every section of a page `data-screen`. Unmarked stretches scroll with no pull.
 - A component that uses the wheel itself calls `preventDefault()`, and the page then stays still.
 - While an opening animation plays: `DocksScroll.lock()`, then `DocksScroll.unlock()`.
+- To move the page from a button with the site's own glide: `DocksScroll.glide(y)` (it goes to the resting point nearest `y`). Used by the Behind the Scenes page.
 
 ## The events cards are separate
 

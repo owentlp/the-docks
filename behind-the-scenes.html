@@ -1,0 +1,552 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<meta name="description" content="Behind the scenes of The Docks: how the group got from the brief to the floating market. Student concept site.">
+<title>Behind the Scenes: The Docks</title>
+<link rel="stylesheet" href="shared/fonts.css">
+<link rel="stylesheet" href="header/header.css?v=12">
+<link rel="stylesheet" href="shared/tokens.css">
+<link rel="stylesheet" href="site.css?v=18">
+<link rel="stylesheet" href="shared/scroll.css?v=13">
+<link rel="stylesheet" href="recap/recap.css?v=7">
+<link rel="stylesheet" href="shared/transitions.css?v=1">
+<script src="shared/transitions.js?v=1"></script>
+</head>
+<body class="recap">
+<section class="header" role="banner">
+  <div class="header-bar">
+    <a class="header-brand" href="index.html" draggable="false">The Docks</a>
+    <nav class="header-nav" aria-label="Main">
+      <ul class="header-list">
+        <li class="header-item"><a class="header-link" href="about.html" draggable="false"><span class="header-label">About</span></a></li>
+        <li class="header-item"><a class="header-link" href="vendors.html" draggable="false"><span class="header-label">Vendors</span></a></li>
+        <li class="header-item"><a class="header-link" href="in-the-area.html" draggable="false"><span class="header-label">In the Area</span></a></li>
+        <li class="header-item"><a class="header-link" href="contact.html" draggable="false"><span class="header-label">Contact</span></a></li>
+        <li class="header-item"><a class="header-link" href="sign-in.html" draggable="false"><span class="header-label">Sign in</span></a></li>
+      </ul>
+    </nav>
+  </div>
+</section>
+
+<!-- the section list and arrows stay on the left while the page scrolls; hidden when printed and on phones -->
+<nav class="rc-rail" aria-label="Behind the scenes">
+  <a class="rc-brand" href="index.html" draggable="false">The Docks</a>
+  <ol class="rc-list">
+    <li><a href="#brief">Original brief</a></li>
+    <li><a href="#research">Research</a></li>
+    <li><a href="#feedback">User feedback</a></li>
+    <li><a href="#synthesis">Synthesis</a></li>
+    <li><a href="#solutions">Finding solutions</a></li>
+    <li><a href="#direction">Final direction</a></li>
+    <li><a href="#roleplay">Roleplay</a></li>
+    <li><a href="#touchpoints">Critical touchpoints</a></li>
+    <li><a href="#touchpoint-research">Touchpoint research</a></li>
+    <li><a href="#blueprint">Blueprinting</a></li>
+  </ol>
+  <div class="rc-arrows">
+    <button class="rc-step" type="button" data-step="-1" aria-label="Previous section"><svg viewBox="0 0 14 14" aria-hidden="true"><path d="M7 12.5V1.5M2.5 6 7 1.5 11.5 6"/></svg></button>
+    <button class="rc-step" type="button" data-step="1" aria-label="Next section"><svg viewBox="0 0 14 14" aria-hidden="true"><path d="M7 1.5v11M2.5 8 7 12.5 11.5 8"/></svg></button>
+  </div>
+</nav>
+
+<main class="rc">
+
+  <!-- 01 -->
+  <section class="rc-screen" data-screen id="brief" aria-label="Original brief">
+    <div class="rc-main">
+      <span class="rc-print-brand" aria-hidden="true">The Docks</span>
+      <div class="rc-content">
+        <h1 class="rc-title" data-scroll-focus>We were asked to activate Queens Quay East</h1>
+        <div class="rc-body" data-scroll-focus>
+          <figure class="rc-pic"><img src="recap/img/brief-site.jpg" alt="Aerial view of Queens Quay East and the waterfront, looking west to downtown"></figure>
+          <ul class="rc-points">
+            <li>A1: how can research show what the area needs?</li>
+            <li>Then three How Might We questions, for people who come once, sometimes and often.</li>
+            <li>A2: how might we get people to interact, through activity and infrastructure?</li>
+          </ul>
+        </div>
+      </div>
+      <div class="rc-leadrow">
+        <button class="rc-lead" type="button" aria-expanded="false" aria-controls="brief-more"><svg class="rc-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h17M13.5 5.5 20 12l-6.5 6.5"/></svg><span>We needed to know who is actually there.</span></button>
+      </div>
+    </div>
+    <div class="rc-more" id="brief-more" hidden>
+      <div class="rc-more-in">
+        <div class="mo-with is-narrow">
+        <div class="mo-block">
+          <h2 class="mo-h">Our question, wide to narrow</h2>
+          <ol class="mo-funnel">
+            <li><span class="mo-tag">Assignment 1</span><span class="mo-q">How can research uncover design opportunities that let Queens Quay reach its full potential?</span></li>
+            <li><span class="mo-tag">How might we</span><span class="mo-q">
+              <span class="mo-hmw"><b>Once:</b> make the Water’s Edge Promenade feel more special for international tourists.</span>
+              <span class="mo-hmw"><b>Sometimes:</b> create more experiences at Sherbourne Common to attract local visitors.</span>
+              <span class="mo-hmw"><b>Often:</b> make public spaces along Queens Quay East more engaging for local residents.</span></span></li>
+            <li><span class="mo-tag">Assignment 2</span><span class="mo-q">How might we encourage interaction with the space and with others, through activity and infrastructure?</span></li>
+          </ol>
+        </div>
+        <div class="mo-block"><h2 class="mo-h">From our working boards</h2><ul class="mo-sketch is-col"><li><a href="recap/img/board/aim.jpg" target="_blank" rel="noopener"><img src="recap/img/board/aim.jpg" alt="FigJam board: the project aim for Queens Quay East" loading="lazy"></a>The project aim</li></ul></div>
+        </div>
+        <div class="mo-block">
+          <h2 class="mo-h">How we found out</h2>
+          <ul class="mo-cards mo-five">
+            <li><img src="recap/img/m-2005.jpg" alt="The waterfront in 2005: terminals and parking lots" loading="lazy"><b>The area over time</b><span>2005, 2025 and 2045.</span></li>
+            <li><img src="recap/img/m-keyarea.jpg" alt="Map of the waterfront from Sugar Beach to Sherbourne Common" loading="lazy"><b>Key area</b><span>Sugar Beach to Sherbourne Common.</span></li>
+            <li><img src="recap/img/stakeholders.jpg" alt="Hand-drawn stakeholder map" loading="lazy"><b>Stakeholders</b><span>Who uses it directly, and who shapes it.</span></li>
+            <li><img src="recap/img/m-interviews.jpg" alt="Three people talking on Queens Quay" loading="lazy"><b>Interviews</b><span>Long form and guerrilla, open questions.</span></li>
+            <li><img src="recap/img/m-observations.jpg" alt="Trees and benches along the water’s edge" loading="lazy"><b>Observations</b><span>Use of space, foot traffic, what could improve.</span></li>
+          </ul>
+        </div>
+        <p class="mo-src">From Assignment 1 and our FigJam board.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 02 -->
+  <section class="rc-screen" data-screen id="research" aria-label="Research">
+    <div class="rc-main">
+      <span class="rc-print-brand" aria-hidden="true">The Docks</span>
+      <div class="rc-content">
+        <h2 class="rc-title" data-scroll-focus>A young neighbourhood, still filling up and cut off from the city</h2>
+        <div class="rc-body" data-scroll-focus>
+          <figure class="rc-pic"><img src="recap/img/stakeholders.jpg" alt="Hand-drawn stakeholder map: direct and indirect users, nature, residents and visitors"></figure>
+          <ul class="rc-points">
+            <li>0 people in 2005, 10,000 now, almost 20,000 by 2045.</li>
+            <li>61% are 20 to 39.</li>
+            <li>54% live alone.</li>
+            <li>62.8% of visitors are local.</li>
+          </ul>
+        </div>
+      </div>
+      <div class="rc-leadrow">
+        <button class="rc-lead" type="button" aria-expanded="false" aria-controls="research-more"><svg class="rc-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h17M13.5 5.5 20 12l-6.5 6.5"/></svg><span>Most visitors are local, so it has to bring people back.</span></button>
+      </div>
+    </div>
+    <div class="rc-more" id="research-more" hidden>
+      <div class="rc-more-in">
+        <div class="mo-block">
+          <h2 class="mo-h">Who lives here</h2>
+          <ul class="mo-cards mo-three">
+            <li><img src="recap/img/m-2005.jpg" alt="Queens Quay East in 2005" loading="lazy"><b>2005: 0 residents</b><span>Old terminals, parking lots and empty slips.</span></li>
+            <li><img src="recap/img/m-2025.jpg" alt="Queens Quay East in 2025" loading="lazy"><b>2025: 10,000 residents</b><span>Twenty years and about $1.1 billion of building.</span></li>
+            <li><img src="recap/img/m-2045.jpg" alt="Queens Quay East as planned for 2045" loading="lazy"><b>2045: almost 20,000</b><span>The last phase adds density and shops.</span></li>
+          </ul>
+        </div>
+        <div class="mo-split is-three">
+          <div class="mo-block">
+            <h2 class="mo-h">Visitors, by how far they come</h2>
+            <div class="mo-bar mo-bar-big" role="img" aria-label="62.8% local, 24.1% regional, 13.2% tourists">
+              <span style="--v:62.8"></span><span style="--v:24.1"></span><span style="--v:13.2"></span>
+            </div>
+            <ul class="mo-key">
+              <li><b>62.8%</b> local, 0 to 20 km</li>
+              <li><b>24.1%</b> regional, 21 to 50 km</li>
+              <li><b>13.2%</b> tourists, over 50 km</li>
+            </ul>
+          </div>
+          <div class="mo-block">
+            <h2 class="mo-h">Residents</h2>
+            <div class="mo-stat"><div class="mo-bar" aria-hidden="true"><span style="--v:61"></span><span style="--v:7"></span><span style="--v:7"></span><span style="--v:25"></span></div>
+              <p><b>61%</b> aged 20 to 39, 7% children, 7% over 65</p></div>
+            <div class="mo-stat"><div class="mo-bar" aria-hidden="true"><span style="--v:54"></span><span style="--v:32"></span><span style="--v:14"></span></div>
+              <p><b>54%</b> live alone, 32% families with kids</p></div>
+            <div class="mo-stat"><div class="mo-bar" aria-hidden="true"><span style="--v:60"></span><span style="--v:40"></span></div>
+              <p><b>60%</b> rent, 40% own</p></div>
+          </div>
+          <div class="mo-block"><h2 class="mo-h">From our working boards</h2><ul class="mo-sketch is-side is-three"><li><a href="recap/img/board/visit.jpg" target="_blank" rel="noopener"><img src="recap/img/board/visit.jpg" alt="FigJam board: photos and notes from the first site visit" loading="lazy"></a>Site visit</li><li><a href="recap/img/board/wk2.jpg" target="_blank" rel="noopener"><img src="recap/img/board/wk2.jpg" alt="FigJam board: who is affected by the project and who we could reach" loading="lazy"></a>Who to reach</li><li><a href="recap/img/board/p05.jpg" target="_blank" rel="noopener"><img src="recap/img/board/p05.jpg" alt="Sketchbook page: direct and indirect stakeholders around Queens Quay East" loading="lazy"></a>Stakeholders</li><li><a href="recap/img/board/demo.jpg" target="_blank" rel="noopener"><img src="recap/img/board/demo.jpg" alt="FigJam dot charts: residents by age, household and tenure" loading="lazy"></a>Residents</li><li><a href="recap/img/board/origins.jpg" target="_blank" rel="noopener"><img src="recap/img/board/origins.jpg" alt="FigJam chart: visitors by distance, 62.8% local" loading="lazy"></a>Visitors</li></ul></div>
+        </div>
+        <p class="mo-src">From Assignment 1: Background and Preliminary Research.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 03 -->
+  <section class="rc-screen" data-screen id="feedback" aria-label="User feedback">
+    <div class="rc-main">
+      <span class="rc-print-brand" aria-hidden="true">The Docks</span>
+      <div class="rc-content">
+        <h2 class="rc-title" data-scroll-focus>People told us it was hidden, empty and cold</h2>
+        <div class="rc-body" data-scroll-focus>
+          <figure class="rc-pic"><img src="recap/img/interviews.jpg" alt="Three people talking with an interviewer on Queens Quay"></figure>
+          <ul class="rc-points">
+            <li>“Nobody wants to go to a space that’s empty.” <span class="rc-by">A local planner</span></li>
+            <li>Students come for class, then leave.</li>
+            <li>Only busy 70 to 80 days a year.</li>
+          </ul>
+        </div>
+      </div>
+      <div class="rc-leadrow">
+        <button class="rc-lead" type="button" aria-expanded="false" aria-controls="feedback-more"><svg class="rc-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h17M13.5 5.5 20 12l-6.5 6.5"/></svg><span>18 quotes that needed sorting.</span></button>
+      </div>
+    </div>
+    <div class="rc-more" id="feedback-more" hidden>
+      <div class="rc-more-in">
+        <div class="mo-block">
+          <h2 class="mo-h">The 18 quotes, by how often people come</h2>
+          <div class="mo-cols mo-quotes">
+            <div><h3 class="mo-freq" style="--c:#ff562c">Once <span>tourists</span></h3>
+              <ul><li>“I need something special”</li><li>“I want a destination”</li><li>“It is very peaceful”</li><li>“This was not worth the trip”</li><li>“It’s pretty boring over here”</li><li>“It feels like a hidden gem”</li></ul></div>
+            <div><h3 class="mo-freq" style="--c:#f5a800">Sometimes <span>Toronto and the region</span></h3>
+              <ul><li>“I want something exciting”</li><li>“I need something to do”</li><li>“There’s no reason to stay”</li><li>“I come to escape the city”</li><li>“There are no good food options”</li><li>“It’s a pain to get here”</li></ul></div>
+            <div><h3 class="mo-freq" style="--c:#3830b2">Often <span>residents, students, workers</span></h3>
+              <ul><li>“There is nothing to do”</li><li>“There’s a lack of community”</li><li>“The winter wind is unbearable”</li><li>“It is so dead most of the time”</li><li>“It’s scary at night”</li><li>“It feels very isolated”</li></ul></div>
+          </div>
+        </div>
+        <div class="mo-with is-narrow">
+        <div class="mo-block">
+          <div class="mo-cols">
+            <div><h3 class="mo-h">A local planner, former BIA planning lead</h3>
+              <ul class="mo-list"><li>“Nobody wants to go to a space that’s empty.”</li><li>“Use the water.”</li><li>“It has to work in winter.”</li></ul></div>
+            <div><h3 class="mo-h">George Brown students</h3>
+              <ul class="mo-list"><li>They only come for class.</li><li>The winter wind off the lake.</li><li>No signs. Benches for watching, not for hanging out.</li></ul></div>
+            <div><h3 class="mo-h">What we saw</h3>
+              <ul class="mo-list"><li>Busy only 70 to 80 days a year.</li><li>The BIA runs events, but nobody knows about them.</li></ul></div>
+          </div>
+        </div>
+        <div class="mo-block"><h2 class="mo-h">From our working boards</h2><ul class="mo-sketch is-col"><li><a href="recap/img/board/wk3.jpg" target="_blank" rel="noopener"><img src="recap/img/board/wk3.jpg" alt="FigJam board: our interview script and who we reached" loading="lazy"></a>Interview script and notes</li></ul></div>
+        </div>
+        <p class="mo-src">From Assignment 1: Field Work, and the interview notes on the group board.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 04 -->
+  <section class="rc-screen" data-screen id="synthesis" aria-label="Synthesis">
+    <div class="rc-main">
+      <span class="rc-print-brand" aria-hidden="true">The Docks</span>
+      <div class="rc-content">
+        <h2 class="rc-title" data-scroll-focus>We sorted people by how often they come</h2>
+        <div class="rc-body" data-scroll-focus>
+          <figure class="rc-pic"><img src="recap/img/quotewall.jpg" alt="The quote wall: sticky notes in three colours on newsprint"></figure>
+          <ul class="rc-points">
+            <li>Once: tourists.</li>
+            <li>Sometimes: Toronto and the region.</li>
+            <li>Often: residents, students and workers.</li>
+          </ul>
+        </div>
+      </div>
+      <div class="rc-leadrow">
+        <button class="rc-lead" type="button" aria-expanded="false" aria-controls="synthesis-more"><svg class="rc-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h17M13.5 5.5 20 12l-6.5 6.5"/></svg><span>5 themes and 3 design opportunities.</span></button>
+      </div>
+    </div>
+    <div class="rc-more" id="synthesis-more" hidden>
+      <div class="rc-more-in">
+        <div class="mo-block">
+          <h2 class="mo-h">5 themes. We kept the first three.</h2>
+          <div class="mo-cols mo-themes">
+            <div class="is-picked"><h3>Experience</h3><ul><li>I need something special</li><li>I want a destination</li><li>It’s pretty boring over here</li><li>I want something exciting</li></ul></div>
+            <div class="is-picked"><h3>Activity</h3><ul><li>I need something to do</li><li>There’s no reason to stay</li><li>There are no good food options</li><li>There is nothing to do</li></ul></div>
+            <div class="is-picked"><h3>Energy</h3><ul><li>There’s a lack of community</li><li>It is so dead most of the time</li><li>It’s scary at night</li><li>It feels very isolated</li></ul></div>
+            <div><h3>Escape</h3><ul><li>It is very peaceful</li><li>It feels like a hidden gem</li><li>I come to escape the city</li></ul></div>
+            <div><h3>Troubles</h3><ul><li>This was not worth the trip</li><li>It’s a pain to get here</li><li>The winter wind is unbearable</li></ul></div>
+          </div>
+        </div>
+        <div class="mo-with">
+        <div class="mo-block">
+          <h2 class="mo-h">3 design opportunities</h2>
+          <ul class="mo-cards mo-three">
+            <li><img src="recap/img/opp1.jpg" alt="People on a waterfront promenade" loading="lazy"><b>1 Experience</b><span>Memorable visits for tourists on the Water’s Edge Promenade, through its natural setting.</span></li>
+            <li><img src="recap/img/opp2.jpg" alt="A busy beach with pink umbrellas" loading="lazy"><b>2 Activity</b><span>Activities only found at Sugar Beach, to bring in locals and people from nearby.</span></li>
+            <li><img src="recap/img/opp3.jpg" alt="A park lawn full of people under trees" loading="lazy"><b>3 Energy</b><span>Sherbourne Common used to build community, starting with George Brown students.</span></li>
+          </ul>
+        </div>
+        <div class="mo-block"><h2 class="mo-h">From our working boards</h2><ul class="mo-sketch is-side"><li><a href="recap/img/board/p10.jpg" target="_blank" rel="noopener"><img src="recap/img/board/p10.jpg" alt="Sketchbook page: interview quotes clustered into core needs" loading="lazy"></a>Synthesis and quotes</li><li><a href="recap/img/board/needs.jpg" target="_blank" rel="noopener"><img src="recap/img/board/needs.jpg" alt="FigJam board: the needs we found for each group" loading="lazy"></a>Needs by group</li></ul></div>
+        </div>
+        <p class="mo-src">From Assignment 1: Synthesis and Design Opportunities.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 05 -->
+  <section class="rc-screen" data-screen id="solutions" aria-label="Finding solutions">
+    <div class="rc-main">
+      <span class="rc-print-brand" aria-hidden="true">The Docks</span>
+      <div class="rc-content">
+        <h2 class="rc-title" data-scroll-focus>One brainstorm, two concepts</h2>
+        <div class="rc-body" data-scroll-focus>
+          <figure class="rc-pic is-contain"><img src="recap/img/storyboards.jpg" alt="The two storyboards side by side: Sugar Beach Equipment Loan and Queens Quay Floating Market"></figure>
+          <ul class="rc-points">
+            <li>Equipment Loan: borrow games for the beach.</li>
+            <li>Floating Market: vendors on the water, seats on land.</li>
+          </ul>
+        </div>
+      </div>
+      <div class="rc-leadrow">
+        <button class="rc-lead" type="button" aria-expanded="false" aria-controls="solutions-more"><svg class="rc-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h17M13.5 5.5 20 12l-6.5 6.5"/></svg><span>We had to choose one.</span></button>
+      </div>
+    </div>
+    <div class="rc-more" id="solutions-more" hidden>
+      <div class="rc-more-in">
+        <p class="mo-lede">From one brainstorm on 29 October: games, rentable equipment, food and drink, stalls and play.</p>
+        <div class="mo-boards">
+          <figure><a href="recap/img/storyboard-loan.jpg" target="_blank" rel="noopener"><img src="recap/img/storyboard-loan.jpg" alt="Storyboard, Sugar Beach Equipment Loan: six frames from a kiosk to a Saturday drop-in" loading="lazy"></a>
+            <figcaption><b>Sugar Beach Equipment Loan</b> A local family borrows beach games from a kiosk, then comes back for the drop-in sessions.</figcaption></figure>
+          <figure><a href="recap/img/storyboard-market.jpg" target="_blank" rel="noopener"><img src="recap/img/storyboard-market.jpg" alt="Storyboard, Queens Quay Floating Market: six frames from the promenade to the event board" loading="lazy"></a>
+            <figcaption><b>Queens Quay Floating Market</b> A couple visiting for the day finds a reason to stay: food, shared tables, a stage, winter pavilions.</figcaption></figure>
+          <div class="mo-block"><h2 class="mo-h">From our working boards</h2><ul class="mo-sketch is-col"><li><a href="recap/img/board/p13.jpg" target="_blank" rel="noopener"><img src="recap/img/board/p13.jpg" alt="Sketchbook page: one service that works for all three visit frequencies" loading="lazy"></a>Ideation and How Might We</li></ul></div>
+        </div>
+        <p class="mo-src">From Assignment 2: the two storyboards, and the sketchbook.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 06 -->
+  <section class="rc-screen" data-screen id="direction" aria-label="Final direction">
+    <div class="rc-main">
+      <span class="rc-print-brand" aria-hidden="true">The Docks</span>
+      <div class="rc-content">
+        <h2 class="rc-title" data-scroll-focus>We chose the market: it answers more needs at once</h2>
+        <div class="rc-body" data-scroll-focus>
+          <figure class="rc-pic is-contain"><img src="recap/img/before-after.jpg" alt="The Assignment 2 market layout from above, over the current vendor map"></figure>
+          <ul class="rc-points">
+            <li>Food, a destination, community, winter and the water.</li>
+            <li>Will people cross? Two islands and a bridge.</li>
+            <li>Winter? One covered island.</li>
+          </ul>
+        </div>
+      </div>
+      <div class="rc-leadrow">
+        <button class="rc-lead" type="button" aria-expanded="false" aria-controls="direction-more"><svg class="rc-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h17M13.5 5.5 20 12l-6.5 6.5"/></svg><span>Who uses it, and where do they meet it?</span></button>
+      </div>
+    </div>
+    <div class="rc-more" id="direction-more" hidden>
+      <div class="rc-more-in mo-mapwrap">
+        <div class="mo-mapcol">
+        <div class="mo-map" data-scroll-ignore>
+          <iframe data-src="apps/market-map.html?v=22" title="The visitor map of the market, live from the Vendors page"></iframe>
+        </div>
+        <ul class="mo-sketch is-six"><li><a href="recap/img/board/lplane.jpg" target="_blank" rel="noopener"><img src="recap/img/board/lplane.jpg" alt="Assignment 2 render: down the lane between stalls" loading="lazy"></a>A2: the lane</li><li><a href="recap/img/board/lpgate.jpg" target="_blank" rel="noopener"><img src="recap/img/board/lpgate.jpg" alt="Assignment 2 render: the market gate with stalls either side" loading="lazy"></a>A2: the gate</li><li><a href="recap/img/board/lpgold.jpg" target="_blank" rel="noopener"><img src="recap/img/board/lpgold.jpg" alt="Assignment 2 render: the market busy at golden hour" loading="lazy"></a>A2: golden hour</li><li><a href="recap/img/board/every.jpg" target="_blank" rel="noopener"><img src="recap/img/board/every.jpg" alt="FigJam: the market layout for every day, spring to fall" loading="lazy"></a>Everyday</li><li><a href="recap/img/board/fest.jpg" target="_blank" rel="noopener"><img src="recap/img/board/fest.jpg" alt="FigJam: the market layout for summer weekends and events" loading="lazy"></a>Festival</li><li><a href="recap/img/board/wiso.jpg" target="_blank" rel="noopener"><img src="recap/img/board/wiso.jpg" alt="FigJam: the smaller winter layout, December to March" loading="lazy"></a>Winter</li></ul>
+        </div>
+        <div class="mo-side">
+          <h2 class="mo-h">The live visitor map. Press an island.</h2>
+          <h2 class="mo-h mo-gap">What the critique asked, and what we did</h2>
+          <dl class="mo-qa">
+            <dt>Will people cross between islands?</dt><dd>Two main islands, a bridge and a water taxi.</dd>
+            <dt>Heating for three seasons?</dt><dd>One covered island in winter, backs to the west wind.</dd>
+            <dt>A new reason to come?</dt><dd>Two fish boats, with fish from Lake Ontario.</dd>
+            <dt>A reason with no event on?</dt><dd>Food, seating and vendors that change.</dd>
+            <dt>Drop the jargon.</dt><dd>Before you come, on your way, when you’re here.</dd>
+            <dt>Test with people nearby.</dt><dd>Not done yet: the first job of the pilot.</dd>
+          </dl>
+          <p class="mo-src"><a href="vendors.html">Open the Vendors page</a></p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 07 -->
+  <section class="rc-screen" data-screen id="roleplay" aria-label="Roleplay">
+    <div class="rc-main">
+      <span class="rc-print-brand" aria-hidden="true">The Docks</span>
+      <div class="rc-content">
+        <h2 class="rc-title" data-scroll-focus>We acted out three visits to find where the service touches people</h2>
+        <div class="rc-body rc-body-role" data-scroll-focus>
+          <div class="rc-role" role="img" aria-label="Roleplay photos: a student, a visitor and a tourist, each in seven steps from learn to return">
+            <span class="rc-role-who">Student</span><img src="recap/img/roleplay/student_learn.jpg" alt=""><img src="recap/img/roleplay/student_share.jpg" alt=""><img src="recap/img/roleplay/student_enter.jpg" alt=""><img src="recap/img/roleplay/student_engage.jpg" alt=""><img src="recap/img/roleplay/student_pause.jpg" alt=""><img src="recap/img/roleplay/student_exit.jpg" alt=""><img src="recap/img/roleplay/student_return.jpg" alt="">
+            <span class="rc-role-who">Visitor</span><img src="recap/img/roleplay/visitor_learn.jpg" alt=""><img src="recap/img/roleplay/visitor_share.jpg" alt=""><img src="recap/img/roleplay/visitor_enter.jpg" alt=""><img src="recap/img/roleplay/visitor_engage.jpg" alt=""><img src="recap/img/roleplay/visitor_pause.jpg" alt=""><img src="recap/img/roleplay/visitor_exit.jpg" alt=""><img src="recap/img/roleplay/visitor_return.jpg" alt="">
+            <span class="rc-role-who">Tourist</span><img src="recap/img/roleplay/tourist_learn.jpg" alt=""><img src="recap/img/roleplay/tourist_share.jpg" alt=""><img src="recap/img/roleplay/tourist_enter.jpg" alt=""><img src="recap/img/roleplay/tourist_engage.jpg" alt=""><img src="recap/img/roleplay/tourist_pause.jpg" alt=""><img src="recap/img/roleplay/tourist_exit.jpg" alt=""><img src="recap/img/roleplay/tourist_return.jpg" alt="">
+          </div>
+          <ul class="rc-points">
+            <li>A student, a visitor and a tourist, from learn to return.</li>
+            <li>Found: ads, signs, stalls, seats and bins.</li>
+          </ul>
+        </div>
+      </div>
+      <div class="rc-leadrow">
+        <button class="rc-lead" type="button" aria-expanded="false" aria-controls="roleplay-more"><svg class="rc-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h17M13.5 5.5 20 12l-6.5 6.5"/></svg><span>Too many touchpoints, so we picked three.</span></button>
+      </div>
+    </div>
+    <div class="rc-more" id="roleplay-more" hidden>
+      <div class="rc-more-in">
+        <div class="mo-block">
+          <h2 class="mo-h">Every touchpoint the roleplay found, step by step</h2>
+          <ol class="mo-steps">
+            <li class="is-distant"><img src="recap/img/roleplay/visitor_learn.jpg" alt="" loading="lazy"><b>Learn</b><span>Social media, radio, TTC ads, a screen on a plane</span></li>
+            <li class="is-distant"><img src="recap/img/roleplay/visitor_share.jpg" alt="" loading="lazy"><b>Share</b><span>Passing it on to friends</span></li>
+            <li class="is-proximal"><img src="recap/img/roleplay/visitor_enter.jpg" alt="" loading="lazy"><b>Enter</b><span>Signs on the way in</span></li>
+            <li class="is-immediate"><img src="recap/img/roleplay/visitor_engage.jpg" alt="" loading="lazy"><b>Engage</b><span>The stalls</span></li>
+            <li class="is-proximal"><img src="recap/img/roleplay/visitor_pause.jpg" alt="" loading="lazy"><b>Pause</b><span>A seat to stop on</span></li>
+            <li><img src="recap/img/roleplay/visitor_exit.jpg" alt="" loading="lazy"><b>Exit</b><span>Bins that show what is on next</span></li>
+            <li><img src="recap/img/roleplay/visitor_return.jpg" alt="" loading="lazy"><b>Return</b><span>Loyalty cards</span></li>
+          </ol>
+        </div>
+        <div class="mo-block">
+          <h2 class="mo-h">The three we picked</h2>
+          <ul class="mo-cols mo-picked">
+            <li><b>Distant</b> Learn and share: the website, where it all points.</li>
+            <li><b>Proximal</b> Enter and pause: the signs and the seating.</li>
+            <li><b>Immediate</b> Engage: the market itself.</li>
+          </ul>
+        </div>
+        <p class="mo-src">From the shot list on the group board: 21 photos, three people, seven steps.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 08 -->
+  <section class="rc-screen" data-screen id="touchpoints" aria-label="Critical touchpoints">
+    <div class="rc-main">
+      <span class="rc-print-brand" aria-hidden="true">The Docks</span>
+      <div class="rc-content">
+        <h2 class="rc-title" data-scroll-focus>Before you come, on your way, when you’re here</h2>
+        <ul class="rc-body rc-trio" data-scroll-focus>
+          <li><figure class="rc-pic"><img src="recap/img/tp-website.jpg" alt="The website’s market map with a stall card open"></figure><b>Distant</b><span>The website</span></li>
+          <li><figure class="rc-pic"><img src="recap/img/tp-seating.jpg" alt="Render of the curved timber Wave seating"></figure><b>Proximal</b><span>Seating and signs</span></li>
+          <li><figure class="rc-pic"><img src="recap/img/tp-market.jpg" alt="Render of the floating market beside the promenade"></figure><b>Immediate</b><span>The market</span></li>
+        </ul>
+      </div>
+      <div class="rc-leadrow">
+        <button class="rc-lead" type="button" aria-expanded="false" aria-controls="touchpoints-more"><svg class="rc-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h17M13.5 5.5 20 12l-6.5 6.5"/></svg><span>Each of us researched our touchpoint.</span></button>
+      </div>
+    </div>
+    <div class="rc-more" id="touchpoints-more" hidden>
+      <div class="rc-more-in">
+        <div class="mo-block">
+          <h2 class="mo-h">Who researched what</h2>
+          <div class="mo-cols mo-team">
+            <div><h3>Distant</h3>
+              <p class="mo-person"><img src="persona-cards/images/william.jpg" alt="" loading="lazy"><span><b>Will</b> The website</span></p></div>
+            <div><h3>Proximal</h3>
+              <p class="mo-person"><img src="persona-cards/images/noah.jpg" alt="" loading="lazy"><span><b>Noah</b> The seating</span></p>
+              <p class="mo-person"><img src="persona-cards/images/heydy.jpg" alt="" loading="lazy"><span><b>Heydy</b> The signs</span></p></div>
+            <div><h3>Immediate</h3>
+              <p class="mo-person"><img src="persona-cards/images/yitta.jpg" alt="" loading="lazy"><span><b>Yitta</b> The accessible stall</span></p>
+              <p class="mo-person"><img src="persona-cards/images/owen.jpg" alt="" loading="lazy"><span><b>Owen</b> The market</span></p></div>
+          </div>
+        </div>
+        <div class="mo-block">
+          <h2 class="mo-h">Every touchpoint we found, by distance</h2>
+          <a class="mo-wide" href="recap/img/board/tpboard.jpg" target="_blank" rel="noopener"><img src="recap/img/board/tpboard.jpg" alt="FigJam board: sticky notes sorted into immediate, proximal and distant touchpoints" loading="lazy"></a>
+        </div>
+        <div class="mo-block mo-split">
+          <div><h2 class="mo-h">Why these three</h2>
+            <p class="mo-text">Each one is where a visit can end: nobody hears of it, there is nowhere to sit, or there is nothing to buy.</p></div>
+          <div><h2 class="mo-h">The rule we set ourselves</h2>
+            <p class="mo-text">Explain each one as What, Why and How. Why is how it serves the whole system. How is who makes it, installs it and runs it.</p></div>
+        </div>
+        <p class="mo-src">From the group board: Next steps, Key questions, Presentation structure.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 09 -->
+  <section class="rc-screen" data-screen id="touchpoint-research" aria-label="Touchpoint research">
+    <div class="rc-main">
+      <span class="rc-print-brand" aria-hidden="true">The Docks</span>
+      <div class="rc-content">
+        <h2 class="rc-title" data-scroll-focus>What each of us learned first</h2>
+        <ul class="rc-body rc-quad" data-scroll-focus>
+          <li><figure class="rc-pic"><img src="recap/img/r-website.jpg" alt="Website research board: a precedent site with pros and cons"></figure><p><b>Website</b>Calm, clean sites. Colours from the port.</p></li>
+          <li><figure class="rc-pic"><img src="recap/img/r-seating.jpg" alt="Precedent: curved white benches where people sit facing each other"></figure><p><b>Seating</b>Groups face each other. Benches for three.</p></li>
+          <li><figure class="rc-pic"><img src="recap/img/r-signs.jpg" alt="Sketches of the sign and bin family"></figure><p><b>Signs</b>Simple words and symbols, one look.</p></li>
+          <li><figure class="rc-pic"><img src="recap/img/board/sbstall.jpg" alt="Storyboard of the accessible market stall: a wheelchair user approaches, browses, orders and picks up"></figure><p><b>Stall</b>Seated reach sets the counter height.</p></li>
+        </ul>
+      </div>
+      <div class="rc-leadrow">
+        <button class="rc-lead" type="button" aria-expanded="false" aria-controls="touchpoint-research-more"><svg class="rc-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h17M13.5 5.5 20 12l-6.5 6.5"/></svg><span>The designs you are about to see on the site.</span></button>
+      </div>
+    </div>
+    <div class="rc-more" id="touchpoint-research-more" hidden>
+      <div class="rc-more-in">
+        <div class="mo-block">
+          <h2 class="mo-h">The research</h2>
+          <ul class="mo-sketch is-small is-seven"><li><a href="recap/img/board/ref.jpg" target="_blank" rel="noopener"><img src="recap/img/board/ref.jpg" alt="Research picture: a precedent website with pros and cons" loading="lazy"></a>Website precedents</li><li><a href="recap/img/board/mood.jpg" target="_blank" rel="noopener"><img src="recap/img/board/mood.jpg" alt="Research picture: curved benches where people lie and sit together" loading="lazy"></a>Seating precedents</li><li><a href="recap/img/board/var.jpg" target="_blank" rel="noopener"><img src="recap/img/board/var.jpg" alt="Research picture: renders of the curved timber seating in three shapes" loading="lazy"></a>Seating studies</li><li><a href="recap/img/board/ctx.jpg" target="_blank" rel="noopener"><img src="recap/img/board/ctx.jpg" alt="Research picture: sketches of a signpost, a sign and bins beside people" loading="lazy"></a>Signs in context</li><li><a href="recap/img/board/wint.jpg" target="_blank" rel="noopener"><img src="recap/img/board/wint.jpg" alt="Research picture: a stall under a covered roof" loading="lazy"></a>Winter shelter</li><li><a href="recap/img/board/gang.jpg" target="_blank" rel="noopener"><img src="recap/img/board/gang.jpg" alt="Research picture: a walk between stalls, drawn in perspective" loading="lazy"></a>Accessible gangway</li><li><a href="recap/img/board/peak.jpg" target="_blank" rel="noopener"><img src="recap/img/board/peak.jpg" alt="FigJam drawing: the whole market at its busiest" loading="lazy"></a>Market at peak</li></ul>
+        </div>
+        <div class="mo-block">
+        <h2 class="mo-h">What the research became</h2>
+        <ul class="mo-designs">
+          <li><a href="in-the-area.html"><img src="recap/img/site-area.jpg" alt="The In the Area page: an isometric map of the waterfront" loading="lazy"></a>
+            <p><b>Website</b>Clean layout and smooth scrolling, the port’s colours. Here, the In the Area map.</p></li>
+          <li><a href="seating.html"><img src="map/photos/seating-system-1.jpg" alt="Plan of two Wave seating pieces, an S and a U, with their tables" loading="lazy"></a>
+            <p><b>Seating</b>The Wave: one kit of curved pieces, seats facing each other, no backrest.</p></li>
+          <li><img src="recap/img/r-signs.jpg" alt="Sketches of signs and bins sharing one shape" loading="lazy">
+            <p><b>Signs</b>Every sign and bin shares one colour, material and shape.</p></li>
+          <li><a href="vendors.html"><img src="map/photos/the-docks-1.jpg" alt="An orange container stall on the deck" loading="lazy"></a>
+            <p><b>Stall</b>Low, angled produce bins and a lowered counter. A walk-in shelter for winter.</p></li>
+        </ul>
+        </div>
+        <p class="mo-src">Research from the group board’s moodboard. Designs from the site; press one to open its page.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 10 -->
+  <section class="rc-screen" data-screen id="blueprint" aria-label="Blueprinting">
+    <div class="rc-main">
+      <span class="rc-print-brand" aria-hidden="true">The Docks</span>
+      <div class="rc-content">
+        <h2 class="rc-title" data-scroll-focus>Behind every visit is work nobody sees</h2>
+        <div class="rc-body rc-body-blue" data-scroll-focus>
+          <figure class="rc-pic rc-blueprint" data-blueprint><figcaption class="rc-cap">Our first blueprint, week 11. <span class="mk">!</span> a point where it can fail. <span class="mk">?</span> nobody owns it yet.</figcaption></figure>
+          <ul class="rc-points">
+            <li>Above the line: what visitors do and see.</li>
+            <li>Below it: staff, crew and approvals.</li>
+            <li>Still open: who runs it, ice and approvals.</li>
+          </ul>
+        </div>
+      </div>
+      <div class="rc-leadrow">
+        <button class="rc-lead" type="button" aria-expanded="false" aria-controls="blueprint-more"><svg class="rc-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h17M13.5 5.5 20 12l-6.5 6.5"/></svg><span>That is why the committee and its planner exist.</span></button>
+        <a class="rc-go" href="index.html">See it working</a>
+      </div>
+    </div>
+    <div class="rc-more" id="blueprint-more" hidden>
+      <div class="rc-more-in">
+        <h2 class="mo-h">The committee planner: requests, bookings and events in one place</h2>
+        <a class="mo-shot" href="planner.html"><img src="recap/img/site-planner.jpg" alt="The committee planner: the market from above with every stall, and tabs for Details, Requests, Events and Menu" loading="lazy"></a>
+        <p class="mo-links"><a href="planner.html">Open the planner</a><a href="index.html">See it working: the home page</a></p>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="footer">
+  <div class="footer-in">
+    <div class="footer-top">
+      <a class="footer-brand" href="index.html">The<br>Docks</a>
+      <div class="footer-cols">
+        <div class="footer-col footer-c1">
+          <h2>Contact</h2>
+          <p>A Member of Waterfront Toronto</p>
+          <p>251 Queens Quay East, Suite 301,<br>Toronto, ON M5A 0X3</p>
+          <p>T: <a href="tel:+14162141344">416-214-1344</a><br>E: <a href="mailto:info@waterfrontoronto.ca">info@waterfrontoronto.ca</a></p>
+          <img class="footer-social" src="assets/social.svg" alt="Facebook, Instagram, X and YouTube">
+        </div>
+        <div class="footer-col footer-c2">
+          <h2>Visit us</h2>
+          <ul>
+            <li><a href="404.html">From Pearson International Airport (YYZ)</a></li>
+            <li><a href="404.html">By TTC</a></li>
+            <li><a href="404.html">By GO Train</a></li>
+            <li><a href="404.html">Parking</a></li>
+            <li><a href="404.html">Bike Share Station</a></li>
+          </ul>
+        </div>
+        <div class="footer-col footer-c3">
+          <h2>More</h2>
+          <ul>
+            <li><a href="contact.html#board">Our Team</a></li>
+            <li><a href="vendor-signup.html">Vendor Sign Up</a></li>
+            <li><a href="planner.html">Planner</a></li>
+            <li><a href="404.html">Privacy Policy</a></li>
+            <li><a href="behind-the-scenes.html" aria-current="page">Behind the Scenes</a></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p class="footer-copy">©The Docks 2026 all rights reserved
+        <span class="footer-note">Student concept project. Not affiliated with Waterfront Toronto, the City of Toronto, West 8 or the Waterfront BIA.</span></p>
+      <p class="footer-land">The Docks is on Indigenous land. This is the traditional territory of the Haudenosaunee Confederacy (aka. the Six Nations Confederacy), the Wendat, and the Mississaugas of the Credit First Nation. Waterfront Toronto and the Queens Quay BIA gratefully acknowledges these Indigenous nations for their guardianship of this land.</p>
+    </div>
+  </div>
+</footer>
+<script src="header/header.js?v=10"></script>
+<script src="site.js?v=13"></script>
+<script src="shared/scroll.js?v=14"></script>
+<script src="recap/recap.js?v=1"></script>
+</body>
+</html>
