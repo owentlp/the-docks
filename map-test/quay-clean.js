@@ -78,9 +78,15 @@ function mount({ stage, svg, read }, value) {
     }
     return out.concat([pts[pts.length - 1]]);
   };
-  const STOPS = [[335, 68], [296, 3], [109, 39]];          // Biidaasige Park, Arts Centre, the market: where the line comes in close to shore
-  const ROUTE = [[344, 116], [340, 92], STOPS[0], [314, 38], STOPS[1], [248, 24], [168, 42], STOPS[2], [56, 50], [-110, 58]];
-  const WAY = smooth(ROUTE);
+  const STOPS = [[331, 67], [290, 10], [109, 44]];         // Biidaasige Park, Arts Centre, the market
+  const ROUTE = [[336, 112], [333, 88], STOPS[0], [311, 52], [299, 26], STOPS[1], [258, 18], [200, 44], [136, 54], STOPS[2], [82, 54], [20, 60], [-110, 64]];
+  /* a light rolling average over the curve takes the kinks out of the turns; the ends stay put */
+  const ease = (pts, r = 7) => pts.map((p, i) => {
+    const lo = Math.max(i - r, 0), hi = Math.min(i + r, pts.length - 1), w = Math.min(i - lo, hi - i);
+    const near = pts.slice(i - w, i + w + 1);
+    return [0, 1].map((j) => near.reduce((t, q) => t + q[j], 0) / near.length);
+  });
+  const WAY = ease(smooth(ROUTE));
   line(ground, WAY, 0, "nf t-taxi");
   [[40, 30], [88, 56], [232, 34], [262, 62], [70, 70], [196, 68], [18, 46]].forEach(([x, y]) =>
     line(ground, [[x, y], [x + 5, y - 1.5], [x + 10, y], [x + 15, y - 1.5]], 0));
