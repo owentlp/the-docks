@@ -10,10 +10,11 @@
   const SIZE = 3.5;              // multiple of its resting size
   const CENTRE = [200, 167];     // middle of the visible band, in viewBox units
   const ROOM = [380, 156];       // the largest a focused place may be
-  /* with pop-up pieces around it (cluster.js) a place is a little smaller and higher */
-  const AMID = { centre: [200, 160], room: [172, 112] };
-  const STAY = 4;                // how far the waterfront path rises; it keeps its place and size
-  const ARRIVE = .55;            // how far along its route a place is when its pieces start to appear
+  /* with its card open (cluster.js) a place rests in the room left of the card */
+  const LIFT = 2.1, LIFT_PHONE = 1.6;   // the waterfront path lifts this much bigger, too long for the page:
+  /* it rests at the room's middle like every other place, its east end just short of the card */
+  const SHORT = 6;               // and its west end runs off the left edge of the page
+  const ARRIVE = .7;             // how far along its route a place is when its card starts to unroll (as on the Vendors map)
 
   /* Routes from home (k = 0) to the middle (k = 1). `bow` is how far off the
      straight line the place is at k, sideways to the line of travel; a positive
@@ -43,7 +44,7 @@
       stage.toggleAttribute('data-over', v !== 'rest');
       if (v !== 'rest' && v !== heard && focused < 0 && !held) {
         if (!names.includes(v)) names.push(v);
-        HoverSound.play('knock', [1, 1.12, .9, 1.06, .95, 1.18, .85][names.indexOf(v)]);
+        HoverSound.play('knock', [1, 1.12, .9, 1.06, .95, 1.18, .85, 1.08, .92, 1.15, .97, 1.03][names.indexOf(v)]);
       }
       heard = v;
       if (focused < 0 && !held) AreaCluster.name(figure.names.indexOf(v));
@@ -73,10 +74,15 @@
 
     /* where a place comes to rest when forward: its middle and its size there */
     function rest(pl) {
-      const b = pl.box, alone = AreaCluster.compact();
-      if (pl.stay) return { x: b.x + b.width / 2, y: b.y + b.height / 2 - STAY, scale: 1 };
-      const at = alone ? CENTRE : AMID.centre, room = alone ? ROOM : AMID.room;
-      return { x: at[0], y: at[1], scale: Math.min(SIZE, room[0] / b.width, room[1] / b.height) };
+      const b = pl.box;
+      if (pl.stay) {
+        if (AreaCluster.compact()) return { x: CENTRE[0], y: CENTRE[1], scale: LIFT_PHONE };
+        const r = AreaCluster.room();
+        return { x: r.x + r.w / .86 / 2 - SHORT - b.width * LIFT / 2, y: r.y, scale: LIFT };
+      }
+      if (AreaCluster.compact()) return { x: CENTRE[0], y: CENTRE[1], scale: Math.min(SIZE, ROOM[0] / b.width, ROOM[1] / b.height) };
+      const r = AreaCluster.room();
+      return { x: r.x, y: r.y, scale: Math.min(SIZE, r.w / b.width, r.h / b.height) };
     }
 
     /* the pose at k (0 at home, 1 at centre) with a press of p (0 none, 1 fully in) */
@@ -106,10 +112,21 @@
       f.frame = requestAnimationFrame(step);
     }
 
+    /* the lifted waterfront path is cut off at the page's edges, never by its card */
+    function crop(on) {
+      if (!on || AreaCluster.compact()) { stage.style.clipPath = ''; return; }
+      const page = -stage.getBoundingClientRect().left, right = page + document.documentElement.clientWidth, H = stage.clientHeight;
+      stage.style.clipPath = `polygon(${page}px -100vh, ${right}px -100vh, ${right}px ${H}px, ${page}px ${H}px)`;
+    }
+    addEventListener('resize', () => crop(focused === handle.along));
+
     function dim() {
-      const along = focused === handle.along;   // the path keeps the market in view, where it connects
-      const front = [places[focused]?.g, ...(along ? [places[handle.keep].g] : [])];
+      const along = focused === handle.along;
+      const front = [places[focused]?.g];
+      if (along) crop(true);
       [...svg.children].forEach(n => n.classList.toggle('dim', focused >= 0 && !front.includes(n)));
+      /* the page heading and the hint step back with the rest of the map */
+      document.querySelectorAll('.area-head, .area-map .hint').forEach(n => n.classList.toggle('dim', focused >= 0));
       stage.toggleAttribute('data-trail', along);
     }
 
@@ -154,7 +171,8 @@
         }
         const k = clamp((u - UP) / TRAVEL);
         pose(pl, easyEase(k), 0);
-        if (!shown && k >= ARRIVE) { shown = true; AreaCluster.open(pl.i); }
+        /* the path's card fades in once the path has come to rest clear of it; the rest unroll on the way */
+        if (!shown && k >= (pl.stay ? 1 : ARRIVE)) { shown = true; AreaCluster.open(pl.i, pl.stay); }
         return k === 1;
       });
     }
@@ -163,6 +181,7 @@
     function clear(pl) {
       cancelAnimationFrame(pl.flight.frame);
       pl.body.removeAttribute('transform');
+      if (pl.stay) crop(false);          // home again: nothing left to cut off
       pl.g.classList.remove('held', 'going');
       svg.insertBefore(pl.g, pl.home.nextSibling);
       pl.flight = null;
@@ -232,6 +251,7 @@
     const px = () => stage.clientWidth / 400;
     const top = () => stage.offsetTop;
     AreaCluster.setup({
+      stage: () => stage,
       home: i => places[i].box,
       drawing: i => {
         const copy = document.createElementNS('http://www.w3.org/2000/svg', 'svg');

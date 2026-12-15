@@ -32,40 +32,65 @@
 .area-spot:is(.is-near, :focus-visible) span { opacity: 1; transform: translate(-50%, 0); }
 .has-open .area-spot span { opacity: 0; }
 .has-open .area-spot:focus-visible { outline-color: transparent; }
-.area-map .hint { transition: opacity 200ms ease; }
 
 .area-spot.is-along span { bottom: calc(50% + 22px); }
 
-/* the pieces */
-.area-cluster { position: absolute; z-index: 5; pointer-events: none; }
-.area-cluster[hidden] { display: none; }
-.area-piece { position: absolute; box-sizing: border-box; margin: 0; pointer-events: auto; }
-.area-piece :is(h2, h3, p) { margin: 0; font-weight: 400; }
-.area-title h2 { font-size: clamp(24px, calc(var(--u) * 36), 36px); line-height: 1.12; }
-.area-title p { font-size: 16px; line-height: 1.28; margin-top: 8px; }
-.area-fact h3 { font-size: 14px; line-height: 1.28; color: #55555d; }
-.area-fact p { font-size: 16px; line-height: 1.28; margin-top: 3px; }
-.area-pic { aspect-ratio: 3 / 2; overflow: hidden; }
-.area-pic img { display: block; width: 100%; height: 100%; object-fit: cover; }
-.area-drawn[data-hairline] {
-  position: absolute; aspect-ratio: 3 / 2; border: 1px solid var(--area-line);
+/* ---------- the story column (cluster.js): unrolled like the stall card on the Vendors map ---------- */
+.area-head, .area-map .hint { transition: opacity 250ms linear; }
+.area-head.dim, .area-map .hint.dim { opacity: .16; transition-duration: 400ms; }
+.area-page { position: relative; }
+.area-card { position: absolute; z-index: 5; }
+.area-card[hidden] { display: none; }
+
+/* the place's name and one line, on the left under the faded heading */
+.area-now {
+  position: absolute; z-index: 4; pointer-events: none; opacity: 0; transform: translateY(6px);
+  transition: opacity 200ms ease, transform 260ms cubic-bezier(0.23, 1, 0.32, 1);
+}
+.area-now.is-on { opacity: 1; transform: none; transition-delay: 380ms; transition-duration: 320ms, 420ms; }
+.area-now h2 { margin: 0; font-size: clamp(26px, 2.6vw, 38px); line-height: 1.1; font-weight: 400; color: #000; }
+.area-now p { margin: 8px 0 0; font-size: 16px; line-height: 1.4; color: #666664; }
+
+/* the paper is a frame; .ac-scroll scrolls inside it and fades into the page at the top and foot
+   (--ft and --fb are set by cluster.js only where there is more to scroll to) */
+.ac-paper {
+  box-sizing: border-box; background: #fff; border-radius: 9px; color: #000;
+  display: flex; flex-direction: column; --fade-top: 140px; --fade-foot: 180px;
+  -webkit-mask-image: linear-gradient(to bottom, transparent, #000 var(--ft, 0px), #000 calc(100% - var(--fb, 0px)), transparent);
+          mask-image: linear-gradient(to bottom, transparent, #000 var(--ft, 0px), #000 calc(100% - var(--fb, 0px)), transparent);
+}
+.ac-scroll {
+  flex: 1 1 auto; min-height: 0; overflow: auto; overscroll-behavior: contain; padding: 24px 24px 120px;
+  display: grid; gap: 28px; align-content: start; scrollbar-width: none;
+}
+.ac-scroll::-webkit-scrollbar { display: none; }
+.ac-paper :is(h2, h3, p, figure) { margin: 0; font-weight: 400; }
+.ac-head { display: flex; justify-content: space-between; align-items: start; gap: 16px; }
+.ac-head h2 { font-size: 26px; line-height: 1.15; }
+.ac-kicker { display: none; font-size: 13px; line-height: 1.4; color: #666664; margin-bottom: 6px !important; }
+.ac-lede { font-size: 16px; line-height: 1.4; color: #666664; margin-top: 8px !important; }
+.ac-shut { flex: none; padding: 4px 0; border: 0; background: none; font: inherit; font-size: 13px; color: #000; cursor: pointer; }
+.ac-shut:hover { color: #ff562c; }
+.ac-shut:focus-visible { outline: 1.5px solid #ff562c; outline-offset: 3px; }
+
+.ac-pair { display: grid; gap: 16px; }
+.ac-block { display: grid; gap: 6px; }
+.ac-block h3 { font-size: 18px; line-height: 1.25; }
+.ac-block p { font-size: 15px; line-height: 1.5; }
+.ac-frame { position: relative; aspect-ratio: 3 / 2; overflow: hidden; border-radius: 6px; background: #f4f4f5; }
+.ac-frame img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.ac-tocome { display: flex; align-items: center; justify-content: center; background: #fff; border: 1px dashed #a9a9b0; box-sizing: border-box; }
+.ac-tocome span { font-size: 12px; line-height: 1.3; color: #666664; text-align: center; padding: 0 10px; }
+.ac-drawn[data-hairline] {
+  background: #fff; border: 1px solid #d6d6da; box-sizing: border-box;
   --hairline-plate: #fff; --hairline-lo: #d6d6da; --hairline-mid: #a9a9b0; --hairline-edge: #83838b; --hairline-hi: #55555d; --hairline-stroke: .8;
 }
-.area-drawn svg { display: block; width: 100%; height: 100%; opacity: .5; }
-.area-drawn svg .pink { fill: #ff69b4; }
-.area-drawn svg .green { fill: #1fa84a; }
-.area-drawn svg .yellow { fill: #f5a800; }
-.area-drawn svg .blue { fill: #1b8ce3; }
-.area-drawn svg .red { fill: #ff4f3a; }
-.area-drawn svg .orange { fill: #ff7a3d; }
-.area-soon { position: absolute; left: 0; bottom: 0; padding: 4px 9px 6px; color: #55555d; font-size: 12px; line-height: 1.2; }
-.area-shut { display: none; }
-
-/* arriving: each piece drifts out from the icon. leaving: all together */
-.area-piece { opacity: 0; transform: translate(var(--dx, 0), var(--dy, 0)) scale(.97); }
-.is-open .area-piece { opacity: 1; transform: none; transition: opacity 320ms ease, transform 620ms var(--area-ease); transition-delay: calc(var(--n, 0) * 65ms + 90ms); }
-.is-leaving { opacity: 0; transition: opacity 200ms ease; }
-.is-leaving .area-piece { opacity: 1; transform: none; }
+.ac-drawn svg { display: block; width: 100%; height: 100%; opacity: .5; }
+.ac-drawn svg .pink { fill: #ff69b4; } .ac-drawn svg .green { fill: #1fa84a; } .ac-drawn svg .yellow { fill: #f5a800; }
+.ac-drawn svg .blue { fill: #1b8ce3; } .ac-drawn svg .red { fill: #ff4f3a; } .ac-drawn svg .orange { fill: #ff7a3d; }
+.ac-soon { position: absolute; left: 0; bottom: 0; padding: 4px 9px 6px; color: #666664; font-size: 12px; line-height: 1.2; }
+.ac-paper figcaption { font-size: 13px; line-height: 1.3; color: #666664; margin-top: 6px; }
+.ac-credit { font-size: 12px; line-height: 1.4; color: #83838b; padding-top: 10px; border-top: 1px solid #d6d6da; }
 
 /* ---------- narrow: a row of names, then the pieces stacked under the map ---------- */
 @container area-map (max-width: 859.98px) {
@@ -79,25 +104,15 @@
   .area-spot span, .has-open .area-spot span, .area-spot:is(.is-near, :focus-visible) span { position: static; padding: 0; opacity: 1; transform: none; background: none; }
   .area-spot[aria-expanded=true] { border-color: #000; }
   .area-map .hint { margin-top: 20px; }
-  .area-cluster { position: relative; pointer-events: auto; display: grid; grid-template-columns: repeat(6, 1fr); gap: 8px; margin-top: 24px; }
-  .area-piece, .area-drawn[data-hairline] { position: relative; }
-  .area-title { grid-column: 1 / -1; padding: 0 48px 8px 0; }
-  .area-title h2 { font-size: 28px; }
-  .area-title p { font-size: 17px; margin-top: 6px; }
-  .area-pic { grid-column: span 3; }
-  [data-pics="3"] .area-pic { grid-column: span 2; }
-  .area-fact { grid-column: 1 / -1; padding: 10px 0 2px; }
-  .area-fact p { font-size: 16px; }
-  .area-piece { --dy: 12px; }
-  .area-shut { display: block; position: absolute; right: -10px; top: -6px; width: 44px; height: 44px; border: 0; padding: 0; background: none; cursor: pointer; }
-  .area-shut::before, .area-shut::after { content: ""; position: absolute; left: 13px; top: 21px; width: 18px; height: 1.4px; background: #000; transform: rotate(45deg); }
-  .area-shut::after { transform: rotate(-45deg); }
-  .area-shut:focus-visible { outline: 1.5px solid #ff562c; outline-offset: -4px; }
+  .area-card { position: relative; margin-top: 24px; }
+  .ac-paper { border-radius: 0; -webkit-mask-image: none; mask-image: none; }
+  .ac-scroll { overflow: visible; padding: 0 0 8px; gap: 24px; }
+  .area-now { display: none; }
+  .ac-kicker { display: block; }
 }
 /* the width of the map itself decides, at the same point as COMPACT in cluster.js */
 .area-map { container: area-map / inline-size; }
 
 @media (prefers-reduced-motion: reduce) {
   .area-map *, .area-map *::before { transition-duration: .01ms !important; transition-delay: 0s !important; }
-  .area-piece { transform: none; }
 }

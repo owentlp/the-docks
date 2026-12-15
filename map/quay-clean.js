@@ -1,14 +1,18 @@
-/* Queens Quay East as one quiet isometric model. Seven places and the waterfront path answer the
-   pointer: each floats up slowly, its pieces following one another. */
-const { Cam, disposer, facing, fillet, fit, hull, mk, open, place, pointer, poly, prism, proj, put, register, rings, solid, tdone, tset, tval, tween } = HL;
+/* Queens Quay East as one quiet isometric model. Seven places, four transit pieces and the waterfront
+   path answer the pointer: each floats up slowly, its pieces following one another.
+   The transit layer: Queens Quay behind the front buildings
+   (bike path, streetcar tracks, two car lanes), the Jarvis Slip inlet beside Sugar Beach, a bike
+   lock-up at the corner of Sugar Beach and Queens Quay, and the water taxi and its route.
+   World units: x runs west to east along the quay, y is north (negative) to south (positive, the lake). */
+const { Cam, disposer, facing, fillet, fit, hull, mk, open, place, pointer, poly, prism, proj, put, register, rings, rrect, solid, tdone, tset, tval, tween } = HL;
 
-const NAMES = ["sugar beach", "george brown", "sherbourne", "market", "parliament slip", "arts centre", "biidaasige", "waterfront path"];
+const NAMES = ["sugar beach", "george brown", "sherbourne", "market", "parliament slip", "arts centre", "biidaasige", "streetcar", "streetcar east", "bike lock-up", "water taxi", "waterfront path"];
 const DUR = 950, STEP = 55;
 
 function mount({ stage, svg, read }, value) {
   const bag = disposer();
   const C = Cam(14, 0.56, 1.0);
-  fit(C, [[0, -62, 34], [372, -62, 34], [0, 30, 0], [372, 82, 0]], 200, 166);
+  fit(C, [[-64, -80, 34], [372, -80, 34], [-64, 30, 0], [372, 82, 0]], 200, 152);   // 152: lifted from 166 so the waterfront sits higher in the band
   const P = proj(C), front = facing(C);
   let lift = value, act = -1;
 
@@ -46,20 +50,73 @@ function mount({ stage, svg, read }, value) {
   /* every entry is { box: [x0, x1, y0, y1], draw }; painted far to near */
   const scene = [];
   const ground = mk("g", {}, svg);
-  line(ground, [[-1500, 0], [244, 0]], 0, "nf");
+  /* the dock edge and the back of the promenade, broken at Jarvis Slip and Parliament Slip */
+  line(ground, [[-1500, 0], [-26, 0]], 0, "nf");
+  line(ground, [[1, 0], [244, 0]], 0, "nf");
   line(ground, [[272, 0], [1900, 0]], 0, "nf");
-  line(ground, [[-1500, -7], [244, -7]], 0);
+  line(ground, [[-1500, -7], [-22, -7]], 0);
+  line(ground, [[5.3, -7], [244, -7]], 0);
   line(ground, [[272, -7], [1900, -7]], 0);
-  line(ground, [[-1500, -50], [1900, -50]], 0);
+
+  /* Jarvis Slip: the inlet follows Sugar Beach's west shore north, and stops well short of Queens Quay */
+  line(ground, [[-26, 0], [-10, -28], [-6, -32.5], [0, -34.5], [12, -34.5], [18, -33], [20, -31], [1, 0]], 0, "nf");
+  [[-14, -10], [-6, -22]].forEach(([x, y]) => line(ground, [[x, y], [x + 5, y - 1.5], [x + 10, y], [x + 15, y - 1.5]], 0));
+
+  /* Queens Quay, south to north: the bike path, the streetcar, two car lanes */
+  [-50, -54, -64, -71].forEach((y, k) => line(ground, [[-1500, y], [1900, y]], 0, k % 3 ? "nf lo" : "nf"));
+
+  /* the water taxi: in from the lake to the alcove on Biidaasige Park's south-west shore, up to the Arts Centre, into the
+     middle of the market, then on west. One smooth line through these points, the stops among them (STOPS). */
+  const smooth = (pts, n = 16) => {
+    const out = [];
+    for (let i = 0; i < pts.length - 1; i++) {
+      const [a, b, c, d] = [pts[Math.max(i - 1, 0)], pts[i], pts[i + 1], pts[Math.min(i + 2, pts.length - 1)]];
+      for (let k = 0; k < n; k++) {
+        const t = k / n, t2 = t * t, t3 = t2 * t;
+        out.push([0, 1].map((j) => 0.5 * (2 * b[j] + (c[j] - a[j]) * t + (2 * a[j] - 5 * b[j] + 4 * c[j] - d[j]) * t2 + (3 * b[j] - a[j] - 3 * c[j] + d[j]) * t3)));
+      }
+    }
+    return out.concat([pts[pts.length - 1]]);
+  };
+  const STOPS = [[331, 67], [290, 10], [109, 44]];         // Biidaasige Park, Arts Centre, the market
+  const ROUTE = [[336, 112], [333, 88], STOPS[0], [311, 52], [299, 26], STOPS[1], [258, 18], [200, 44], [136, 54], STOPS[2], [82, 54], [20, 60], [-110, 64]];
+  /* a light rolling average over the curve takes the kinks out of the turns; the ends stay put */
+  const ease = (pts, r = 7) => pts.map((p, i) => {
+    const lo = Math.max(i - r, 0), hi = Math.min(i + r, pts.length - 1), w = Math.min(i - lo, hi - i);
+    const near = pts.slice(i - w, i + w + 1);
+    return [0, 1].map((j) => near.reduce((t, q) => t + q[j], 0) / near.length);
+  });
+  const WAY = ease(smooth(ROUTE));
+  line(ground, WAY, 0, "nf t-taxi");
   [[40, 30], [88, 56], [232, 34], [262, 62], [70, 70], [196, 68], [18, 46]].forEach(([x, y]) =>
     line(ground, [[x, y], [x + 5, y - 1.5], [x + 10, y], [x + 15, y - 1.5]], 0));
 
   /* the neighbours: low, rounded, dim, and never answering */
   [[42, -40, 54, -12, 16], [98, -44, 105, -14, 20], [138, -42, 160, -14, 14], [166, -46, 186, -16, 24], [192, -40, 212, -14, 18], [218, -44, 236, -16, 27],
-   [324, -44, 340, -16, 17], [346, -42, 368, -14, 12], [20, -68, 40, -56, 20], [70, -70, 92, -56, 28], [150, -70, 172, -56, 32], [296, -70, 314, -56, 26]]
+   [324, -44, 340, -16, 17], [346, -42, 368, -14, 12], [20, -88, 40, -76, 20], [70, -90, 92, -76, 28], [150, -90, 172, -76, 32], [296, -90, 314, -76, 26]]
     .forEach(([x0, y0, x1, y1, h]) => scene.push({ box: [x0, x1, y0, y1], draw: (g) => block(g, x0, y0, x1, y1, 5, 0, h, "lo") }));
-  [50, 62, 100, 134, 148, 162, 176, 190, 204, 218, 232, 330, 346, 362].forEach((x) =>
-    scene.push({ box: [x - 2, x + 2, -5.5, -1.5], draw: (g) => tree(g, x, -3.5, 2.1, 0, "lo") }));
+  [330, 346, 362].forEach((x) =>
+    scene.push({ box: [x - 2, x + 2, -5.5, -1.5], draw: (g) => tree(g, x, -3.5, 2.1, 0, "sil") }));
+
+  /* the Redpath sugar refinery, across the slip from Sugar Beach */
+  scene.push({ box: [-54, -30, -40, -8], draw: (g) => { block(g, -54, -40, -30, -8, 5, 0, 16, "lo"); block(g, -50, -36, -38, -22, 4, 16, 30, "lo"); } });
+
+  /* a rounded solid turned to an angle: for the water taxi, which follows its line */
+  const turned = (cx, cy, L, W, r, th) => {
+    const c = Math.cos(th), n = Math.sin(th);
+    return rrect(-L / 2, -W / 2, L / 2, W / 2, r, 6).map((q) => ({ u: cx + q.u * c - q.v * n, v: cy + q.u * n + q.v * c, nu: q.nu * c - q.nv * n, nv: q.nu * n + q.nv * c }));
+  };
+  const boatSolid = (g, cx, cy, L, W, r, th, z0, z1, cls) => {
+    const ring = turned(cx, cy, L, W, r, th), inner = turned(cx, cy, L - 2.4, W - 2.4, Math.max(0.3, r - 1.2), th), sd = solid(g);
+    put(sd, prism(P, front, ring, inner, z0, z1));
+    if (cls) sd.sil.classList.add(cls);
+    return sd;
+  };
+  /* the boat sits on the line between the Arts Centre and the market, pointing the way it travels */
+  const BK = WAY.reduce((best, q, k) => (Math.abs(q[0] - 214) < Math.abs(WAY[best][0] - 214) ? k : best), 1);
+  const [BX, BY] = WAY[BK], BTH = Math.atan2(WAY[BK + 1][1] - WAY[BK - 1][1], WAY[BK + 1][0] - WAY[BK - 1][0]);
+  const along = (d, w = 0) => [BX + d * Math.cos(BTH) - w * Math.sin(BTH), BY + d * Math.sin(BTH) + w * Math.cos(BTH)];
+  const BOAT = [along(-10, -4), along(10, -4), along(10, 4), along(-10, 4)];
 
   /* the seven places: top is the height used for pointing, pieces are lifted one after another */
   const places = [
@@ -94,8 +151,8 @@ function mount({ stage, svg, read }, value) {
     ] },
     { foot: [[282, -42], [316, -42], [316, -10], [282, -10]], top: 30, pieces: [
       (g) => block(g, 282, -40, 318, -10, 5, 0, 13),
-      (g) => { const s = block(g, 287, -38, 313, -14, 12, 13, 28); s.sil.classList.add("rest"); },
-      (g) => [[295, -30], [303, -24], [308, -31]].forEach(([x, y]) => tree(g, x, y, 2.4, 28, "sil green"))
+      (g) => { const s = block(g, 287, -38, 313, -14, 12, 13, 28); s.sil.classList.add("rest", "pink"); },   // the Arts Centre drum takes pink
+      (g) => [[295, -30], [303, -24], [308, -31]].forEach(([x, y]) => tree(g, x, y, 2.4, 28))
     ] },
     { foot: [[316, 26], [344, 16], [374, 28], [376, 66], [354, 80], [330, 58]], top: 8,
       base: [[[316, 30], [328, 20], [346, 18], [374, 28], [378, 62], [362, 80], [344, 76], [332, 58], [318, 46]], 9], pieces: [
@@ -104,10 +161,30 @@ function mount({ stage, svg, read }, value) {
       (g) => [[338, 24, 4], [350, 25, 3], [330, 45, 3.6], [341, 56, 4.4]].forEach(([x, y, r]) => tree(g, x, y, r, 3, "sil green")),
       (g) => [[366, 44, 5], [369, 58, 3.8], [352, 70, 4.6]].forEach(([x, y, r]) => tree(g, x, y, r, 3, "sil green"))
     ] },
+    /* the streetcars on Queens Quay: westbound on the north track behind Sherbourne Common,
+       eastbound on the south track above Jarvis Slip */
+    { foot: [[102, -63], [132, -63], [132, -59.4], [102, -59.4]], top: 5, base: [[[102, -63], [132, -63], [132, -59.4], [102, -59.4]], 1.6], pieces: [
+      (g) => block(g, 102, -63, 132, -59.4, 1.6, 0, 5).sil.classList.add("red")
+    ] },
+    { foot: [[-42, -58.6], [-12, -58.6], [-12, -55], [-42, -55]], top: 5, base: [[[-42, -58.6], [-12, -58.6], [-12, -55], [-42, -55]], 1.6], pieces: [
+      (g) => block(g, -42, -58.6, -12, -55, 1.6, 0, 5).sil.classList.add("red")
+    ] },
+    /* the bike lock-up: at the corner of Sugar Beach and Queens Quay, between the head of the slip and the road */
+    { foot: [[-3, -47], [14, -47], [14, -39], [-3, -39]], top: 6, base: [[[-3, -47], [14, -47], [14, -39], [-3, -39]], 3], pieces: [
+      (g) => block(g, -3, -47, 14, -39, 3, 0, 4),
+      (g) => block(g, 0, -45, 11, -41, 2, 4, 6).sil.classList.add("green")
+    ] },
+    /* the water taxi: a soft green hull and a white cabin toward the stern */
+    { foot: BOAT, top: 5, base: [BOAT, 4], pieces: [
+      (g) => boatSolid(g, BX, BY, 20, 8, 4, BTH, 0, 2, "green"),
+      (g) => { const [cx, cy] = along(-2.5); boatSolid(g, cx, cy, 9, 5, 2.5, BTH, 2, 4.6); }
+    ] },
     /* the waterfront path, Sugar Beach to Parliament Slip; it stays where it is when brought forward */
     { foot: [[2, -1.5], [239, -1.5], [239, 5], [2, 5]], top: 2, pieces: [
       (g) => slab(g, [[2, -1.5], [239, -1.5], [239, 5], [2, 5]], 3, 2).classList.add("orange"),
-      (g) => { for (let x = 8; x < 232; x += 9) line(g, [[x, 1.75], [x + 4.5, 1.75]], 2, "nf"); }
+      (g) => { for (let x = 8; x < 232; x += 9) line(g, [[x, 1.75], [x + 4.5, 1.75]], 2, "nf"); },
+      /* its trees stand on the promenade's north edge and rise with it */
+      (g) => [50, 62, 100, 134, 148, 162, 176, 190, 204, 218, 232].forEach((x) => tree(g, x, -0.4, 2.1, 2, "sil"))
     ] }
   ];
   const PATH = places.length - 1;

@@ -1,18 +1,25 @@
-/* The pop-up pieces around a focused place: a title, pictures and short facts,
-   floating free of the drawing. Loads before focus.js, which calls
-   AreaCluster.setup() once and then open() and close(). Words: places.js.
+/* The card for a focused place: its story in pictures and words, and the seating at two places.
+   Loads before focus.js, which calls AreaCluster.setup() once and then open() and close().
+   Words and picture names: places.js.
 
-   Wide windows: the pieces stand in a column on each side of the icon and one sits
-   under it. A place that came from the east has its columns swapped. The path keeps
-   its place on the map, so its pieces stand above and below the line instead.
-   Every piece is kept inside the window.
-   Narrow windows: the same pieces stack under the map as ordinary page content. */
+   It moves like a stall card on the Vendors map: the place travels to the left, and when it is
+   most of the way there the card unrolls from its left side, first across, then down; the lines
+   settle one after another. Closing rolls it back up.
+
+   Wide windows: the place's name and one line sit on the left, under the faded page heading. On the
+   right, with no card outline, a column runs from under the site menu to the foot of the window: a
+   headline, then large pictures and short blocks of words in turn. It scrolls on its own and fades
+   into the page at the top and foot wherever there is more to scroll to.
+   Narrow windows: the column stacks under the map as ordinary page content, the name above the headline.
+   (Earlier layouts A to D and the other versions of D: Assignment 3/_to_delete/area layouts backup.) */
 (function () {
-  const COMPACT = 860;           // narrowest map, in px, that can hold the pieces around the icon
-  const FULL = 1200;             // map width the sizes below are written for
-  const EDGE = 16;               // least gap to the window edge
-  const GAP = 24;                // between pieces in a column
+  const COMPACT = 860;           // narrowest map, in px, that can hold the card beside the place
+  const GAP = 44;                // between the place and the card
+  const UNFURL = 560, FURL = 200;
+  const EASE_OPEN = 'cubic-bezier(0.32, 0.72, 0, 1)', EASE_SHUT = 'cubic-bezier(0.23, 1, 0.32, 1)';
+  const WIDTH = 480;             // widest the column gets, in px
   const PLACES = window.AREA_PLACES, HAVE = new Set(window.AREA_PHOTOS || []);
+  const still = matchMedia('(prefers-reduced-motion: reduce)');
   const make = (tag, cls, into, text) => {
     const n = document.createElement(tag);
     if (cls) n.className = cls;
@@ -21,128 +28,196 @@
     return n;
   };
 
-  let root, crop, box, host, spots = [], openAt = -1, timer = 0;
+  let root, page, list, crop, head, wrap, paper, host, now, scroller, spots = [], openAt = -1;
   const compact = () => document.querySelector('.area-map .crop').clientWidth < COMPACT;
+  const side = () => parseFloat(getComputedStyle(head).paddingLeft) || 24;
+  const cardWidth = () => Math.min(WIDTH, root.clientWidth * .38);
 
-  /* a close-up of the place's own drawing, for a slot with no picture yet */
+  /* a close-up of the place's own drawing, for a photo slot with no picture yet */
   function drawn(frame, i, n) {
     const svg = host.drawing(i), b = host.home(i);
     const w = b.width * .62, h = w / 1.5;
     const x = b.x + (n % 2 ? b.width - w : 0), y = b.y + (b.height - h) * (n % 2 ? .7 : .4);
     svg.setAttribute('viewBox', [x, y, w, h].join(' '));
     frame.setAttribute('data-hairline', 'detail');
-    frame.classList.add('area-drawn');
+    frame.classList.add('ac-drawn');
     frame.appendChild(svg);
-    make('span', 'area-soon', frame, 'Photo to come');
+    make('span', 'ac-soon', frame, 'Photo to come');
+  }
+
+  /* one picture: a file in map/photos, or a stand-in */
+  function picture(into, cls, pic, i, n, soon) {
+    const f = make('figure', cls, into);
+    const frame = make('div', 'ac-frame', f);
+    if (HAVE.has(pic.src)) {
+      const img = make('img', '', frame);
+      img.alt = pic.alt;
+      img.draggable = false;
+      img.decoding = 'async';
+      img.src = 'map/photos/' + pic.src + '.jpg';
+    } else if (soon) {
+      frame.classList.add('ac-tocome');
+      make('span', '', frame, soon);
+      frame.setAttribute('role', 'img');
+      frame.setAttribute('aria-label', pic.alt + ' (' + soon.toLowerCase() + ')');
+    } else drawn(frame, i, n);
+    if (pic.caption) make('figcaption', '', f, pic.caption);
+    return f;
+  }
+
+  /* the body of the card as a story, in order; built from photos and facts when a place has none */
+  function story(p) {
+    if (p.story) return p.story;
+    const words = [{ text: p.intro }, ...p.facts.map(([title, text]) => ({ title, text }))], out = [];
+    p.photos.forEach((pic, n) => { out.push({ pic: n }); if (words.length) out.push(words.shift()); });
+    return out.concat(words);
   }
 
   function fill(i) {
     const p = PLACES[i];
-    box.replaceChildren();
-    const title = make('div', 'area-piece area-title', box);
-    make('h2', '', title, p.name);
-    make('p', '', title, p.line);
-    const pics = p.photos.map((alt, n) => {
-      const f = make('figure', 'area-piece area-pic', box);
-      if (HAVE.has(p.id + '-' + (n + 1))) {
-        const img = make('img', '', f);
-        img.alt = alt;
-        img.draggable = false;
-        img.src = 'map/photos/' + p.id + '-' + (n + 1) + '.jpg';
-      } else drawn(f, i, n);
-      return f;
-    });
-    const facts = p.facts.map(([label, text]) => {
-      const f = make('div', 'area-piece area-fact', box);
-      make('h3', '', f, label);
-      make('p', '', f, text);
-      return f;
-    });
-    const shut = make('button', 'area-shut', box);
+    paper.replaceChildren();
+    scroller = make('div', 'ac-scroll', paper);
+    scroller.addEventListener('scroll', edges, { passive: true });
+    const top = make('header', 'ac-head', scroller);
+    const words = make('div', '', top);
+    make('p', 'ac-kicker', words, p.name + ' · ' + p.walk);
+    make('h2', '', words, p.headline || p.name);
+    if (p.lede) make('p', 'ac-lede', words, p.lede);
+    const shut = make('button', 'ac-shut', top, 'Close');
     shut.type = 'button';
     shut.setAttribute('aria-label', 'Close ' + p.name);
     shut.addEventListener('click', () => { host.close(); spots[i].focus({ preventScroll: true }); });
-    box.setAttribute('aria-label', p.name);
-    box.dataset.pics = pics.length;
-    box.pieces = { title, pics, facts };
+    const used = [];
+    let pair = null;                                   // a picture and the words after it
+    story(p).forEach(b => {
+      if (b.title || b.text) {
+        const block = make('section', 'ac-block', pair || (pair = make('div', 'ac-pair', scroller)));
+        if (b.title) make('h3', '', block, b.title);
+        make('p', '', block, b.text);
+        return;
+      }
+      const pic = b.pic != null ? p.photos[b.pic] : p.seating.shots[b.shot];
+      used.push(pic);
+      pair = make('div', 'ac-pair', scroller);
+      picture(pair, 'ac-big', b.caption ? Object.assign({}, pic, { caption: b.caption }) : pic, i, b.pic || 0, pic.soon);
+    });
+    const credits = [...new Set(used.filter(pic => pic.credit && HAVE.has(pic.src)).map(pic => pic.credit))];
+    if (credits.length) make('p', 'ac-credit', pair || scroller, 'Photos: ' + credits.join('; ') + '.');
+    now.querySelector('h2').textContent = p.name;
+    now.querySelector('p').textContent = p.line || p.kind;
+    wrap.setAttribute('aria-label', p.name);
   }
 
-  /* where each piece goes, in px from the map's top left corner */
-  function arrange(i) {
-    const { title, pics, facts } = box.pieces;
-    [box, title, ...pics, ...facts].forEach(n => n.removeAttribute('style'));
-    if (compact()) return;
+  /* the parts that fade in one after another as the paper reaches them */
+  const lines = () => [...paper.querySelectorAll('.ac-head, figure, .ac-block, .ac-credit')];
 
-    const W = crop.clientWidth, k = W / FULL, icon = host.target(i);
-    box.style.left = crop.offsetLeft + 'px';
-    box.style.top = crop.offsetTop + 'px';
-    box.style.width = W + 'px';
-    box.style.height = crop.clientHeight + 'px';
-    const left = crop.getBoundingClientRect().left;
-    const min = EDGE - left, max = document.documentElement.clientWidth - EDGE - left;
-    const wide = (n, w) => { n.style.width = Math.round(w * k) + 'px'; };
-    const put = (n, x, y) => {
-      n.at = { x: Math.max(Math.min(x, max - n.offsetWidth), min), y, w: n.offsetWidth, h: n.offsetHeight };
-      n.style.left = n.at.x + 'px';
-      n.style.top = n.at.y + 'px';
-    };
-    if (PLACES[i].along) {
-      const on = host.path;      // the point on the path at a fraction of the map's width
-      const above = (n, x, gap) => put(n, x * k, on(x / FULL)[1] - gap * k - n.offsetHeight);
-      const below = (n, x, gap) => put(n, x * k, on((x * k + n.offsetWidth) / W)[1] + gap * k);
-      [[title, 300], [facts[0], 240], [facts[1], 250], [facts[2], 240], [pics[0], 250], [pics[1], 225], [pics[2], 210]]
-        .forEach(([n, w]) => wide(n, w));
-      above(title, 0, 40); above(pics[0], 325, 34); above(pics[1], 715, 62); above(facts[0], 960, 44);
-      below(facts[2], 190, 92); below(pics[2], 520, 62); below(facts[1], 790, 48);
-    } else {
-      const flip = icon.from > W / 2;
-      [[title, 300], [pics[0], 252], [pics[1], 285], [facts[0], 250], [facts[1], 262], [facts[2], 220]].forEach(([n, w]) => wide(n, w));
-      if (pics[2]) wide(pics[2], 200);
-      /* [piece, how far in from the outer edge] */
-      const near = [[title, 0], [pics[0], 48], [facts[1], 12]];
-      const far = [[pics[1], 15], [facts[0], 0], ...(pics[2] ? [[pics[2], 70]] : [])];
-      [[near, flip], [far, !flip]].forEach(([column, right]) => {
-        const tall = column.reduce((h, [n]) => h + n.offsetHeight, 0) + GAP * k * (column.length - 1);
-        let y = (crop.clientHeight - tall) / 2;
-        column.forEach(([n, inset]) => {
-          put(n, right ? W - n.offsetWidth - inset * k : inset * k, y);
-          y += n.offsetHeight + GAP * k;
-        });
-      });
-      put(facts[2], icon.x - facts[2].offsetWidth / 2, icon.y + icon.h / 2 + 22 * k);
+  /* where the column sits: on the right at the page margin, from under the site menu to the foot of
+     the window. It hangs from the page itself, so it can rise over the faded heading; on a phone it
+     goes back under the map, in the flow of the page. */
+  function place() {
+    wrap.removeAttribute('style');
+    paper.style.height = '';
+    if (compact()) { if (wrap.parentNode !== root) list.after(wrap); edges(); return; }
+    if (wrap.parentNode !== page) page.appendChild(wrap);
+    const w = cardWidth(), pt = page.getBoundingClientRect().top, menu = document.querySelector('.header-bar');
+    const top = (menu ? menu.getBoundingClientRect().bottom : 0) - pt;
+    wrap.style.width = Math.round(w) + 'px';
+    wrap.style.left = Math.round(page.clientWidth - side() - w) + 'px';
+    wrap.style.top = Math.round(top) + 'px';
+    paper.style.height = Math.max(360, Math.round(innerHeight - pt - top)) + 'px';
+    edges();
+  }
+
+  /* the place's name and one line, on the left just under the faded page heading */
+  function showNow(on) {
+    on = on && !compact();
+    if (on) {
+      const pr = page.getBoundingClientRect(), h1 = head.querySelector('h1') || head, r = h1.getBoundingClientRect();
+      now.style.left = Math.round(r.left - pr.left) + 'px';
+      now.style.top = Math.round(head.getBoundingClientRect().bottom - pr.top + 14) + 'px';
+      now.style.maxWidth = Math.round(page.clientWidth - side() - cardWidth() - GAP - (r.left - pr.left)) + 'px';
     }
+    now.classList.toggle('is-on', on);
+    now.setAttribute('aria-hidden', !on);
+  }
 
-    /* each piece drifts out from the icon, one after another */
-    [title, pics[0], pics[1], facts[0], facts[1], facts[2], ...pics.slice(2)].forEach((n, order) => {
-      const cx = n.at.x + n.at.w / 2, cy = n.at.y + n.at.h / 2;
-      const d = Math.hypot(cx - icon.x, cy - icon.y) || 1;
-      n.style.setProperty('--dx', (icon.x - cx) / d * 26 + 'px');
-      n.style.setProperty('--dy', (icon.y - cy) / d * 26 + 'px');
-      n.style.setProperty('--n', order);
-    });
+  /* fade the column's ends only where there is more to scroll to */
+  function edges() {
+    if (!scroller) return;
+    const top = scroller.scrollTop, more = scroller.scrollHeight - scroller.clientHeight - top;
+    paper.style.setProperty('--ft', top > 1 ? 'var(--fade-top)' : '0px');
+    paper.style.setProperty('--fb', more > 1 ? 'var(--fade-foot)' : '0px');
+  }
+
+  /* where the place comes to rest, in the drawing's units: the room left of the card */
+  function room() {
+    const st = host.stage(), k = st.clientWidth / 400;
+    const left = Math.max(side() - crop.offsetLeft, 0), right = root.clientWidth - side() - cardWidth() - GAP - crop.offsetLeft;
+    const w = right - left, h = crop.clientHeight * .6;
+    const cx = left + w / 2, cy = crop.clientHeight * .5;
+    return { x: cx / k, y: (cy - st.offsetTop) / k, w: w * .86 / k, h: h / k };
+  }
+
+  const shape = (right, bottom) => `inset(0 ${right} ${bottom} 0 round 9px)`;
+  /* fade: only fade in (the waterfront path, which reaches the card's edge as it lifts) */
+  function unfurl(fade) {
+    paper.getAnimations().forEach(a => a.cancel());
+    lines().forEach(n => n.getAnimations().forEach(a => a.cancel()));
+    wrap.hidden = false;
+    paper.style.visibility = '';
+    if (still.matches) { paper.animate([{ opacity: 0 }, { opacity: 1 }], 200); return; }
+    if (fade) { paper.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 400, easing: 'ease-out' }); return; }
+    if (compact()) {
+      paper.animate([{ clipPath: 'inset(0 0 100% 0)' }, { clipPath: 'inset(0 0 0 0)' }], { duration: UNFURL, easing: EASE_OPEN });
+    } else {
+      const strip = 'calc(100% - 62px)';
+      paper.animate([
+        { clipPath: shape('100%', strip), easing: EASE_OPEN },
+        { clipPath: shape('0%', strip), easing: EASE_OPEN, offset: .36 },
+        { clipPath: shape('0%', '0%') }
+      ], { duration: UNFURL });
+    }
+    lines().forEach((n, k) => n.animate([{ opacity: 0 }, { opacity: 1 }],
+      { duration: 220, delay: 180 + Math.min(k, 12) * 35, easing: 'ease-out', fill: 'backwards' }));
+  }
+  function furl() {
+    if (wrap.hidden) return;
+    const from = getComputedStyle(paper).clipPath;
+    paper.getAnimations().forEach(a => a.cancel());
+    if (still.matches || compact()) { wrap.hidden = true; paper.replaceChildren(); return; }
+    const roll = paper.animate([{ clipPath: from === 'none' ? shape('0%', '0%') : from }, { clipPath: shape('100%', 'calc(100% - 62px)') }],
+      { duration: FURL, easing: EASE_SHUT, fill: 'forwards' });
+    roll.onfinish = () => { if (openAt < 0) { wrap.hidden = true; paper.replaceChildren(); } roll.cancel(); };
   }
 
   window.AreaCluster = {
-    /* h: { drawing(i), home(i), target(i), path(f), open(i), close(), preview(i), refit() } */
+    /* h: { stage(), drawing(i), home(i), target(i), open(i), close(), preview(i), refit() } */
     setup(h) {
       host = h;
       root = document.querySelector('.area-map');
       crop = root.querySelector('.crop');
-      const list = make('div', 'area-spots');
+      head = document.querySelector('.area-head');
+      page = root.closest('main') || root.parentElement;
+      list = make('div', 'area-spots');
       list.setAttribute('role', 'group');
       list.setAttribute('aria-label', 'Places on the map');
       root.querySelector('.scroll').after(list);
-      box = make('div', 'area-cluster');
-      box.id = 'area-cluster';
-      box.setAttribute('role', 'region');
-      box.hidden = true;
-      list.after(box);
+      wrap = make('div', 'area-card');
+      wrap.id = 'area-card';
+      wrap.setAttribute('role', 'region');
+      wrap.hidden = true;
+      paper = make('div', 'ac-paper', wrap);
+      list.after(wrap);
+      now = make('div', 'area-now', page);
+      now.setAttribute('aria-hidden', 'true');
+      make('h2', '', now);
+      make('p', '', now);
       /* one button a place: an outline on the map for the keyboard, a row of names on a phone */
       spots = PLACES.map((p, i) => {
         const b = make('button', 'area-spot'), r = h.home(i);
         b.type = 'button';
         b.setAttribute('aria-expanded', 'false');
-        b.setAttribute('aria-controls', 'area-cluster');
+        b.setAttribute('aria-controls', 'area-card');
         make('span', '', b, p.name);
         if (p.along) b.classList.add('is-along');
         b.style.setProperty('--x', r.x / 4 + '%');
@@ -159,42 +234,36 @@
       addEventListener('resize', () => {
         if (innerWidth === was) return;                 // a phone's address bar only changes the height
         was = innerWidth;
-        if (openAt >= 0) { h.refit(); arrange(openAt); }
+        if (openAt >= 0) { h.refit(); place(); showNow(true); }
       });
     },
     compact,
-    contains: n => !!box && (box.contains(n) || spots.some(b => b.contains(n))),
+    room,
+    contains: n => !!wrap && (wrap.contains(n) || spots.some(b => b.contains(n))),
     /* the name beside a place under the pointer */
     name(i) { spots.forEach((b, n) => b.classList.toggle('is-near', n === i)); },
-    open(i) {
-      clearTimeout(timer);
+    open(i, fade) {
       openAt = i;
-      box.hidden = false;
-      box.classList.remove('is-open', 'is-leaving');
       fill(i);
-      arrange(i);
+      wrap.hidden = false;
+      paper.style.visibility = 'hidden';               // measured and placed first, then unrolled
+      place();
+      showNow(true);
       root.classList.add('has-open');
       spots.forEach((b, n) => b.setAttribute('aria-expanded', n === i));
       if (compact()) {                                  // bring its name into view in the row, without moving the page
         const list = spots[i].parentElement, b = spots[i];
-        list.scrollTo({ left: b.offsetLeft - list.offsetLeft - (list.clientWidth - b.offsetWidth) / 2, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+        list.scrollTo({ left: b.offsetLeft - list.offsetLeft - (list.clientWidth - b.offsetWidth) / 2, behavior: still.matches ? 'auto' : 'smooth' });
       }
-      void box.offsetWidth;                             // start from the resting style
-      box.classList.add('is-open');
+      unfurl(fade);
     },
     close() {
       if (openAt < 0) return;
       openAt = -1;
       root.classList.remove('has-open');
+      showNow(false);
       spots.forEach(b => b.setAttribute('aria-expanded', 'false'));
-      box.classList.remove('is-open');
-      box.classList.add('is-leaving');
-      clearTimeout(timer);
-      timer = setTimeout(() => {
-        box.hidden = true;
-        box.classList.remove('is-leaving');
-        box.replaceChildren();
-      }, compact() ? 0 : 220);
+      furl();
     }
   };
 })();

@@ -33,8 +33,13 @@
   #stage > svg > g.dim { opacity: 0.3; transition-duration: 400ms; }
   #stage[data-focus] { cursor: pointer; }
   #stage[data-hairline] > svg g[data-place].going :is(path, ellipse) { transition: fill 750ms ease-in-out, stroke 750ms ease-in-out; }
+  /* the transit layer (map/quay-clean.js): the water taxi line and the transit colours outside the places */
+  #stage[data-hairline] > svg .t-taxi { stroke: #1fa84a; }
+  #stage[data-hairline] > svg .t-blue { fill: #1b8ce3; }
+  #stage[data-hairline] > svg .t-red { fill: #ff4f3a; }
+  #stage[data-hairline] > svg .t-green { fill: #1fa84a; }
 </style>
-<link rel="stylesheet" href="map/area.css?v=4">
+<link rel="stylesheet" href="map/area.css?v=12">
 <link rel="stylesheet" href="shared/transitions.css?v=1">
 <script src="shared/transitions.js?v=1"></script>
 </head>
@@ -66,7 +71,7 @@
     <p class="hint">Press a place, or the waterfront path, to see what is there. Press away from it or Escape to put it back.</p>
   </section>
 </main>
-<script>window.AREA_PHOTOS = ['arts-centre-1', 'arts-centre-2', 'biidaasige-park-1', 'parliament-slip-1', 'parliament-slip-2', 'sherbourne-common-1', 'the-docks-1', 'the-docks-2', 'the-docks-3', 'waterfront-path-1', 'waterfront-path-2', 'waterfront-path-3'];</script>
+<script>window.AREA_PHOTOS = ['arts-centre-1', 'arts-centre-2', 'biidaasige-park-1', 'biidaasige-park-2', 'biidaasige-park-3', 'george-brown-1', 'george-brown-2', 'george-brown-3', 'parliament-slip-1', 'parliament-slip-2', 'parliament-slip-3', 'seating-system-1', 'sherbourne-common-1', 'sherbourne-common-2', 'sherbourne-common-3', 'sugar-beach-1', 'sugar-beach-2', 'sugar-beach-3', 'the-docks-1', 'the-docks-2', 'the-docks-3', 'waterfront-path-1', 'waterfront-path-2', 'waterfront-path-3'];</script>
 <footer class="footer">
   <div class="footer-in">
     <div class="footer-top">
@@ -112,10 +117,10 @@
 <script src="site.js?v=13"></script>
 <script src="map/kernel.js"></script>
 <script src="map/sounds.js"></script>
-<script src="map/places.js?v=1"></script>
-<script src="map/cluster.js?v=2"></script>
-<script src="map/focus.js?v=3"></script>
-<script src="map/quay-clean.js?v=10"></script>
+<script src="map/places.js?v=7"></script>
+<script src="map/cluster.js?v=11"></script>
+<script src="map/focus.js?v=12"></script>
+<script src="map/quay-clean.js?v=22"></script>
 <script src="shared/scroll.js?v=13"></script>
 </body>
 </html>
