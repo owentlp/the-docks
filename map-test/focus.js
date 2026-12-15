@@ -12,6 +12,8 @@
   const ROOM = [380, 156];       // the largest a focused place may be
   /* with its card open (cluster.js) a place rests in the room left of the card */
   const STAY = 4;                // how far the waterfront path rises; it keeps its place and size
+  const ZOOM = 2.6;              // with the waterfront path open, the whole map comes this much closer, around the market
+  const ZOOMING = 750;           // ms to come in and to go back out
   const ARRIVE = .7;             // how far along its route a place is when its card starts to unroll (as on the Vendors map)
 
   /* Routes from home (k = 0) to the middle (k = 1). `bow` is how far off the
@@ -106,9 +108,33 @@
       f.frame = requestAnimationFrame(step);
     }
 
+    /* the waterfront path brings the whole map closer, around the market, cropped to the
+       map band and to the room left of its card */
+    let zoomed = false, unclip = 0;
+    svg.style.transformOrigin = '0 0';
+    svg.style.transition = `transform ${ZOOMING}ms cubic-bezier(.65, 0, .35, 1)`;
+    function zoom(on) {
+      clearTimeout(unclip);
+      zoomed = on;
+      if (!on) {
+        svg.style.transform = '';
+        unclip = setTimeout(() => { stage.style.clipPath = ''; }, still.matches ? 0 : ZOOMING);
+        return;
+      }
+      const u = stage.clientWidth / 400, m = places[handle.keep].box;
+      const at = [m.x + m.width / 2, m.y + m.height * .3];
+      const r = AreaCluster.compact() ? { x: CENTRE[0], y: CENTRE[1], w: 0 } : AreaCluster.room();
+      svg.style.transform = `translate(${(r.x - ZOOM * at[0]) * u}px, ${(r.y - ZOOM * at[1]) * u}px) scale(${ZOOM})`;
+      const crop = stage.parentElement, top = -stage.offsetTop, bottom = stage.clientHeight - top - crop.clientHeight;
+      const right = r.w ? Math.max(stage.clientWidth - (r.x + r.w / .86 / 2) * u, 0) : 0;
+      stage.style.clipPath = `inset(${top}px ${right}px ${bottom}px 0)`;
+    }
+    addEventListener('resize', () => { if (zoomed) zoom(true); });
+
     function dim() {
-      const along = focused === handle.along;   // the path keeps the market in view, where it connects
-      const front = [places[focused]?.g, ...(along ? [places[handle.keep].g] : [])];
+      const along = focused === handle.along;
+      const front = [places[focused]?.g];
+      if (along !== zoomed) zoom(along);
       [...svg.children].forEach(n => n.classList.toggle('dim', focused >= 0 && !front.includes(n)));
       /* the page heading and the hint step back with the rest of the map */
       document.querySelectorAll('.area-head, .area-map .hint').forEach(n => n.classList.toggle('dim', focused >= 0));
