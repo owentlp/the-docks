@@ -78,8 +78,8 @@ function mount({ stage, svg, read }, value) {
     }
     return out.concat([pts[pts.length - 1]]);
   };
-  const STOPS = [[331, 67], [290, 10], [109, 44]];         // Biidaasige Park, Arts Centre, the market: each clear of the floats
-  const ROUTE = [[336, 112], [333, 88], STOPS[0], [311, 52], [299, 26], STOPS[1], [258, 18], [200, 44], [136, 54], STOPS[2], [82, 54], [20, 60], [-110, 64]];
+  const STOPS = [[335, 68], [296, 3], [109, 39]];          // Biidaasige Park, Arts Centre, the market: where the line comes in close to shore
+  const ROUTE = [[344, 116], [340, 92], STOPS[0], [314, 38], STOPS[1], [248, 24], [168, 42], STOPS[2], [56, 50], [-110, 58]];
   const WAY = smooth(ROUTE);
   line(ground, WAY, 0, "nf t-taxi");
   [[40, 30], [88, 56], [232, 34], [262, 62], [70, 70], [196, 68], [18, 46]].forEach(([x, y]) =>
@@ -204,10 +204,6 @@ function mount({ stage, svg, read }, value) {
     const i = queue.findIndex((b) => !queue.some((a) => a !== b && behind(a, b)));
     queue.splice(Math.max(i, 0), 1)[0].draw(mk("g", {}, svg));
   }
-  /* water taxi stops: a green dot on the water, drawn over the line and clear of every float */
-  const stops = mk("g", {}, svg);
-  STOPS.forEach(([x, y]) => place(mk("ellipse", { class: "sil t-green", rx: 2.2, ry: 2 }, stops), P(x, y, 0)));
-
   /* the footbridge to the park */
   const bridge = mk("g", {}, svg);
   [[0, 0], [-6, 3]].forEach(([dx, dy]) => line(bridge, [[288 + dx, -4 + dy], [304 + dx, -5 + dy], [314 + dx, 4 + dy], [318 + dx, 18 + dy], [326 + dx, 28 + dy]], 4, "nf"));
