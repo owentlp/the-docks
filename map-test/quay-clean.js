@@ -6,7 +6,7 @@
    World units: x runs west to east along the quay, y is north (negative) to south (positive, the lake). */
 const { Cam, disposer, facing, fillet, fit, hull, mk, open, place, pointer, poly, prism, proj, put, register, rings, rrect, solid, tdone, tset, tval, tween } = HL;
 
-const NAMES = ["sugar beach", "george brown", "sherbourne", "market", "parliament slip", "arts centre", "biidaasige", "streetcar", "bike lock-up", "water taxi", "waterfront path"];
+const NAMES = ["sugar beach", "george brown", "sherbourne", "market", "parliament slip", "arts centre", "biidaasige", "streetcar", "streetcar east", "bike lock-up", "water taxi", "waterfront path"];
 const DUR = 950, STEP = 55;
 
 function mount({ stage, svg, read }, value) {
@@ -158,14 +158,18 @@ function mount({ stage, svg, read }, value) {
       (g) => [[338, 24, 4], [350, 25, 3], [330, 45, 3.6], [341, 56, 4.4]].forEach(([x, y, r]) => tree(g, x, y, r, 3, "sil green")),
       (g) => [[366, 44, 5], [369, 58, 3.8], [352, 70, 4.6]].forEach(([x, y, r]) => tree(g, x, y, r, 3, "sil green"))
     ] },
-    /* the streetcar, westbound on Queens Quay, in the open stretch behind Sherbourne Common */
-    { foot: [[102, -60.8], [132, -60.8], [132, -57.2], [102, -57.2]], top: 5, base: [[[102, -60.8], [132, -60.8], [132, -57.2], [102, -57.2]], 1.6], pieces: [
-      (g) => block(g, 102, -60.8, 132, -57.2, 1.6, 0, 5).sil.classList.add("red")
+    /* the streetcars on Queens Quay: westbound on the north track behind Sherbourne Common,
+       eastbound on the south track above Jarvis Slip */
+    { foot: [[102, -63], [132, -63], [132, -59.4], [102, -59.4]], top: 5, base: [[[102, -63], [132, -63], [132, -59.4], [102, -59.4]], 1.6], pieces: [
+      (g) => block(g, 102, -63, 132, -59.4, 1.6, 0, 5).sil.classList.add("red")
+    ] },
+    { foot: [[-26, -58.6], [4, -58.6], [4, -55], [-26, -55]], top: 5, base: [[[-26, -58.6], [4, -58.6], [4, -55], [-26, -55]], 1.6], pieces: [
+      (g) => block(g, -26, -58.6, 4, -55, 1.6, 0, 5).sil.classList.add("red")
     ] },
     /* the bike lock-up: at the corner of Sugar Beach and Queens Quay, between the head of the slip and the road */
-    { foot: [[6, -47], [23, -47], [23, -39], [6, -39]], top: 6, base: [[[6, -47], [23, -47], [23, -39], [6, -39]], 3], pieces: [
-      (g) => block(g, 6, -47, 23, -39, 3, 0, 4),
-      (g) => block(g, 9, -45, 20, -41, 2, 4, 6).sil.classList.add("green")
+    { foot: [[-12, -47], [5, -47], [5, -39], [-12, -39]], top: 6, base: [[[-12, -47], [5, -47], [5, -39], [-12, -39]], 3], pieces: [
+      (g) => block(g, -12, -47, 5, -39, 3, 0, 4),
+      (g) => block(g, -9, -45, 2, -41, 2, 4, 6).sil.classList.add("green")
     ] },
     /* the water taxi: a soft green hull and a white cabin toward the stern */
     { foot: BOAT, top: 5, base: [BOAT, 4], pieces: [

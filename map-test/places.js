@@ -135,7 +135,7 @@
         { src: 'biidaasige-park-3', alt: 'Stepping stones along a quiet channel', credit: C('Dillan Payne', 'CC BY-SA 4.0') }] },
 
     /* TEST PAGE ONLY: the transit pieces (map-test/quay-clean.js). Photos to come. */
-    { id: 'streetcar', tab: 9, name: 'Streetcar', kind: 'Transit', walk: 'Stops along Queens Quay',
+    { id: 'streetcar', tab: 9, name: 'Streetcar West', kind: 'Transit, westbound', walk: 'Stops along Queens Quay',
       line: 'Streetcars along Queens Quay, in their own lanes.',
       headline: 'Ride along the waterfront', lede: 'Streetcars on Queens Quay East, linking the market to Union Station and the Port Lands.',
       intro: 'Queens Quay East is planned to get streetcars in their own lanes, linking Union Station to the East Bayfront ' +
@@ -147,7 +147,19 @@
         { src: 'streetcar-1', alt: 'A streetcar on Queens Quay', soon: 'Photo to come' },
         { src: 'streetcar-2', alt: 'A streetcar stop beside the bike path', soon: 'Photo to come' }] },
 
-    { id: 'bike-lock-up', tab: 10, name: 'Bike Lock-up', kind: 'Bike parking', walk: 'About 6 min walk west',
+    { id: 'streetcar-east', tab: 10, name: 'Streetcar East', kind: 'Transit, eastbound', walk: 'Stops along Queens Quay',
+      line: 'Eastbound on Queens Quay, toward the Port Lands.',
+      headline: 'On to the Port Lands', lede: 'Eastbound streetcars carry on past the market toward the Port Lands and Biidaasige Park.',
+      intro: 'Heading the other way, the planned Queens Quay streetcar runs east past Sugar Beach and the market toward ' +
+             'the new neighbourhoods and parks of the Port Lands.',
+      facts: [['Good for', 'Getting to Biidaasige Park without the long walk.'],
+              ['Getting on', 'Stops along Queens Quay, a short walk up from the gangways.'],
+              ['Keep in mind', 'Planned, not built yet. Check TTC routes before you travel.']],
+      photos: [
+        { src: 'streetcar-3', alt: 'An eastbound streetcar on Queens Quay', soon: 'Photo to come' },
+        { src: 'streetcar-4', alt: 'The streetcar lanes in the middle of Queens Quay', soon: 'Photo to come' }] },
+
+    { id: 'bike-lock-up', tab: 11, name: 'Bike Lock-up', kind: 'Bike parking', walk: 'About 6 min walk west',
       line: 'Bike parking where Sugar Beach meets Queens Quay.',
       headline: 'Ride in, lock up, wander', lede: 'A covered bike station off the Martin Goodman Trail, at the corner of Sugar Beach.',
       intro: 'Riders on the Martin Goodman Trail can leave their bikes here and carry on by foot: down to Sugar Beach, ' +
@@ -159,7 +171,7 @@
         { src: 'bike-lock-up-1', alt: 'Bikes locked under the green roof', soon: 'Photo to come' },
         { src: 'bike-lock-up-2', alt: 'The bike path on Queens Quay beside Sugar Beach', soon: 'Photo to come' }] },
 
-    { id: 'water-taxi', tab: 11, name: 'Water Taxi', kind: 'Boat service', walk: 'Stops at the market',
+    { id: 'water-taxi', tab: 12, name: 'Water Taxi', kind: 'Boat service', walk: 'Stops at the market',
       line: 'Boats between the market, the Arts Centre and Biidaasige Park.',
       headline: 'Arrive by water', lede: 'A water taxi that stops at the middle of the market, the Arts Centre and Biidaasige Park.',
       intro: 'Our proposed water taxi links the east waterfront by boat. It docks beside the market\u2019s middle raft, ' +
