@@ -112,11 +112,10 @@
       f.frame = requestAnimationFrame(step);
     }
 
-    /* the lifted waterfront path is cut off at the page's edge and at its card */
+    /* the lifted waterfront path is cut off at the page's edges, never by its card */
     function crop(on) {
       if (!on || AreaCluster.compact()) { stage.style.clipPath = ''; return; }
-      const u = stage.clientWidth / 400, r = AreaCluster.room(), page = -stage.getBoundingClientRect().left;
-      const right = (r.x + r.w / .86 / 2) * u, H = stage.clientHeight;
+      const page = -stage.getBoundingClientRect().left, right = page + document.documentElement.clientWidth, H = stage.clientHeight;
       stage.style.clipPath = `polygon(${page}px -100vh, ${right}px -100vh, ${right}px ${H}px, ${page}px ${H}px)`;
     }
     addEventListener('resize', () => crop(focused === handle.along));
@@ -172,7 +171,8 @@
         }
         const k = clamp((u - UP) / TRAVEL);
         pose(pl, easyEase(k), 0);
-        if (!shown && k >= ARRIVE) { shown = true; AreaCluster.open(pl.i); }
+        /* the path's card fades in once the path has come to rest clear of it; the rest unroll on the way */
+        if (!shown && k >= (pl.stay ? 1 : ARRIVE)) { shown = true; AreaCluster.open(pl.i, pl.stay); }
         return k === 1;
       });
     }

@@ -159,12 +159,14 @@
   }
 
   const shape = (right, bottom) => `inset(0 ${right} ${bottom} 0 round 9px)`;
-  function unfurl() {
+  /* fade: only fade in (the waterfront path, which reaches the card's edge as it lifts) */
+  function unfurl(fade) {
     paper.getAnimations().forEach(a => a.cancel());
     lines().forEach(n => n.getAnimations().forEach(a => a.cancel()));
     wrap.hidden = false;
     paper.style.visibility = '';
     if (still.matches) { paper.animate([{ opacity: 0 }, { opacity: 1 }], 200); return; }
+    if (fade) { paper.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 400, easing: 'ease-out' }); return; }
     if (compact()) {
       paper.animate([{ clipPath: 'inset(0 0 100% 0)' }, { clipPath: 'inset(0 0 0 0)' }], { duration: UNFURL, easing: EASE_OPEN });
     } else {
@@ -240,7 +242,7 @@
     contains: n => !!wrap && (wrap.contains(n) || spots.some(b => b.contains(n))),
     /* the name beside a place under the pointer */
     name(i) { spots.forEach((b, n) => b.classList.toggle('is-near', n === i)); },
-    open(i) {
+    open(i, fade) {
       openAt = i;
       fill(i);
       wrap.hidden = false;
@@ -253,7 +255,7 @@
         const list = spots[i].parentElement, b = spots[i];
         list.scrollTo({ left: b.offsetLeft - list.offsetLeft - (list.clientWidth - b.offsetWidth) / 2, behavior: still.matches ? 'auto' : 'smooth' });
       }
-      unfurl();
+      unfurl(fade);
     },
     close() {
       if (openAt < 0) return;
