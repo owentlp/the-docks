@@ -78,7 +78,7 @@ function mount({ stage, svg, read }, value) {
     }
     return out.concat([pts[pts.length - 1]]);
   };
-  const STOPS = [[310, 40], [290, 9], [109, 39]];          // Biidaasige Park, Arts Centre, the market
+  const STOPS = [[305, 40], [290, 10], [109, 44]];         // Biidaasige Park, Arts Centre, the market: each clear of the floats
   const ROUTE = [[318, 104], [308, 70], STOPS[0], [298, 22], STOPS[1], [258, 18], [200, 44], [136, 54], STOPS[2], [82, 54], [20, 60], [-110, 64]];
   const WAY = smooth(ROUTE);
   line(ground, WAY, 0, "nf t-taxi");
@@ -89,15 +89,12 @@ function mount({ stage, svg, read }, value) {
   [[42, -40, 54, -12, 16], [98, -44, 105, -14, 20], [138, -42, 160, -14, 14], [166, -46, 186, -16, 24], [192, -40, 212, -14, 18], [218, -44, 236, -16, 27],
    [324, -44, 340, -16, 17], [346, -42, 368, -14, 12], [20, -88, 40, -76, 20], [70, -90, 92, -76, 28], [150, -90, 172, -76, 32], [296, -90, 314, -76, 26]]
     .forEach(([x0, y0, x1, y1, h]) => scene.push({ box: [x0, x1, y0, y1], draw: (g) => block(g, x0, y0, x1, y1, 5, 0, h, "lo") }));
-  [50, 62, 100, 134, 148, 162, 176, 190, 204, 218, 232, 330, 346, 362].forEach((x) =>
-    scene.push({ box: [x - 2, x + 2, -5.5, -1.5], draw: (g) => tree(g, x, -3.5, 2.1, 0, "lo") }));
+  [330, 346, 362].forEach((x) =>
+    scene.push({ box: [x - 2, x + 2, -5.5, -1.5], draw: (g) => tree(g, x, -3.5, 2.1, 0, "sil t-green") }));
 
   /* the Redpath sugar refinery, across the slip from Sugar Beach */
   scene.push({ box: [-54, -30, -40, -8], draw: (g) => { block(g, -54, -40, -30, -8, 5, 0, 16, "lo"); block(g, -50, -36, -38, -22, 4, 16, 30, "lo"); } });
 
-  /* water taxi stops: a blue dot on the line */
-  STOPS.forEach(([x, y]) => scene.push({ box: [x - 2, x + 2, y - 2, y + 2],
-    draw: (g) => place(mk("ellipse", { class: "sil t-blue", rx: 2.2, ry: 2 }, g), P(x, y, 0.4)) }));
   /* a rounded solid turned to an angle: for the water taxi, which follows its line */
   const turned = (cx, cy, L, W, r, th) => {
     const c = Math.cos(th), n = Math.sin(th);
@@ -119,9 +116,9 @@ function mount({ stage, svg, read }, value) {
   const places = [
     { foot: [[2, -2], [28, -46], [38, -44], [34, -2]], top: 8, pieces: [
       (g) => slab(g, [[2, -2], [28, -46], [38, -44], [34, -2]], 5, 2.5),
-      (g) => [[30, -38], [31, -29], [28, -21]].forEach(([x, y]) => tree(g, x, y, 3.6, 2.5)),
+      (g) => [[30, -38], [31, -29], [28, -21]].forEach(([x, y]) => tree(g, x, y, 3.6, 2.5, "sil green")),
       (g) => [[22, -26], [17, -17], [24, -13], [11, -8], [19, -7]].forEach(([x, y]) => { line(g, [[x, y], [x, y]], 2.5); path(g, "nf", open([P(x, y, 2.5), P(x, y, 7)])); block(g, x - 2.8, y - 2.8, x + 2.8, y + 2.8, 2.8, 7, 8).sil.classList.add("pink"); }),
-      (g) => [[30, -12], [27, -5]].forEach(([x, y]) => tree(g, x, y, 3.4, 2.5))
+      (g) => [[30, -12], [27, -5]].forEach(([x, y]) => tree(g, x, y, 3.4, 2.5, "sil green"))
     ] },
     { foot: [[58, -40], [94, -40], [94, -10], [58, -10]], top: 22, pieces: [
       (g) => block(g, 58, -40, 94, -12, 7, 0, 15),
@@ -179,7 +176,9 @@ function mount({ stage, svg, read }, value) {
     /* the waterfront path, Sugar Beach to Parliament Slip; it stays where it is when brought forward */
     { foot: [[2, -1.5], [239, -1.5], [239, 5], [2, 5]], top: 2, pieces: [
       (g) => slab(g, [[2, -1.5], [239, -1.5], [239, 5], [2, 5]], 3, 2).classList.add("orange"),
-      (g) => { for (let x = 8; x < 232; x += 9) line(g, [[x, 1.75], [x + 4.5, 1.75]], 2, "nf"); }
+      (g) => { for (let x = 8; x < 232; x += 9) line(g, [[x, 1.75], [x + 4.5, 1.75]], 2, "nf"); },
+      /* its trees stand on the promenade's north edge and rise with it */
+      (g) => [50, 62, 100, 134, 148, 162, 176, 190, 204, 218, 232].forEach((x) => tree(g, x, -0.4, 2.1, 2, "sil green"))
     ] }
   ];
   const PATH = places.length - 1;
@@ -205,6 +204,10 @@ function mount({ stage, svg, read }, value) {
     const i = queue.findIndex((b) => !queue.some((a) => a !== b && behind(a, b)));
     queue.splice(Math.max(i, 0), 1)[0].draw(mk("g", {}, svg));
   }
+  /* water taxi stops: a green dot on the water, drawn over the line and clear of every float */
+  const stops = mk("g", {}, svg);
+  STOPS.forEach(([x, y]) => place(mk("ellipse", { class: "sil t-green", rx: 2.2, ry: 2 }, stops), P(x, y, 0)));
+
   /* the footbridge to the park */
   const bridge = mk("g", {}, svg);
   [[0, 0], [-6, 3]].forEach(([dx, dy]) => line(bridge, [[288 + dx, -4 + dy], [304 + dx, -5 + dy], [314 + dx, 4 + dy], [318 + dx, 18 + dy], [326 + dx, 28 + dy]], 4, "nf"));
