@@ -65,7 +65,7 @@ function mount({ stage, svg, read }, value) {
   /* Queens Quay, south to north: the bike path, the streetcar, two car lanes */
   [-50, -54, -64, -71].forEach((y, k) => line(ground, [[-1500, y], [1900, y]], 0, k % 3 ? "nf lo" : "nf"));
 
-  /* the water taxi: in from the lake to the west tip of Biidaasige Park, up to the Arts Centre, into the
+  /* the water taxi: in from the lake to the alcove on Biidaasige Park's south-west shore, up to the Arts Centre, into the
      middle of the market, then on west. One smooth line through these points, the stops among them (STOPS). */
   const smooth = (pts, n = 16) => {
     const out = [];
@@ -78,8 +78,8 @@ function mount({ stage, svg, read }, value) {
     }
     return out.concat([pts[pts.length - 1]]);
   };
-  const STOPS = [[305, 40], [290, 10], [109, 44]];         // Biidaasige Park, Arts Centre, the market: each clear of the floats
-  const ROUTE = [[318, 104], [308, 70], STOPS[0], [298, 22], STOPS[1], [258, 18], [200, 44], [136, 54], STOPS[2], [82, 54], [20, 60], [-110, 64]];
+  const STOPS = [[331, 67], [290, 10], [109, 44]];         // Biidaasige Park, Arts Centre, the market: each clear of the floats
+  const ROUTE = [[336, 112], [333, 88], STOPS[0], [311, 52], [299, 26], STOPS[1], [258, 18], [200, 44], [136, 54], STOPS[2], [82, 54], [20, 60], [-110, 64]];
   const WAY = smooth(ROUTE);
   line(ground, WAY, 0, "nf t-taxi");
   [[40, 30], [88, 56], [232, 34], [262, 62], [70, 70], [196, 68], [18, 46]].forEach(([x, y]) =>
