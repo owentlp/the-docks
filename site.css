@@ -42,16 +42,16 @@ body {
   text-decoration: none;
 }
 .footer-cols { display: flex; gap: calc(var(--u) * 100); align-items: flex-start; }
-.footer-col { display: flex; flex-direction: column; gap: calc(var(--u) * 24); }
-.footer-col h2 { font-size: calc(var(--u) * 36); line-height: 1.194; font-weight: 600; margin: 0 0 calc(var(--u) * 8); }
+.footer-col { display: flex; flex-direction: column; gap: 24px; }   /* Owen 14 Dec: 24 between lines of body text, 32 under a heading, 32 above the icons, at every size */
+.footer-col h2 { font-size: calc(var(--u) * 36); line-height: 1.194; font-weight: 600; margin: 0 0 8px; }   /* 24 gap + 8 = 32 */
 .footer-col p, .footer-col ul { margin: 0; padding: 0; list-style: none; }
-.footer-col ul { display: flex; flex-direction: column; gap: calc(var(--u) * 24); }
+.footer-col ul { display: flex; flex-direction: column; gap: 24px; }
 .footer-col ul a { text-decoration: none; }
 .footer-col ul a:hover { text-decoration: underline; }
 .footer-c1 { width: calc(var(--u) * 342); }
 .footer-c2 { width: calc(var(--u) * 267); }
 .footer-c3 { width: calc(var(--u) * 141); }
-.footer-social { display: block; width: calc(var(--u) * 204.978); height: calc(var(--u) * 46.745); margin-top: calc(var(--u) * 8); }
+.footer-social { display: block; width: calc(var(--u) * 204.978); height: calc(var(--u) * 46.745); margin-top: 8px; }   /* 24 gap + 8 = 32 */
 .footer-bottom { display: flex; justify-content: space-between; align-items: flex-end; }
 .footer-copy { width: calc(var(--u) * 447); margin: 0; }
 .footer-land { width: calc(var(--u) * 946); margin: 0; }
@@ -185,8 +185,7 @@ main[data-screen] { min-height: calc(var(--screen, 100svh) - var(--hh, 95px) - 5
   .footer-top, .footer-bottom { flex-direction: column; align-items: flex-start; gap: 32px; }
   .footer-brand { font-size: 44px; }
   .footer-cols { flex-direction: column; gap: 32px; }
-  .footer-col, .footer-col ul { gap: 12px; }
-  .footer-col h2 { font-size: 24px; margin: 0; }
+  .footer-col h2 { font-size: 24px; }
   .footer-c1, .footer-c2, .footer-c3, .footer-copy, .footer-land { width: auto; }
   .footer-social { width: 180px; height: 41px; }
 }

@@ -17,18 +17,19 @@
    LAYOUT (14 Dec, minimal): the map fills the page. Top left the date and season (opens the dotted calendar), bottom left the
    visitor map's legend, on the right margin folder tabs (Details, Requests, Events, Menu) that pull out one side window,
    bottom right the new application notice */
-:root{color-scheme:light;--ink:#000;--g1:#8a8a90;--g2:#d6d6da;--g3:#ebebeb;--edge:rgb(0 0 0 / .14);--edge2:rgb(0 0 0 / .28);--food:#ff4f3a;--goods:#f5a800;--com:#ff69b4;--navy:#3830b2;--green:#1fa84a;--note:#666664;--accent:#ff562c;--tw:58px;--gut:min(64px,6.4vw);
+:root{color-scheme:light;--ink:#000;--g1:#666664;--g2:#d6d6da;--g3:#d6d6da;--edge:#d6d6da;--edge2:#000;--food:#ff4f3a;--goods:#f5a800;--com:#ff69b4;--navy:#3830b2;--green:#1fa84a;--note:#666664;--accent:#ff562c;--tw:58px;--gut:max(20px,calc(min(100vw,1728px) * 96 / 1728));
  --font:"PP Neue Montreal","Helvetica Neue",Helvetica,Arial,sans-serif}
 *{box-sizing:border-box;min-width:0}
 [hidden]{display:none !important}
 html,body{background:#fff;color:var(--ink)}
-body{margin:0;font:400 15px/1.4 var(--font);-webkit-font-smoothing:antialiased;overflow-x:clip}
+body{margin:0;font:400 16px/1.4 var(--font);-webkit-font-smoothing:antialiased;overflow-x:clip}
 h1,h2,h3{font-weight:600;margin:0;line-height:1.15}
-h1{font-size:18px}h2{font-size:15px}h3{font-size:15px}
+h1{font-size:18px}h2{font-size:16px}h3{font-size:16px}
 button,select,input{font:inherit;color:var(--ink)}
 /* buttons as on the visitor map: 36 px pills, 14 px, one ink hairline; 44 px on touch (see the end of the sheet) */
-button{background:#fff;border:1px solid var(--edge);border-radius:999px;padding:0 14px;min-height:36px;cursor:pointer;font-size:14px;white-space:nowrap;
- transition:background-color 160ms ease,border-color 160ms ease,scale 140ms cubic-bezier(.23,1,.32,1)} /* the site's control: white, light edge, #f5f5f4 on hover */
+button{background:#fff;border:1px solid var(--edge);border-radius:999px;padding:0 14px;min-height:36px;cursor:pointer;font-size:16px;white-space:nowrap;
+ transition:background-color 160ms ease,border-color 160ms ease,scale 140ms cubic-bezier(.23,1,.32,1)} /* the site's control: white, hairline edge, #f5f5f4 on hover. Style guide 14 Dec: Docks orange #ff562c for focus and
+   controls, hairline #d6d6da, panels and fields 9 px corners, no shadows on panels, controls 16, hints and legends 13 */
 button.link{border:0;padding:5px 4px;text-decoration:underline;text-underline-offset:3px}
 button.link:hover{background:#fff;text-decoration-thickness:2px}
 button.icon{width:36px;padding:0;display:inline-grid;place-items:center}
@@ -36,15 +37,15 @@ button.icon{width:36px;padding:0;display:inline-grid;place-items:center}
 button.on,button.on:hover{background:var(--ink);border-color:var(--ink);color:#fff}
 button:disabled:hover{background:#fff;border-color:var(--g2)}
 button:disabled{border-color:var(--g2);color:#666664;cursor:default;background:#fff}
-button:focus-visible,select:focus-visible,input:focus-visible{outline:1.5px solid #111;outline-offset:2px}
-select,input[type=text],input[type=date]{border:1px solid var(--edge2);border-radius:6px;padding:6px 10px;min-height:36px;background:#fff;width:100%;font-size:15px}
-label{display:block;font-size:14px;color:var(--ink);margin:10px 0 4px}
+button:focus-visible,select:focus-visible,input:focus-visible{outline:1.5px solid var(--accent);outline-offset:2px}
+select,input[type=text],input[type=date]{border:1px solid var(--edge2);border-radius:9px;padding:6px 12px;min-height:36px;background:#fff;width:100%;font-size:16px}
+label{display:block;font-size:16px;color:var(--ink);margin:10px 0 4px}
 .seg{display:inline-flex;flex:none}.seg button{border-radius:0;margin-left:-1px}.seg button:first-child{margin-left:0;border-radius:999px 0 0 999px}.seg button:last-child{border-radius:0 999px 999px 0}
 .bar{display:flex;flex-wrap:wrap;gap:8px 18px;align-items:center;padding:10px max(2vw,14px);border-bottom:1px solid var(--edge)}
-.bar .lede{margin:2px 0 0;font-size:14px;color:var(--note)}
+.bar .lede{margin:2px 0 0;font-size:13px;color:var(--note)}
 .bar .sp,.sp{flex:1}
 .grp{display:inline-flex;align-items:center;gap:8px}
-.gl{font-size:14px;color:var(--note)}
+.gl{font-size:13px;color:var(--note)}
 /* motion: --ease for what turns or moves on the spot, --out for what comes and goes, --drawer for the side window and all that
    moves with it. Transitions only (no keyframes), so every one turns round from where it is. transform, translate, scale and
    opacity only. The --m-... values come from MO (the sliders, see "tuning") */
@@ -56,16 +57,16 @@ button.link:active,button.li:active,button.day:active,#btn-when:active,#c-menu b
 .vh{position:absolute !important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;margin:-1px;padding:0;border:0}
 /* one disclosure per extra: a wide target with a chevron */
 .disc{border-top:1px solid var(--g2)}
-.disc>summary{list-style:none;cursor:pointer;display:flex;align-items:center;justify-content:space-between;min-height:42px;font-size:15px;font-weight:600}
+.disc>summary{list-style:none;cursor:pointer;display:flex;align-items:center;justify-content:space-between;min-height:42px;font-size:16px;font-weight:600}
 .disc>summary::-webkit-details-marker{display:none}
 .disc>summary::after{content:"";width:8px;height:8px;border-right:1.5px solid var(--ink);border-bottom:1.5px solid var(--ink);transform:rotate(45deg) translate(-2px,-2px);transition:transform var(--dur) var(--ease)}
 .disc::details-content{height:0;opacity:0;overflow:clip;overflow-clip-margin:4px;transition:height var(--dur) var(--out),opacity var(--dur) ease,content-visibility var(--dur) allow-discrete}
 .disc[open]::details-content{height:auto;opacity:1}
 .disc[open]>summary::after{transform:rotate(225deg) translate(-2px,-2px)}
-.disc>summary:focus-visible{outline:1.5px solid #111;outline-offset:2px}
+.disc>summary:focus-visible{outline:1.5px solid var(--accent);outline-offset:2px}
 .dbody{padding:0 0 12px}
-.lead1{margin:0;font-size:15px}
-#c-book>h2{border-top:1px solid var(--g2);padding-top:12px;font-size:15px}
+.lead1{margin:0;font-size:16px}
+#c-book>h2{border-top:1px solid var(--g2);padding-top:12px;font-size:16px}
 #c-slot .tiles{margin-top:12px}
 /* the map fills the window; the side window slides over its right side with its tabs on its edge */
 body{min-height:100vh;display:flex;flex-direction:column}
@@ -92,43 +93,47 @@ main{position:relative;flex:1 1 auto;min-height:420px;overflow:hidden}
 .tab::after{content:"";position:absolute;inset:0;border-radius:inherit;box-shadow:-5px 5px 16px rgb(0 0 0 / .2);opacity:0;pointer-events:none;transition:opacity 220ms ease}
 .tab + .tab{margin-top:var(--m-gap)}   /* -1 px: two neighbours share one line */
 .tabs.rest .tab{transition:color 180ms ease,background-color 180ms ease,translate var(--m-pane) var(--drawer),scale var(--m-pane) var(--drawer)}
-.tab.up{background:var(--food);border-color:var(--ink);color:#fff}.tab.up::after{opacity:1}.tab.up .n{background:#fff;color:var(--ink)}
-.tab[aria-expanded="true"],.tab[aria-expanded="true"]:hover{background:var(--food);border-color:var(--ink);color:#fff}.tab[aria-expanded="true"] .n{background:#fff;color:var(--ink)}
+.tab.up{background:var(--accent);border-color:var(--ink);color:#fff}.tab.up::after{opacity:1}.tab.up .n{background:#fff;color:var(--ink)}
+.tab[aria-expanded="true"],.tab[aria-expanded="true"]:hover{background:var(--accent);border-color:var(--ink);color:#fff}.tab[aria-expanded="true"] .n{background:#fff;color:var(--ink)}
 .tab:focus-visible{outline-offset:-4px}
-.tab .n{writing-mode:horizontal-tb;display:grid;place-items:center;min-width:24px;height:24px;padding:0 6px;border-radius:12px;background:var(--food);color:#fff;font-size:14px;font-weight:600;line-height:1}
+.tab .n{writing-mode:horizontal-tb;display:grid;place-items:center;min-width:24px;height:24px;padding:0 6px;border-radius:12px;background:var(--accent);color:#fff;font-size:13px;font-weight:600;line-height:1}
 /* the view button: bottom right, orange only while it is pressed (.hit holds it a moment after a quick press) */
-#btn-flip{position:absolute;right:16px;bottom:12px;z-index:5;display:flex;align-items:center;justify-content:center;gap:10px;height:52px;min-height:52px;padding:0 22px;
- border:1px solid var(--ink);border-radius:999px;background:#fff;color:var(--ink);font-size:20px;line-height:1;transition:background-color 260ms ease,color 260ms ease,scale 140ms var(--out),translate calc(var(--m-pane) * .8) var(--drawer)}
+/* the View button is the site's Key button (buttons/key.css): it presses in and its text turns orange, no fill */
+#btn-flip{position:absolute;right:16px;bottom:12px;z-index:5;display:flex;align-items:center;justify-content:center;gap:10px;height:52px;min-height:52px;padding:0 26px;
+ border:0;border-radius:999px;background:linear-gradient(232deg,#f2f2f2,#fff);color:var(--ink);font-size:20px;line-height:1;
+ box-shadow:-2px 3px 5px rgb(0 0 0 / .14),2px -2px 4px rgb(255 255 255 / .9);
+ transition:color 160ms ease,box-shadow 60ms ease-out,scale 140ms var(--out),translate calc(var(--m-pane) * .8) var(--drawer)}
 #btn-flip svg{flex:none;display:block}
-:where(.mouse) #btn-flip:hover{background:#f5f5f4;border-color:var(--ink)}
-#btn-flip:active,#btn-flip.hit{background:var(--food);color:#fff;border-color:var(--ink);transition-duration:0s,0s,140ms,var(--m-pane)}
+:where(.mouse) #btn-flip:hover{background:linear-gradient(232deg,#f2f2f2,#fff);color:var(--accent)}
+#btn-flip:focus-visible{outline:1.5px solid var(--accent);outline-offset:7px}
+#btn-flip:active,#btn-flip.hit{color:var(--accent);box-shadow:0 0 1px rgb(0 0 0 / .14),inset -1px 2px 4px rgb(0 0 0 / .11);transition-duration:0s,30ms,140ms,var(--m-pane)}
 .phead{display:flex;align-items:center;gap:8px;padding:20px 16px 0 24px;min-height:56px;flex:none}
 .phead h2{font-size:24px;line-height:1.08;letter-spacing:-.015em}
 .phead button{border-color:transparent}
 .picked .phead{position:absolute;right:0;top:0;z-index:1}.picked .phead h2{position:absolute;opacity:0;pointer-events:none}   /* what is picked is the title then */
 .phead h2:focus{outline:none}
-.phead h2:focus-visible{outline:1.5px solid #111;outline-offset:2px}
+.phead h2:focus-visible{outline:1.5px solid var(--accent);outline-offset:2px}
 .pbody{padding:10px 16px 12px;display:flex;flex-direction:column;gap:6px;flex:none}
 .pbody .seg{flex-wrap:wrap}
-.sbhead{display:flex;align-items:center;gap:8px;padding:6px 16px;font-size:14px;color:var(--note);flex:none}
+.sbhead{display:flex;align-items:center;gap:8px;padding:6px 16px;font-size:13px;color:var(--note);flex:none}
 .sbhead b{font-weight:600;color:var(--ink)}
-.sbhead b span{font-weight:400;font-size:14px;color:var(--note)}
+.sbhead b span{font-weight:400;font-size:13px;color:var(--note)}
 /* the date and season: plain type on the page's own gutter, it opens the calendar */
 #when{position:absolute;left:calc(var(--gut) - 12px);top:8px;z-index:5}
 #btn-when{display:block;text-align:left;border:0;border-radius:12px;padding:8px 12px;background:none;line-height:1.15}
-#btn-when b{display:flex;align-items:center;gap:10px;font-size:24px;font-weight:600;letter-spacing:-.015em}
-#btn-when span{display:block;margin-top:4px;font-size:15px;color:var(--note)}
+#btn-when b{display:flex;align-items:center;gap:10px;font-size:max(24px,calc(min(100vw,1728px) * 36 / 1728));font-weight:600}   /* the site's subheading: 36 on the 1728 frame, 30 at 1440 */
+#btn-when span{display:block;margin-top:6px;font-size:13px;color:var(--note)}
 #btn-when svg{flex:none;transition:transform var(--dur) var(--ease)}
 #btn-when[aria-expanded="true"] svg{transform:rotate(180deg)}
 :where(.mouse) #btn-when:hover{background:none}:where(.mouse) #btn-when:hover b{color:var(--accent)}
 #p-land line[y1="30.00"],#a-land line[stroke="#e0e0e4"]{display:none}   /* the promenade's far edge ran through the date */
-.pop{background:#fff;border:1px solid var(--edge);border-radius:18px;box-shadow:0 1px 2px rgb(0 0 0 / .04),0 22px 48px -18px rgb(0 0 0 / .18);
+.pop{background:#fff;border:1px solid var(--g2);border-radius:9px;
  opacity:0;visibility:hidden;pointer-events:none;transition:opacity calc(var(--m-pop) * .75) ease,transform calc(var(--m-pop) * .75) var(--out),visibility 0s linear calc(var(--m-pop) * .75),translate var(--m-pane) var(--drawer)}
 .pop.open{opacity:1;visibility:visible;pointer-events:auto;transform:none !important;transition-duration:var(--m-pop),var(--m-pop),0s,var(--m-pane);transition-delay:0s}
 /* the dotted calendar of the home page (events.css), Monday first so a row is a market week */
 #cal{--c:34px;position:absolute;left:0;top:calc(100% + 4px);padding:18px 18px 16px;transform:scale(.96);transform-origin:36px 0}
 .cal-head{display:flex;align-items:center;gap:4px;width:calc(var(--c) * 7);margin-bottom:10px}
-.cal-head p{margin:0 auto 0 0;padding-left:11px;font-size:18px;line-height:1.2}
+.cal-head p{margin:0 auto 0 0;padding-left:11px;font-size:16px;font-weight:600;line-height:1.2}
 .cal-head button{width:34px;min-height:34px;height:34px;padding:0;display:grid;place-items:center;border-color:transparent}
 .cal-head button:disabled{opacity:.3;border-color:transparent}
 .cal-week,.cal-days{display:grid;grid-template-columns:repeat(7,var(--c))}
@@ -140,9 +145,9 @@ main{position:relative;flex:1 1 auto;min-height:420px;overflow:hidden}
 .day.ev::before{width:12px;height:12px;background:var(--d)}
 .day.on:not(.ev)::before{background:var(--ink);transform:scale(1.35)}
 .day.on.ev::before{box-shadow:0 0 0 2px #fff,0 0 0 3.5px var(--d)}
-.day:focus-visible{outline:none}.day:focus-visible::before{box-shadow:0 0 0 2px #fff,0 0 0 4px var(--ink)}
+.day:focus-visible{outline:none}.day:focus-visible::before{box-shadow:0 0 0 2px #fff,0 0 0 4px var(--accent)}
 :where(.mouse) .day:hover,:where(.mouse) .day.on:hover{background:none}:where(.mouse) .day:hover::before{transform:translateY(-3px) scale(1.3)}
-.cal-foot{display:flex;justify-content:space-between;align-items:baseline;gap:12px;padding:8px 0 0 11px;font-size:14px;color:var(--note);width:calc(var(--c) * 7)}
+.cal-foot{display:flex;justify-content:space-between;align-items:baseline;gap:12px;padding:8px 0 0 11px;font-size:13px;color:var(--note);width:calc(var(--c) * 7)}
 .cal-foot button{min-height:0;padding:0}
 /* along the waterfront: a bare arrow at the side that has more to see */
 .go{position:absolute;top:50%;z-index:3;width:44px;height:44px;margin-top:-22px;padding:0;display:grid;place-items:center;border-color:transparent;background:rgb(255 255 255 / .8);transition:opacity .2s ease,scale 140ms var(--out),translate var(--m-pane) var(--drawer)}
@@ -151,22 +156,22 @@ main{position:relative;flex:1 1 auto;min-height:420px;overflow:hidden}
 .go[hidden]{display:none}
 /* the notice of new applications */
 #note{position:absolute;right:16px;bottom:calc(52px + 24px);z-index:5;width:min(340px,calc(100% - 32px));padding:18px 20px 18px;transform:translateY(12px)}
-#note h2{font-size:18px;line-height:1.2;padding-right:32px}
+#note h2{font-size:16px;line-height:1.2;padding-right:32px}
 #note .x{position:absolute;right:10px;top:8px;border-color:transparent}
 #note ul{list-style:none;margin:10px 0 0;padding:0}
 #note li button{display:flex;align-items:center;gap:12px;width:100%;min-height:52px;padding:6px 0;border:0;border-radius:0;text-align:left;white-space:normal;line-height:1.25}
 #note li+li{border-top:1px solid var(--g3)}
-#note li b{display:block;font-size:15px;font-weight:600}#note li small{font-size:13px;color:var(--note)}
+#note li b{display:block;font-size:16px;font-weight:600}#note li small{font-size:13px;color:var(--note)}
 :where(.mouse) #note li button:hover{background:none;color:var(--accent)}
 #note .keyb{margin-top:10px}
 /* the site's Key button (buttons/key.css), small form */
-.keyb,button.primary{border:0;min-height:44px;padding:0 24px;font-size:14px;color:#111;background:linear-gradient(232deg,#f2f2f2,#fff);
+.keyb,button.primary{border:0;min-height:44px;padding:0 24px;font-size:16px;color:#111;background:linear-gradient(232deg,#f2f2f2,#fff);
  box-shadow:-2px 3px 5px rgb(0 0 0 / .14),2px -2px 4px rgb(255 255 255 / .9);transition:color 160ms ease,box-shadow 60ms ease-out}
 :where(.mouse) .keyb:hover,:where(.mouse) button.primary:hover{background:linear-gradient(232deg,#f2f2f2,#fff);color:var(--accent)}
 .keyb:active,button.primary:active{box-shadow:0 0 1px rgb(0 0 0 / .14),inset -1px 2px 4px rgb(0 0 0 / .11);color:var(--accent)}
 button.primary:disabled,button.primary:disabled:hover{color:#8a8a88;background:#fff;box-shadow:none;border:1px solid var(--g2)}
 /* the menu's rows */
-#c-menu button{display:flex;justify-content:space-between;width:100%;min-height:52px;padding:0;border:0;border-bottom:1px solid var(--g3);border-radius:0;text-align:left;font-size:15px;white-space:normal;align-items:center}
+#c-menu button{display:flex;justify-content:space-between;width:100%;min-height:52px;padding:0;border:0;border-bottom:1px solid var(--g3);border-radius:0;text-align:left;font-size:16px;white-space:normal;align-items:center}
 :where(.mouse) #c-menu button:hover{background:none;color:var(--accent)}
 #c-menu button:disabled,#c-menu button:disabled:hover{color:var(--g1);border-color:var(--g3)}
 .host{position:absolute;inset:0;background:#fff;overflow:hidden}
@@ -178,29 +183,29 @@ button.primary:disabled,button.primary:disabled:hover{color:#8a8a88;background:#
 #plan-host .thin>polygon{stroke:#d6d6da;stroke-dasharray:4 4}
 #plan-svg,#axo-svg{stroke-width:.8}#plan-svg :not([stroke-width]),#axo-svg :not([stroke-width]){vector-effect:non-scaling-stroke} /* the site map's hairline; build.py takes the 1.0 widths off the drawings */
 #axo-host #a-water,#axo-host .people,#axo-host .trees,#axo-host .visitor-boat{display:none}
-.tiles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border:1px solid var(--edge2);margin-top:10px}
+.tiles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border:1px solid var(--g2);border-radius:9px;margin-top:10px}
 .tiles>div{padding:8px 10px;border-left:1px solid var(--edge2)}
 .tiles>div:first-child{border-left:0}
 .tiles b{display:block;font-size:28px;font-weight:600;font-variant-numeric:tabular-nums;line-height:1.1}
-.tiles b small{font-size:15px;font-weight:400}
-.tiles span{font-size:14px;color:var(--note)}
+.tiles b small{font-size:16px;font-weight:400}
+.tiles span{font-size:13px;color:var(--note)}
 .mix{position:relative;height:16px;border:1px solid var(--ink);display:flex;margin:14px 0 4px}
 .mix i{display:block;height:100%}
 .mix i+i{border-left:1px solid #fff}
 .mix .tgt{position:absolute;top:-6px;bottom:-6px;width:0;border-left:2px solid var(--ink)}
-.mixkey{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:14px;margin-top:8px}
+.mixkey{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:13px;margin-top:8px}
 .mixkey>span{display:inline-flex;align-items:center;gap:6px}
 /* direct editing on the top view (14 Dec): the banner sits bottom left of the map;
    the remove zone shows at the top of the map during a drag; the ghost follows the pointer */
-#maptools{position:absolute;left:clamp(12px,3.7vw,64px);bottom:12px;z-index:4;display:flex;flex-direction:column;align-items:flex-start;gap:8px;max-width:calc(100% - 124px - 44px);pointer-events:none}
+#maptools{position:absolute;left:var(--gut);bottom:14px;z-index:4;display:flex;flex-direction:column;align-items:flex-start;gap:8px;max-width:calc(100% - 124px - 44px);pointer-events:none}
 #maptools>*{pointer-events:auto}
-#banner{max-width:520px;background:#fff;border:1px solid var(--edge2);border-radius:6px;padding:8px 12px;font-size:14px;display:none}
+#banner{max-width:520px;background:#fff;border:1px solid var(--g2);border-radius:9px;padding:8px 12px;font-size:16px;display:none}
 .passive #mapwrap{touch-action:manipulation}.passive #side{overscroll-behavior:auto}
-#dropzone{position:absolute;left:50%;top:12px;transform:translateX(-50%);z-index:4;background:#fff;border:1.5px dashed var(--ink);border-radius:999px;padding:10px 20px;font-size:14px;display:none;white-space:nowrap;transition:opacity 140ms ease,background-color 120ms ease,color 120ms ease}
+#dropzone{position:absolute;left:50%;top:12px;transform:translateX(-50%);z-index:4;background:#fff;border:1.5px dashed var(--ink);border-radius:999px;padding:10px 20px;font-size:16px;display:none;white-space:nowrap;transition:opacity 140ms ease,background-color 120ms ease,color 120ms ease}
 #dropzone.on{display:block}
 #dropzone.hot{background:var(--ink);color:#fff;border-style:solid}
 @media (max-width:899px){#dropzone{top:72px}}
-:is(#ghost,.gfly){position:fixed;left:0;top:0;z-index:40;pointer-events:none;display:none;align-items:center;gap:6px;background:#fff;border:1px solid var(--edge2);border-radius:999px;padding:3px 12px 3px 3px;font-size:14px;white-space:nowrap;max-width:320px;overflow:hidden;text-overflow:ellipsis;transform-origin:0 0;transition:scale 160ms var(--out),opacity 120ms ease}
+:is(#ghost,.gfly){position:fixed;left:0;top:0;z-index:40;pointer-events:none;display:none;align-items:center;gap:6px;background:#fff;border:1px solid var(--edge2);border-radius:999px;padding:3px 12px 3px 3px;font-size:16px;white-space:nowrap;max-width:320px;overflow:hidden;text-overflow:ellipsis;transform-origin:0 0;transition:scale 160ms var(--out),opacity 120ms ease}
 :is(#ghost,.gfly).on{display:inline-flex}
 :is(#ghost,.gfly).bad{border-style:dashed;color:var(--note)}
 :is(#ghost,.gfly) .sw{margin:3px 0 3px 6px}
@@ -214,15 +219,15 @@ body.dragging.nodrop,body.dragging.nodrop *{cursor:no-drop !important}
 #p-overlay .cell.add:hover>text{fill:#111}
 #p-overlay .fl:hover>rect:not(.fr){stroke:#111}
 /* the legend: the visitor map's (its #strip, .li, .sw, .ct, #drop). A pick keeps that type in colour and opens its list */
-#leg{position:relative;max-width:100%;background:#fff;border:1px solid var(--edge);border-radius:18px;padding:3px 14px}
-.legend{display:flex;flex-wrap:wrap;align-items:center;gap:0 12px}
-.li{flex:none;display:flex;align-items:center;gap:6px;height:28px;min-height:28px;padding:0;border:0;border-radius:0;background:none;font-size:13px;white-space:nowrap;text-align:left;transition:color 160ms ease}
+#leg{position:relative;max-width:100%;background:#fff;border-radius:9px;padding:2px 10px;margin-left:-10px}   /* no box (as the Vendors map); white behind it only so lines do not run through the words */
+.legend{display:flex;flex-wrap:wrap;align-items:center;gap:0 16px}
+.li{flex:none;display:flex;align-items:center;gap:7px;height:28px;min-height:28px;padding:0;border:0;border-radius:0;background:none;font-size:13px;white-space:nowrap;text-align:left;transition:color 160ms ease}
 :where(.mouse) button.li:hover{background:none;color:var(--accent)}
-.li .sq9{flex:none;width:9px;height:9px;background:var(--c)}.li .sq9.ol{background:#fff;border:1px solid var(--c)}.li .sq9.da{background:#fff;border:1px dashed var(--ink)}
+.li .sq9{flex:none;width:10px;height:10px;border-radius:3px;background:var(--c)}.li .sq9.ol{background:#fff;border:1px solid var(--c)}.li .sq9.da{background:#fff;border:1px dashed var(--ink)}
 .li .ct{color:var(--note);font-variant-numeric:tabular-nums}
 .li .chev{width:8px;height:8px;transition:transform var(--m-pop) var(--ease)}.li.open .chev{transform:rotate(180deg)}
 .li.open{font-weight:600}.li.dimc{color:var(--note)}.li.dimc .sq9:not(.ol):not(.da){background:var(--g2)}
-#drop{position:absolute;left:-1px;bottom:calc(100% + 6px);width:min(520px,calc(100vw - var(--tw) - 24px));border-radius:0;padding:10px 16px 6px;max-height:min(44vh,340px);overflow:auto;transform:scale(.97);transform-origin:40px 100%}
+#drop{position:absolute;left:0;bottom:calc(100% + 6px);width:min(520px,calc(100vw - var(--tw) - 24px));border-radius:9px;padding:10px 16px 6px;max-height:min(44vh,340px);overflow:auto;transform:scale(.97);transform-origin:40px 100%}
 #drop h3{font-size:13px;margin:6px 0 0}#drop .rows{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));column-gap:24px;margin-bottom:6px}
 #drop .li{height:36px}
 /* subway style bubbles, as on the visitor map and H-14: filled circle in the group colour, white numeral */
@@ -242,21 +247,21 @@ body.dragging.nodrop,body.dragging.nodrop *{cursor:no-drop !important}
 /* reduced motion: fades stay, nothing travels */
 @media (prefers-reduced-motion:reduce){:root{--dur:1ms;--m-press:1 !important}
   .pane,#btn-flip,.go,.disc::details-content{transition-duration:1ms !important}.pop,.modal .box,#toast{transform:none !important}#toast{transform:translate3d(-50%,0,0) !important}}
-#side h3{font-size:14px;font-weight:600;margin:16px 0 4px}
+#side h3{font-size:16px;font-weight:600;margin:16px 0 4px}
 .vhead{display:flex;gap:10px;align-items:flex-start}
-.vhead h2{font-size:18px;line-height:1.25;margin-top:4px}
+.vhead h2{font-size:20px;line-height:1.25;margin-top:4px}
 #c-slot>.vhead{padding-right:36px}#c-slot>.vhead h2{font-size:24px;line-height:1.08;letter-spacing:-.015em}
-.meta{color:var(--note);font-size:14px;margin:2px 0 0}
+.meta{color:var(--note);font-size:13px;margin:2px 0 0}
 .empty{display:flex;gap:12px;align-items:flex-start}
 .empty h2{margin-top:6px}
 .card:empty{display:none}
 .card>.disc{margin:0}
-.muted{color:var(--note);font-size:14px}
+.muted{color:var(--note);font-size:13px}
 .row{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:8px}
 .row>*{flex:1 1 auto}
 .row button{flex:0 0 auto}
 .grid2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0 10px}
-.stat{display:flex;justify-content:space-between;gap:10px;font-size:14px;padding:3px 0;border-bottom:1px solid var(--g3)}
+.stat{display:flex;justify-content:space-between;gap:10px;font-size:16px;padding:3px 0;border-bottom:1px solid var(--g3)}
 .stat b{font-weight:600;font-variant-numeric:tabular-nums;white-space:nowrap}
 .hb{height:12px;border:1px solid var(--ink);display:flex;margin:4px 0 2px}
 .hb i{display:block;height:100%}
@@ -273,13 +278,13 @@ body.dragging.nodrop,body.dragging.nodrop *{cursor:no-drop !important}
 .undo{margin-left:6px}
 .checks h3{margin-top:10px}
 .list{margin:6px 0 0;padding:0;list-style:none}
-.list li{padding:7px 0;border-bottom:1px solid var(--g3);font-size:14px}
+.list li{padding:7px 0;border-bottom:1px solid var(--g3);font-size:16px}
 .list li .row{margin-top:4px}
-.warn{display:flex;gap:8px;align-items:flex-start;font-size:14px;padding:4px 0}
+.warn{display:flex;gap:8px;align-items:flex-start;font-size:16px;padding:4px 0}
 .tri{flex:none;width:0;height:0;border-left:9px solid transparent;border-right:9px solid transparent;border-bottom:16px solid var(--ink);position:relative;margin-top:2px}
 .tri::after{content:"!";position:absolute;left:-9px;width:18px;text-align:center;line-height:1;top:4px;color:#fff;font-size:11px;font-weight:600}
-.tag{display:inline-block;border:1px solid var(--edge2);padding:0 8px;font-size:14px;border-radius:999px;white-space:nowrap}
-#toast{position:fixed;left:50%;bottom:12px;transform:translate3d(-50%,8px,0);opacity:0;visibility:hidden;background:#fff;border:1px solid var(--g2);border-radius:6px;padding:10px 14px;max-width:min(560px,92vw);font-size:14px;z-index:20;
+.tag{display:inline-block;border:1px solid var(--edge2);padding:0 8px;font-size:13px;border-radius:999px;white-space:nowrap}
+#toast{position:fixed;left:50%;bottom:12px;transform:translate3d(-50%,8px,0);opacity:0;visibility:hidden;background:#fff;border:1px solid var(--g2);border-radius:9px;padding:10px 14px;max-width:min(560px,92vw);font-size:16px;z-index:20;
   transition:transform var(--m-pop) var(--out),opacity var(--m-pop) ease,visibility 0s linear var(--m-pop)}
 #toast{pointer-events:none}#toast button{pointer-events:auto}   /* only its Undo takes presses: what is under the rest still works */
 #toast.show{transform:translate3d(-50%,0,0);opacity:1;visibility:visible;transition-delay:0s}
@@ -287,10 +292,10 @@ body.dragging.nodrop,body.dragging.nodrop *{cursor:no-drop !important}
 .modal{position:fixed;inset:0;background:rgba(255,255,255,0.6);display:grid;z-index:30;place-items:center;padding:16px;opacity:0;visibility:hidden;pointer-events:none;transition:opacity 150ms ease,visibility 0s linear 150ms}
 .modal.open{opacity:1;visibility:visible;pointer-events:auto;transition-duration:200ms,0s;transition-delay:0s}
 .modal .box{transform:scale(.97);transition:transform 220ms var(--out)}.modal.open .box{transform:none}
-.modal .box{background:#fff;border:1px solid var(--g2);border-radius:6px;padding:18px;width:min(520px,100%);max-height:90vh;overflow:auto}
+.modal .box{background:#fff;border:1px solid var(--g2);border-radius:9px;padding:18px;width:min(520px,100%);max-height:90vh;overflow:auto}
 .modal textarea{width:100%;height:50vh;font:14px/1.4 var(--font);border:1px solid var(--edge2);border-radius:6px;padding:8px;white-space:pre}
-.note{font-size:14px;color:var(--note);margin:0;padding-top:8px;border-top:1px solid var(--g3)}
-.chk{display:inline-flex;align-items:center;gap:6px;margin:0;font-size:14px;color:var(--ink);cursor:pointer}
+.note{font-size:13px;color:var(--note);margin:0;padding-top:8px;border-top:1px solid var(--g3)}
+.chk{display:inline-flex;align-items:center;gap:6px;margin:0;font-size:16px;color:var(--ink);cursor:pointer}
 .chk input{width:18px;height:18px;margin:0;accent-color:#111}
 .chk input:disabled+span{color:#666664}
 #p-overlay .fl text,#p-overlay .cell text{pointer-events:none}
@@ -300,7 +305,7 @@ body.dragging.nodrop,body.dragging.nodrop *{cursor:no-drop !important}
 #tune h3{font-size:13px;margin:12px 0 2px}
 #tune label{display:grid;grid-template-columns:92px 1fr 54px;align-items:center;gap:10px;margin:0;min-height:26px;font-size:13px}
 #tune output{text-align:right;font-variant-numeric:tabular-nums;color:var(--note)}
-#tune input[type=range]{width:100%;margin:0;accent-color:var(--food);cursor:pointer}
+#tune input[type=range]{width:100%;margin:0;accent-color:var(--accent);cursor:pointer}
 #tune .row{margin-top:14px;gap:6px}#tune .row button{font-size:13px;padding:0 12px;min-height:34px}
 @media (max-width:699px){#tune label{grid-template-columns:78px 1fr 48px;gap:6px}#tune{left:12px;right:calc(var(--tw) + 12px);width:auto;top:72px;max-height:46%}main.docked #tune{display:none}}
 /* tablet: the header wraps, the key takes the footer's first line, the panel is a little narrower */
@@ -1490,8 +1495,8 @@ function gapIssues(P) {
    At either end the wheel goes back to the page. Picking something moves the view only when it is out of sight or covered (showSel). */
 /* tuning: every number the motion runs on. [key, group, label, min, max, step, unit, default]; the sliders are drawn from this */
 const TUNE = [
-  ['lift','Tabs','Lift',0,30,1,'px',10], ['grow','Tabs','Grow',0,30,1,'%',8], ['tab','Tabs','Speed',80,700,10,'ms',240], ['bounce','Tabs','Bounce',0,60,1,'%',20], ['gap','Tabs','Spacing',0,20,1,'px',0],
-  ['glide','Map','Glide',150,1500,10,'ms',500], ['toss','Map','Throw',0,200,5,'%',80], ['stretch','Map','Edge stretch',0,150,5,'%',60], ['fade','Map','View fade',0,800,10,'ms',200],
+  ['lift','Tabs','Lift',0,30,1,'px',10], ['grow','Tabs','Grow',0,30,1,'%',8], ['tab','Tabs','Speed',80,700,10,'ms',240], ['bounce','Tabs','Bounce',0,60,1,'%',0], ['gap','Tabs','Spacing',0,20,1,'px',0],
+  ['glide','Map','Glide',150,1500,10,'ms',500], ['toss','Map','Throw',0,200,5,'%',80], ['stretch','Map','Edge stretch',0,150,5,'%',0], ['fade','Map','View fade',0,800,10,'ms',200],
   ['pane','Windows','Side window',80,900,10,'ms',320], ['pop','Windows','Pop-ups',60,700,10,'ms',180], ['press','Buttons','Press in',0,15,1,'%',3]];
 const MO = Object.fromEntries(TUNE.map(q => [q[0], q[7]])); let slow = 1;
 { const s = lsGet('eqm-motion', null); if (s) for (const q of TUNE) if (typeof s[q[0]] === 'number') MO[q[0]] = Math.min(q[4], Math.max(q[3], s[q[0]])); }
@@ -2683,9 +2688,9 @@ function wireBookingForm(sid, keep) {
   if (keep) { for (const k of ['bk-when','bk-sub']) if (keep[k] != null && [...$('#' + k).options].some(x => x.value === keep[k])) $('#' + k).value = keep[k]; upd(); }
 }
 function vendorDetails(v) { // the same hours and details as the visitor map's vendor card (samples for the concept)
-  return `<p style="margin:8px 0 0;font-size:14px">${esc(v.about)}</p>
+  return `<p style="margin:8px 0 0;font-size:16px">${esc(v.about)}</p>
     <h3 style="margin-top:12px">Hours in peak season</h3>${v.hours.map(r => `<div class="stat"><span>${esc(r[0])}</span><b>${esc(r[1])}</b></div>`).join('')}
-    <h3 style="margin-top:12px">Good to know</h3><p style="margin:4px 0 0;font-size:14px">${esc(v.know)}</p>
+    <h3 style="margin-top:12px">Good to know</h3><p style="margin:4px 0 0;font-size:13px">${esc(v.know)}</p>
     <p class="muted" style="margin:6px 0 0">Hours and details are samples for the concept.</p>`;
 }
 function renderSlot() {
@@ -2733,7 +2738,7 @@ function renderSlot() {
     if (st.a) h += `<div class="row"><button id="mv-go" type="button" title="Or drag it on the map">Move to another slot</button><button id="cl-go" type="button">Take off the plan</button></div>`;
   }
   if (st.cat === 'part') more += `<p class="muted" style="margin:8px 0 0">Booked in ${esc(P.label)}: ${st.taken.map(w => 'week ' + (w.i + 1)).join(', ')}. The other weeks are free.</p>`;
-  if (st.cat === 'vendor' && VEND[st.a.id].about) { const v = VEND[st.a.id]; more += `<p style="margin:8px 0 0;font-size:14px">${esc(v.about)}</p><p class="muted" style="margin:6px 0 0">${esc(v.know)} (Sample details.)</p>`; }
+  if (st.cat === 'vendor' && VEND[st.a.id].about) { const v = VEND[st.a.id]; more += `<p style="margin:8px 0 0;font-size:16px">${esc(v.about)}</p><p class="muted" style="margin:6px 0 0">${esc(v.know)} (Sample details.)</p>`; }
   more += stripHtml(sl.id);
   const done = st.bks.filter(b => b.status !== 'pending');
   if (done.length) more += `<h3>Bookings here</h3><ul class="list">${done.map(b => bookingLine(b, bookActions(b))).join('')}</ul>`;
@@ -3139,7 +3144,7 @@ function renderWhen() {
   if (ch.length) h += `<p class="meta" style="margin:4px 0 0">Changes this month: ${ch.map(c => `<button class="link" type="button" data-goday="${c.d}" style="padding:0 2px;min-height:0">${esc(c.text)}</button>`).join(', ')}</p>`;
   h += evl.length ? `<ul class="list" style="margin-top:12px">${evl.map(e => `<li><i style="display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:10px;background:${evCol(e)}"></i><button class="link" type="button" data-evedit="${esc(e.id)}" style="padding:0;min-height:0;text-align:left">${esc(e.name)}</button>, ${fmtR(e.sd, e.ed)}${e.kind === 'festival' ? ', festival weekend' : ''}</li>`).join('')}</ul>` : '<p class="muted" style="margin:6px 0 0">No market events in this period.</p>';
   h += '<div class="row"><button type="button" id="when-ev">Add an event</button></div>';
-  el.innerHTML = `<h3 style="margin:0 0 4px;font-size:15px">${esc(dateText(P))}</h3>` + h;
+  el.innerHTML = `<h3 style="margin:0 0 4px;font-size:16px">${esc(dateText(P))}</h3>` + h;
   el.querySelectorAll('[data-evedit]').forEach(b => b.onclick = () => { const x = EVENTS.find(q => q.id === b.getAttribute('data-evedit')); if (x) eventDialog(x); });
   el.querySelectorAll('[data-goday]').forEach(b => b.onclick = () => { const d = +b.getAttribute('data-goday'); ui.wi = WEEKS.findIndex(w => w.s <= d && w.e >= d); ui.tl = 'week'; lsSet('eqm-tl2', 'week'); renderAll(); });
   $('#when-ev').onclick = () => eventDialog(null);
