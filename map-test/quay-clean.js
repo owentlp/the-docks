@@ -163,13 +163,13 @@ function mount({ stage, svg, read }, value) {
     { foot: [[102, -63], [132, -63], [132, -59.4], [102, -59.4]], top: 5, base: [[[102, -63], [132, -63], [132, -59.4], [102, -59.4]], 1.6], pieces: [
       (g) => block(g, 102, -63, 132, -59.4, 1.6, 0, 5).sil.classList.add("red")
     ] },
-    { foot: [[-26, -58.6], [4, -58.6], [4, -55], [-26, -55]], top: 5, base: [[[-26, -58.6], [4, -58.6], [4, -55], [-26, -55]], 1.6], pieces: [
-      (g) => block(g, -26, -58.6, 4, -55, 1.6, 0, 5).sil.classList.add("red")
+    { foot: [[-42, -58.6], [-12, -58.6], [-12, -55], [-42, -55]], top: 5, base: [[[-42, -58.6], [-12, -58.6], [-12, -55], [-42, -55]], 1.6], pieces: [
+      (g) => block(g, -42, -58.6, -12, -55, 1.6, 0, 5).sil.classList.add("red")
     ] },
     /* the bike lock-up: at the corner of Sugar Beach and Queens Quay, between the head of the slip and the road */
-    { foot: [[-12, -47], [5, -47], [5, -39], [-12, -39]], top: 6, base: [[[-12, -47], [5, -47], [5, -39], [-12, -39]], 3], pieces: [
-      (g) => block(g, -12, -47, 5, -39, 3, 0, 4),
-      (g) => block(g, -9, -45, 2, -41, 2, 4, 6).sil.classList.add("green")
+    { foot: [[-3, -47], [14, -47], [14, -39], [-3, -39]], top: 6, base: [[[-3, -47], [14, -47], [14, -39], [-3, -39]], 3], pieces: [
+      (g) => block(g, -3, -47, 14, -39, 3, 0, 4),
+      (g) => block(g, 0, -45, 11, -41, 2, 4, 6).sil.classList.add("green")
     ] },
     /* the water taxi: a soft green hull and a white cabin toward the stern */
     { foot: BOAT, top: 5, base: [BOAT, 4], pieces: [
