@@ -42,7 +42,7 @@
       stage.toggleAttribute('data-over', v !== 'rest');
       if (v !== 'rest' && v !== heard && focused < 0 && !held) {
         if (!names.includes(v)) names.push(v);
-        HoverSound.play('knock', [1, 1.12, .9, 1.06, .95, 1.18, .85][names.indexOf(v)]);
+        HoverSound.play('knock', [1, 1.12, .9, 1.06, .95, 1.18, .85, 1.08, .92, 1.15, .97][names.indexOf(v)]);
       }
       heard = v;
       if (focused < 0 && !held) AreaCluster.name(figure.names.indexOf(v));

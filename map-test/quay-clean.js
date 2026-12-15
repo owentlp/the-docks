@@ -4,9 +4,9 @@
    (bike path, streetcar tracks, two car lanes), the Jarvis Slip inlet beside Sugar Beach, a bike
    lock-up at the corner of Sugar Beach and Queens Quay, and the water taxi with its stops.
    World units: x runs west to east along the quay, y is north (negative) to south (positive, the lake). */
-const { Cam, disposer, facing, fillet, fit, hull, mk, open, place, pointer, poly, prism, proj, put, register, rings, solid, tdone, tset, tval, tween } = HL;
+const { Cam, disposer, facing, fillet, fit, hull, mk, open, place, pointer, poly, prism, proj, put, register, rings, rrect, solid, tdone, tset, tval, tween } = HL;
 
-const NAMES = ["sugar beach", "george brown", "sherbourne", "market", "parliament slip", "arts centre", "biidaasige", "waterfront path"];
+const NAMES = ["sugar beach", "george brown", "sherbourne", "market", "parliament slip", "arts centre", "biidaasige", "streetcar", "bike lock-up", "water taxi", "waterfront path"];
 const DUR = 950, STEP = 55;
 
 function mount({ stage, svg, read }, value) {
@@ -98,19 +98,22 @@ function mount({ stage, svg, read }, value) {
   /* water taxi stops: a blue dot on the line */
   STOPS.forEach(([x, y]) => scene.push({ box: [x - 2, x + 2, y - 2, y + 2],
     draw: (g) => place(mk("ellipse", { class: "sil t-blue", rx: 2.2, ry: 2 }, g), P(x, y, 0.4)) }));
-  /* a water taxi on its way west, between the Arts Centre and the market */
-  const [bx, by] = WAY.reduce((a, b) => (Math.abs(b[0] - 214) < Math.abs(a[0] - 214) ? b : a));
-  scene.push({ box: [bx - 8, bx + 8, by - 2, by + 2], draw: (g) => {
-    slab(g, [[bx - 8, by - 2], [bx + 4, by - 2], [bx + 8, by], [bx + 4, by + 2], [bx - 8, by + 2]], 1.2, 1.4).classList.add("t-blue");
-    block(g, bx - 5, by - 1.2, bx + 1, by + 1.2, 1, 1.4, 3.6);
-  } });
-  /* a streetcar, westbound, in the open stretch behind Sherbourne Common */
-  scene.push({ box: [102, 132, -60.8, -57.2], draw: (g) => block(g, 102, -60.8, 132, -57.2, 1.6, 0, 5, "sil t-red") });
-  /* the bike lock-up: at the corner of Sugar Beach and Queens Quay, between the head of the slip and the road */
-  scene.push({ box: [6, 23, -47, -39], draw: (g) => {
-    block(g, 6, -47, 23, -39, 3, 0, 4);
-    block(g, 9, -45, 20, -41, 2, 4, 6).sil.classList.add("t-green");
-  } });
+  /* a rounded solid turned to an angle: for the water taxi, which follows its line */
+  const turned = (cx, cy, L, W, r, th) => {
+    const c = Math.cos(th), n = Math.sin(th);
+    return rrect(-L / 2, -W / 2, L / 2, W / 2, r, 6).map((q) => ({ u: cx + q.u * c - q.v * n, v: cy + q.u * n + q.v * c, nu: q.nu * c - q.nv * n, nv: q.nu * n + q.nv * c }));
+  };
+  const boatSolid = (g, cx, cy, L, W, r, th, z0, z1, cls) => {
+    const ring = turned(cx, cy, L, W, r, th), inner = turned(cx, cy, L - 2.4, W - 2.4, Math.max(0.3, r - 1.2), th), sd = solid(g);
+    put(sd, prism(P, front, ring, inner, z0, z1));
+    if (cls) sd.sil.classList.add(cls);
+    return sd;
+  };
+  /* the boat sits on the line between the Arts Centre and the market, pointing the way it travels */
+  const BK = WAY.reduce((best, q, k) => (Math.abs(q[0] - 214) < Math.abs(WAY[best][0] - 214) ? k : best), 1);
+  const [BX, BY] = WAY[BK], BTH = Math.atan2(WAY[BK + 1][1] - WAY[BK - 1][1], WAY[BK + 1][0] - WAY[BK - 1][0]);
+  const along = (d, w = 0) => [BX + d * Math.cos(BTH) - w * Math.sin(BTH), BY + d * Math.sin(BTH) + w * Math.cos(BTH)];
+  const BOAT = [along(-10, -4), along(10, -4), along(10, 4), along(-10, 4)];
 
   /* the seven places: top is the height used for pointing, pieces are lifted one after another */
   const places = [
@@ -154,6 +157,20 @@ function mount({ stage, svg, read }, value) {
       (g) => { line(g, [[322, 34], [338, 30], [350, 40], [360, 58], [362, 76]], 3, "nf"); line(g, [[326, 37], [337, 34], [346, 43], [356, 60], [357, 75]], 3); },
       (g) => [[338, 24, 4], [350, 25, 3], [330, 45, 3.6], [341, 56, 4.4]].forEach(([x, y, r]) => tree(g, x, y, r, 3, "sil green")),
       (g) => [[366, 44, 5], [369, 58, 3.8], [352, 70, 4.6]].forEach(([x, y, r]) => tree(g, x, y, r, 3, "sil green"))
+    ] },
+    /* the streetcar, westbound on Queens Quay, in the open stretch behind Sherbourne Common */
+    { foot: [[102, -60.8], [132, -60.8], [132, -57.2], [102, -57.2]], top: 5, base: [[[102, -60.8], [132, -60.8], [132, -57.2], [102, -57.2]], 1.6], pieces: [
+      (g) => block(g, 102, -60.8, 132, -57.2, 1.6, 0, 5).sil.classList.add("red")
+    ] },
+    /* the bike lock-up: at the corner of Sugar Beach and Queens Quay, between the head of the slip and the road */
+    { foot: [[6, -47], [23, -47], [23, -39], [6, -39]], top: 6, base: [[[6, -47], [23, -47], [23, -39], [6, -39]], 3], pieces: [
+      (g) => block(g, 6, -47, 23, -39, 3, 0, 4),
+      (g) => block(g, 9, -45, 20, -41, 2, 4, 6).sil.classList.add("green")
+    ] },
+    /* the water taxi: a soft green hull and a white cabin toward the stern */
+    { foot: BOAT, top: 5, base: [BOAT, 4], pieces: [
+      (g) => boatSolid(g, BX, BY, 20, 8, 4, BTH, 0, 2, "green"),
+      (g) => { const [cx, cy] = along(-2.5); boatSolid(g, cx, cy, 9, 5, 2.5, BTH, 2, 4.6); }
     ] },
     /* the waterfront path, Sugar Beach to Parliament Slip; it stays where it is when brought forward */
     { foot: [[2, -1.5], [239, -1.5], [239, 5], [2, 5]], top: 2, pieces: [

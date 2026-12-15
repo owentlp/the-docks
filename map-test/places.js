@@ -134,6 +134,43 @@
         { src: 'biidaasige-park-2', alt: 'People walking a park path at sunset, the skyline behind', credit: C('Dillan Payne', 'CC BY-SA 4.0') },
         { src: 'biidaasige-park-3', alt: 'Stepping stones along a quiet channel', credit: C('Dillan Payne', 'CC BY-SA 4.0') }] },
 
+    /* TEST PAGE ONLY: the transit pieces (map-test/quay-clean.js). Photos to come. */
+    { id: 'streetcar', tab: 9, name: 'Streetcar', kind: 'Transit', walk: 'Stops along Queens Quay',
+      line: 'Streetcars along Queens Quay, in their own lanes.',
+      headline: 'Ride along the waterfront', lede: 'Streetcars on Queens Quay East, linking the market to Union Station and the Port Lands.',
+      intro: 'Queens Quay East is planned to get streetcars in their own lanes, linking Union Station to the East Bayfront ' +
+             'and the Port Lands. The map shows the line as it could run, just up from the market.',
+      facts: [['Why it matters', 'People can reach the market without a car, and the east end joins up with the rest of the city.'],
+              ['Getting on', 'Stops along Queens Quay, a short walk up from the gangways.'],
+              ['Keep in mind', 'Planned, not built yet. Check TTC routes before you travel.']],
+      photos: [
+        { src: 'streetcar-1', alt: 'A streetcar on Queens Quay', soon: 'Photo to come' },
+        { src: 'streetcar-2', alt: 'A streetcar stop beside the bike path', soon: 'Photo to come' }] },
+
+    { id: 'bike-lock-up', tab: 10, name: 'Bike Lock-up', kind: 'Bike parking', walk: 'About 6 min walk west',
+      line: 'Bike parking where Sugar Beach meets Queens Quay.',
+      headline: 'Ride in, lock up, wander', lede: 'A covered bike station off the Martin Goodman Trail, at the corner of Sugar Beach.',
+      intro: 'Riders on the Martin Goodman Trail can leave their bikes here and carry on by foot: down to Sugar Beach, ' +
+             'then east along the promenade to the market.',
+      facts: [['Good for', 'Cyclists on the trail who want to stay a while.'],
+              ['Look for', 'The green roof at the corner of Sugar Beach and Queens Quay.'],
+              ['Getting there', 'Off the bike path on Queens Quay, at the head of Jarvis Slip.']],
+      photos: [
+        { src: 'bike-lock-up-1', alt: 'Bikes locked under the green roof', soon: 'Photo to come' },
+        { src: 'bike-lock-up-2', alt: 'The bike path on Queens Quay beside Sugar Beach', soon: 'Photo to come' }] },
+
+    { id: 'water-taxi', tab: 11, name: 'Water Taxi', kind: 'Boat service', walk: 'Stops at the market',
+      line: 'Boats between the market, the Arts Centre and Biidaasige Park.',
+      headline: 'Arrive by water', lede: 'A water taxi that stops at the middle of the market, the Arts Centre and Biidaasige Park.',
+      intro: 'Our proposed water taxi links the east waterfront by boat. It docks beside the market\u2019s middle raft, ' +
+             'so you step off the boat and straight into the stalls, then it carries on west along the harbour.',
+      facts: [['Stops', 'The market (middle raft), the Arts Centre and Biidaasige Park, then west along the harbour.'],
+              ['Good for', 'Reaching the parks at the east end without the long walk.'],
+              ['Keep in mind', 'An idea for the future: drawn here, not running yet.']],
+      photos: [
+        { src: 'water-taxi-1', alt: 'The water taxi pulling up to the market', soon: 'Photo to come' },
+        { src: 'water-taxi-2', alt: 'The water taxi stop at Biidaasige Park', soon: 'Photo to come' }] },
+
     { id: 'waterfront-path', tab: 5, name: 'Waterfront Path', kind: 'Promenade and bike trail', walk: 'Runs past the market', along: true,
       line: 'The promenade that ties every place on this map together.',
       headline: 'A slower way along the water', lede: 'Small, quiet seating off the path, for watching the lake or the people going by.',
