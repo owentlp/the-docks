@@ -11,9 +11,8 @@
   const CENTRE = [200, 167];     // middle of the visible band, in viewBox units
   const ROOM = [380, 156];       // the largest a focused place may be
   /* with its card open (cluster.js) a place rests in the room left of the card */
-  const STAY = 4;                // how far the waterfront path rises; it keeps its place and size
-  const ZOOM = 2.6;              // with the waterfront path open, the whole map comes this much closer, around the market
-  const ZOOMING = 750;           // ms to come in and to go back out
+  const LIFT = 2.4, LIFT_PHONE = 1.6;   // the waterfront path lifts this much bigger, too long for the page:
+  const LOWER = 14;              // its ends run off the page and under the card; it rests this far below the room's middle
   const ARRIVE = .7;             // how far along its route a place is when its card starts to unroll (as on the Vendors map)
 
   /* Routes from home (k = 0) to the middle (k = 1). `bow` is how far off the
@@ -75,7 +74,10 @@
     /* where a place comes to rest when forward: its middle and its size there */
     function rest(pl) {
       const b = pl.box;
-      if (pl.stay) return { x: b.x + b.width / 2, y: b.y + b.height / 2 - STAY, scale: 1 };
+      if (pl.stay) {
+        const r = AreaCluster.compact() ? { x: CENTRE[0], y: CENTRE[1] } : AreaCluster.room();
+        return { x: r.x, y: r.y + LOWER, scale: AreaCluster.compact() ? LIFT_PHONE : LIFT };
+      }
       if (AreaCluster.compact()) return { x: CENTRE[0], y: CENTRE[1], scale: Math.min(SIZE, ROOM[0] / b.width, ROOM[1] / b.height) };
       const r = AreaCluster.room();
       return { x: r.x, y: r.y, scale: Math.min(SIZE, r.w / b.width, r.h / b.height) };
@@ -108,33 +110,19 @@
       f.frame = requestAnimationFrame(step);
     }
 
-    /* the waterfront path brings the whole map closer, around the market, cropped to the
-       map band and to the room left of its card */
-    let zoomed = false, unclip = 0;
-    svg.style.transformOrigin = '0 0';
-    svg.style.transition = `transform ${ZOOMING}ms cubic-bezier(.65, 0, .35, 1)`;
-    function zoom(on) {
-      clearTimeout(unclip);
-      zoomed = on;
-      if (!on) {
-        svg.style.transform = '';
-        unclip = setTimeout(() => { stage.style.clipPath = ''; }, still.matches ? 0 : ZOOMING);
-        return;
-      }
-      const u = stage.clientWidth / 400, m = places[handle.keep].box;
-      const at = [m.x + m.width / 2, m.y + m.height * .3];
-      const r = AreaCluster.compact() ? { x: CENTRE[0], y: CENTRE[1], w: 0 } : AreaCluster.room();
-      svg.style.transform = `translate(${(r.x - ZOOM * at[0]) * u}px, ${(r.y - ZOOM * at[1]) * u}px) scale(${ZOOM})`;
-      const crop = stage.parentElement, top = -stage.offsetTop, bottom = stage.clientHeight - top - crop.clientHeight;
-      const right = r.w ? Math.max(stage.clientWidth - (r.x + r.w / .86 / 2) * u, 0) : 0;
-      stage.style.clipPath = `inset(${top}px ${right}px ${bottom}px 0)`;
+    /* the lifted waterfront path is cut off at the page's edge and at its card */
+    function crop(on) {
+      if (!on || AreaCluster.compact()) { stage.style.clipPath = ''; return; }
+      const u = stage.clientWidth / 400, r = AreaCluster.room(), page = -stage.getBoundingClientRect().left;
+      const right = (r.x + r.w / .86 / 2) * u, H = stage.clientHeight;
+      stage.style.clipPath = `polygon(${page}px -100vh, ${right}px -100vh, ${right}px ${H}px, ${page}px ${H}px)`;
     }
-    addEventListener('resize', () => { if (zoomed) zoom(true); });
+    addEventListener('resize', () => crop(focused === handle.along));
 
     function dim() {
       const along = focused === handle.along;
       const front = [places[focused]?.g];
-      if (along !== zoomed) zoom(along);
+      if (along) crop(true);
       [...svg.children].forEach(n => n.classList.toggle('dim', focused >= 0 && !front.includes(n)));
       /* the page heading and the hint step back with the rest of the map */
       document.querySelectorAll('.area-head, .area-map .hint').forEach(n => n.classList.toggle('dim', focused >= 0));
@@ -191,6 +179,7 @@
     function clear(pl) {
       cancelAnimationFrame(pl.flight.frame);
       pl.body.removeAttribute('transform');
+      if (pl.stay) crop(false);          // home again: nothing left to cut off
       pl.g.classList.remove('held', 'going');
       svg.insertBefore(pl.g, pl.home.nextSibling);
       pl.flight = null;
