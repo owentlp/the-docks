@@ -90,7 +90,7 @@ function mount({ stage, svg, read }, value) {
    [324, -44, 340, -16, 17], [346, -42, 368, -14, 12], [20, -88, 40, -76, 20], [70, -90, 92, -76, 28], [150, -90, 172, -76, 32], [296, -90, 314, -76, 26]]
     .forEach(([x0, y0, x1, y1, h]) => scene.push({ box: [x0, x1, y0, y1], draw: (g) => block(g, x0, y0, x1, y1, 5, 0, h, "lo") }));
   [330, 346, 362].forEach((x) =>
-    scene.push({ box: [x - 2, x + 2, -5.5, -1.5], draw: (g) => tree(g, x, -3.5, 2.1, 0, "sil t-green") }));
+    scene.push({ box: [x - 2, x + 2, -5.5, -1.5], draw: (g) => tree(g, x, -3.5, 2.1, 0, "sil") }));
 
   /* the Redpath sugar refinery, across the slip from Sugar Beach */
   scene.push({ box: [-54, -30, -40, -8], draw: (g) => { block(g, -54, -40, -30, -8, 5, 0, 16, "lo"); block(g, -50, -36, -38, -22, 4, 16, 30, "lo"); } });
@@ -116,9 +116,9 @@ function mount({ stage, svg, read }, value) {
   const places = [
     { foot: [[2, -2], [28, -46], [38, -44], [34, -2]], top: 8, pieces: [
       (g) => slab(g, [[2, -2], [28, -46], [38, -44], [34, -2]], 5, 2.5),
-      (g) => [[30, -38], [31, -29], [28, -21]].forEach(([x, y]) => tree(g, x, y, 3.6, 2.5, "sil green")),
+      (g) => [[30, -38], [31, -29], [28, -21]].forEach(([x, y]) => tree(g, x, y, 3.6, 2.5)),
       (g) => [[22, -26], [17, -17], [24, -13], [11, -8], [19, -7]].forEach(([x, y]) => { line(g, [[x, y], [x, y]], 2.5); path(g, "nf", open([P(x, y, 2.5), P(x, y, 7)])); block(g, x - 2.8, y - 2.8, x + 2.8, y + 2.8, 2.8, 7, 8).sil.classList.add("pink"); }),
-      (g) => [[30, -12], [27, -5]].forEach(([x, y]) => tree(g, x, y, 3.4, 2.5, "sil green"))
+      (g) => [[30, -12], [27, -5]].forEach(([x, y]) => tree(g, x, y, 3.4, 2.5))
     ] },
     { foot: [[58, -40], [94, -40], [94, -10], [58, -10]], top: 22, pieces: [
       (g) => block(g, 58, -40, 94, -12, 7, 0, 15),
@@ -146,7 +146,7 @@ function mount({ stage, svg, read }, value) {
     { foot: [[282, -42], [316, -42], [316, -10], [282, -10]], top: 30, pieces: [
       (g) => block(g, 282, -40, 318, -10, 5, 0, 13),
       (g) => { const s = block(g, 287, -38, 313, -14, 12, 13, 28); s.sil.classList.add("rest"); },
-      (g) => [[295, -30], [303, -24], [308, -31]].forEach(([x, y]) => tree(g, x, y, 2.4, 28, "sil green"))
+      (g) => [[295, -30], [303, -24], [308, -31]].forEach(([x, y]) => tree(g, x, y, 2.4, 28))
     ] },
     { foot: [[316, 26], [344, 16], [374, 28], [376, 66], [354, 80], [330, 58]], top: 8,
       base: [[[316, 30], [328, 20], [346, 18], [374, 28], [378, 62], [362, 80], [344, 76], [332, 58], [318, 46]], 9], pieces: [
@@ -178,7 +178,7 @@ function mount({ stage, svg, read }, value) {
       (g) => slab(g, [[2, -1.5], [239, -1.5], [239, 5], [2, 5]], 3, 2).classList.add("orange"),
       (g) => { for (let x = 8; x < 232; x += 9) line(g, [[x, 1.75], [x + 4.5, 1.75]], 2, "nf"); },
       /* its trees stand on the promenade's north edge and rise with it */
-      (g) => [50, 62, 100, 134, 148, 162, 176, 190, 204, 218, 232].forEach((x) => tree(g, x, -0.4, 2.1, 2, "sil green"))
+      (g) => [50, 62, 100, 134, 148, 162, 176, 190, 204, 218, 232].forEach((x) => tree(g, x, -0.4, 2.1, 2, "sil"))
     ] }
   ];
   const PATH = places.length - 1;
