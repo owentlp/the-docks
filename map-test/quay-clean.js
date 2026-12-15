@@ -145,7 +145,7 @@ function mount({ stage, svg, read }, value) {
     ] },
     { foot: [[282, -42], [316, -42], [316, -10], [282, -10]], top: 30, pieces: [
       (g) => block(g, 282, -40, 318, -10, 5, 0, 13),
-      (g) => { const s = block(g, 287, -38, 313, -14, 12, 13, 28); s.sil.classList.add("rest"); },
+      (g) => { const s = block(g, 287, -38, 313, -14, 12, 13, 28); s.sil.classList.add("rest", "pink"); },   // the Arts Centre drum takes pink
       (g) => [[295, -30], [303, -24], [308, -31]].forEach(([x, y]) => tree(g, x, y, 2.4, 28))
     ] },
     { foot: [[316, 26], [344, 16], [374, 28], [376, 66], [354, 80], [330, 58]], top: 8,
