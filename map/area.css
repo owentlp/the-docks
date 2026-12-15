@@ -14,7 +14,7 @@
 #stage > svg > g.dim { opacity: .16; }
 /* the waterfront path takes the full accent colour while it is open */
 #stage[data-trail] > svg g[data-place] .orange { fill: #ff562c; }
-#stage[data-trail] > svg g[data-place].going:not(.on) path.nf { stroke: #fff; }
+#stage[data-trail] > svg g[data-place].going:not(.on) path.nf:not(.lo) { stroke: #fff; }   /* the dashes, not the tree trunks */
 
 /* place buttons: the map itself takes the pointer, these take the keyboard */
 .area-spots { position: absolute; pointer-events: none; left: clamp(12px, 1.6vw, 28px); right: clamp(12px, 1.6vw, 28px); top: 12px; aspect-ratio: 400 / 166; }
@@ -41,6 +41,15 @@
 .area-page { position: relative; }
 .area-card { position: absolute; z-index: 5; }
 .area-card[hidden] { display: none; }
+/* white behind the column and out to the page's right edge, so no strip of map is left beside it
+   (--edge and --under are set by place() in cluster.js) */
+.area-card::before {
+  content: ""; position: absolute; z-index: -1; pointer-events: none;
+  top: 0; left: -40px; right: calc(var(--edge, 0px) * -1); bottom: calc(var(--under, 0px) * -1);
+  background: linear-gradient(to right, transparent, #fff 40px);
+  opacity: 0; transition: opacity 200ms ease;
+}
+.area-card.is-on::before { opacity: 1; transition-duration: 320ms; }
 
 /* the place's name and one line, on the left under the faded heading */
 .area-now {
@@ -69,8 +78,13 @@
 .ac-head h2 { font-size: 26px; line-height: 1.15; }
 .ac-kicker { display: none; font-size: 13px; line-height: 1.4; color: #666664; margin-bottom: 6px !important; }
 .ac-lede { font-size: 16px; line-height: 1.4; color: #666664; margin-top: 8px !important; }
-.ac-shut { flex: none; padding: 4px 0; border: 0; background: none; font: inherit; font-size: 13px; color: #000; cursor: pointer; }
-.ac-shut:hover { color: #ff562c; }
+/* the press area is 44 px; the negative margin keeps the word where it was */
+.ac-shut {
+  flex: none; min-width: 44px; height: 44px; margin: -10px 0 -10px -12px; padding: 0; border: 0; background: none; font: inherit; font-size: 13px;
+  text-align: right; color: #000; cursor: pointer; transform-origin: right center; transition: transform 160ms cubic-bezier(0.23, 1, 0.32, 1);
+}
+.ac-shut:active { transform: scale(.97); }
+@media (hover: hover) and (pointer: fine) { .ac-shut:hover { color: #ff562c; } }
 .ac-shut:focus-visible { outline: 1.5px solid #ff562c; outline-offset: 3px; }
 
 .ac-pair { display: grid; gap: 16px; }
@@ -105,6 +119,7 @@
   .area-spot[aria-expanded=true] { border-color: #000; }
   .area-map .hint { margin-top: 20px; }
   .area-card { position: relative; margin-top: 24px; }
+  .area-card::before { display: none; }
   .ac-paper { border-radius: 0; -webkit-mask-image: none; mask-image: none; }
   .ac-scroll { overflow: visible; padding: 0 0 8px; gap: 24px; }
   .area-now { display: none; }

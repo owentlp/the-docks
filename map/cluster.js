@@ -124,7 +124,12 @@
     wrap.style.width = Math.round(w) + 'px';
     wrap.style.left = Math.round(page.clientWidth - side() - w) + 'px';
     wrap.style.top = Math.round(top) + 'px';
-    paper.style.height = Math.max(360, Math.round(innerHeight - pt - top)) + 'px';
+    const foot = document.querySelector('footer'), end = Math.min(innerHeight, foot ? foot.getBoundingClientRect().top : innerHeight);
+    const tall = Math.max(360, Math.round(end - pt - top));           // stops at the footer if that is in view
+    paper.style.height = tall + 'px';
+    /* the white behind it runs to the page's right edge, and down past the map if the window is short */
+    wrap.style.setProperty('--edge', Math.round(side()) + 'px');
+    wrap.style.setProperty('--under', Math.max(0, Math.round(crop.getBoundingClientRect().bottom - pt - top - tall)) + 'px');
     edges();
   }
 
@@ -248,6 +253,7 @@
       wrap.hidden = false;
       paper.style.visibility = 'hidden';               // measured and placed first, then unrolled
       place();
+      wrap.classList.add('is-on');
       showNow(true);
       root.classList.add('has-open');
       spots.forEach((b, n) => b.setAttribute('aria-expanded', n === i));
@@ -261,6 +267,7 @@
       if (openAt < 0) return;
       openAt = -1;
       root.classList.remove('has-open');
+      wrap.classList.remove('is-on');
       showNow(false);
       spots.forEach(b => b.setAttribute('aria-expanded', 'false'));
       furl();
