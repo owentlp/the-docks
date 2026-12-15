@@ -1,0 +1,122 @@
+/* Left column placed as in the reference picture, with the ribbon month picker.
+   The tuning drawer's look comes from month-picker.css. */
+
+:root {
+  --md-ink: #000000;
+  --md-muted: #666664;
+  --md-faint: #d9d9d9;
+  --md-accent: #ff562c;
+}
+
+.md-section .events-month { display: none; } /* the heading names the month */
+.md-section .events-left { z-index: 40; display: block; padding: 0; min-width: 0; container-type: size; }
+
+.md-board {
+  --out: cubic-bezier(0.23, 1, 0.32, 1);
+  --drawer: cubic-bezier(0.32, 0.72, 0, 1);
+  --move: cubic-bezier(0.77, 0, 0.175, 1);
+  --edge: var(--side, 96px);
+  --type: min(var(--md-size), (100cqi - var(--edge) - 8px) / 10.1); /* room for "September" and its chevron */
+  --col: min(var(--md-col), (100cqi - var(--edge)) / 7);
+  position: relative;
+  height: 100%;
+}
+.md-board button { font: inherit; color: inherit; background: none; border: 0; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+.md-board button:not(:disabled) { cursor: pointer; }
+.md-board button[hidden] { display: none; }
+.md-board button:focus-visible { outline: 2px solid var(--md-accent); outline-offset: 3px; border-radius: 4px; }
+.md-board p { margin: 0; }
+
+/* ---------- heading and subtitle ---------- */
+.md-head { position: absolute; left: var(--edge); right: 0; top: var(--md-top); z-index: 5; }
+.md-heading { margin: 0; font-size: var(--type); font-weight: 400; line-height: 1.194; white-space: nowrap; }
+/* the subtitle shrinks with the heading, so it keeps the frame's line break and stays clear of the chevron */
+.md-sub { width: 15.75em; max-width: 100%; font-size: calc(var(--type) * var(--md-sub-ratio)); line-height: 1.25; }
+.md-anchor { position: relative; display: inline-block; }
+.md-board .md-month { position: relative; display: inline-block; vertical-align: top; line-height: 1.194; transition: color 160ms ease, transform 130ms var(--out); }
+.md-month::before { content: ""; position: absolute; inset: 0 calc(-0.14em - var(--md-caret) - 8px) 0 -8px; } /* keeps the hover steady across to the chevron */
+.md-month::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0.11em; height: max(2px, 0.047em); background: currentColor; }
+.md-board .md-month:active { transform: scale(var(--md-press)); }
+.md-word { display: inline-block; vertical-align: top; }
+.md-word--old { position: absolute; left: 0; top: 0; pointer-events: none; }
+
+/* chevron: hidden until the word is hovered or focused */
+.md-chev { position: absolute; left: calc(100% + 0.14em); top: calc(0.696em - var(--md-caret) * 0.35); translate: -5px 0; width: var(--md-caret); height: auto; aspect-ratio: 10 / 7; opacity: 0; pointer-events: none; transition: opacity 160ms var(--out), translate 220ms var(--out), rotate var(--md-open) var(--drawer); }
+.md-month:focus-visible .md-chev { opacity: 1; translate: 0 0 !important; }
+.md-open .md-chev { rotate: 180deg; }
+@media (hover: hover) and (pointer: fine) {
+  .md-board .md-month:hover { color: var(--md-accent); }
+  .md-month:hover .md-chev { opacity: 1; translate: 0 0 !important; }
+}
+
+/* ---------- ribbon: a row of months between the subtitle and the calendar ---------- */
+.md-ribbon { position: absolute; left: calc((var(--col) - var(--md-dot)) / 2 + var(--md-ribx) - var(--md-pad)); bottom: calc(100% + 32px); white-space: nowrap; line-height: 1.6; visibility: hidden;
+  transition: clip-path var(--md-close) var(--out), visibility 0s var(--md-close); }
+.md-section[data-entrance="wipe"] .md-ribbon { clip-path: inset(-20px 100% -12px -12px); }
+.md-section[data-entrance="drop"] .md-ribbon { clip-path: inset(-12px -12px 100% -12px); }
+.md-section.md-open .md-ribbon { visibility: visible; clip-path: inset(-20px -12px -12px -12px); transition: clip-path var(--md-open) var(--drawer); }
+.md-rib { display: flex; width: max-content; }
+.md-board .md-rib .md-item { padding: 0 var(--md-pad); line-height: inherit; }
+.md-rib:not(.md-rib--on) .md-item { color: color-mix(in srgb, var(--md-ink) var(--md-grey), #fff); }
+.md-rib--on { position: absolute; left: 0; top: 0; pointer-events: none; color: var(--md-ink); }
+.md-rib--on::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: var(--md-line); background: currentColor; }
+.md-open .md-rib--on { transition: clip-path var(--md-glide) var(--move); }
+
+/* months settle one after another on the way in, and leave together */
+.md-item { display: block; opacity: 0; filter: blur(var(--md-blur)); transition: opacity var(--md-close) ease, transform var(--md-close) var(--out), filter var(--md-close) ease, color 140ms ease; }
+.md-section[data-entrance="wipe"] .md-item { transform: translateX(calc(var(--md-slide) * -1)); }
+.md-section[data-entrance="drop"] .md-item { transform: translateY(calc(var(--md-slide) * -1)); }
+.md-rib--on::after { opacity: 0; transition: opacity var(--md-close) ease; }
+.md-open .md-rib--on::after { opacity: 1; transition: opacity var(--md-open) var(--out); }
+.md-section.md-open .md-item { opacity: 1; transform: none; filter: blur(0);
+  transition: opacity var(--md-open) var(--out), transform var(--md-open) var(--out), filter var(--md-open) var(--out), color 140ms ease;
+  transition-delay: calc(var(--n) * var(--md-stagger)), calc(var(--n) * var(--md-stagger)), calc(var(--n) * var(--md-stagger)), 0ms; }
+.md-section.md-open button.md-item:active { transform: scale(var(--md-press)); transition-delay: 0ms; transition-duration: 130ms; }
+@media (hover: hover) and (pointer: fine) {
+  .md-section .md-rib:not(.md-rib--on) button.md-item:hover { color: var(--md-ink); }
+}
+
+/* only the calendar steps back while the ribbon is out; the cards are left alone */
+.md-calendar { transition: opacity var(--md-close) ease; }
+.md-open .md-calendar { opacity: var(--md-dim); transition-duration: var(--md-open); }
+
+/* ---------- dot calendar ---------- */
+.md-calendar { position: absolute; left: calc(var(--edge) - (var(--col) - var(--md-dot)) / 2); width: calc(var(--col) * 7);
+  /* the picture's position, lifted if a short window or a six-week month would cut it off */
+  top: min(var(--md-cal), min(100cqh, 100svh) - 33px - var(--weeks, 5) * var(--md-row) - 24px); }
+.md-week, .md-grid { display: grid; grid-template-columns: repeat(7, var(--col)); justify-items: center; }
+.md-week { font-size: 20px; line-height: 28px; margin-bottom: 5px; color: var(--md-muted); }
+.md-board .md-day { display: grid; place-items: center; width: var(--col); height: var(--md-row); }
+.md-day i, .md-day::after { grid-area: 1 / 1; width: var(--md-dot); height: var(--md-dot); border-radius: 50%; box-sizing: border-box; }
+.md-day i { background: var(--md-faint); transform: scale(var(--md-small)); transition: transform var(--md-change) var(--out) var(--wave), background-color var(--md-change) ease var(--wave), opacity var(--md-change) ease var(--wave); }
+.md-day::after { content: ""; border: max(1.5px, calc(var(--md-dot) * 0.085)) solid var(--event, var(--md-faint)); transform: scale(1.3); opacity: 0; transition: transform 320ms var(--out), opacity 180ms ease; }
+.md-board .md-day--out i { opacity: 0; }
+.md-day--event i { background: var(--event); transform: scale(1); }
+.md-day--active::after { transform: scale(1.78); opacity: 1; }
+.md-day--event:active i { transform: scale(var(--md-press)); transition-delay: 0ms; transition-duration: 130ms; }
+@media (hover: hover) and (pointer: fine) {
+  .md-day--event:not(:active):hover i { transform: scale(1.14); transition-delay: 0ms; transition-duration: 160ms; }
+}
+.md-empty { position: absolute; left: min(19px, 2.6cqi); top: 100%; font-size: 16px; color: var(--md-muted); white-space: nowrap; }
+
+/* keyboard-driven changes do not animate */
+.md-instant *, .md-instant *::before, .md-instant *::after { transition: none !important; }
+
+@media (max-width: 768px) {
+  .md-section .events-left { container-type: inline-size; }
+  .md-board { --type: min(var(--md-size), (100cqi - 28px) / 10.1); --edge: 20px; --md-row: 38px; --md-dot: 18px; --col: min(var(--md-col), (100cqi - 40px) / 7); height: auto; padding: 36px 0 28px; }
+  .md-head, .md-calendar { position: relative; top: auto; }
+  .md-head { left: 0; padding-left: 20px; }
+  .md-board .md-sub { font-size: 17px; width: auto; margin-top: 18px; padding-right: 20px; } /* clear of the chevron */
+  .md-ribbon { left: calc(var(--md-ribx) - var(--md-pad)); }
+  .md-calendar { left: 20px; margin-top: 88px; } /* leaves room for the ribbon */
+  .md-week { font-size: 15px; }
+  .md-empty { left: 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .md-section .md-board .md-item { transform: none; filter: none; }
+  .md-section .md-board .md-ribbon { clip-path: none; transition: opacity 160ms ease, visibility 0s 160ms; opacity: 0; }
+  .md-section.md-open .md-board .md-ribbon { opacity: 1; transition: opacity 160ms ease; }
+  .md-board *:not(.md-ribbon), .md-board *::after { transition-duration: 0.01ms !important; transition-delay: 0ms !important; }
+}

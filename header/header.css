@@ -1,16 +1,14 @@
-/* Site header. Figma node 126:224, 1728 x 95. Sizes in em are against 24px type.
+/* Site header. Figma node 126:224, 1728 x 95. Menu text is 20px and the name 24px (style-guide); spacing keeps the 24px frame.
    Every rule stays inside the section. */
 
 .header {
   --header-ink: #000;
-  --header-paper: #fff;
   --header-accent: #ff562c;
   --header-fade: 165ms;          /* 60% of the 275ms speed in header.js */
 
   container: header / inline-size;
   position: relative;
   isolation: isolate;
-  background: var(--header-paper);
   color: var(--header-ink);
   font-weight: 400;
   font-style: normal;
@@ -25,10 +23,10 @@
 
 .header .header-bar {
   display: flex; align-items: center; justify-content: space-between;
-  height: 3.9583em;                            /* 95px */
-  padding: 0 2.6667em;                         /* 64px */
+  height: min(95px, 9.5cqw);
+  padding: 0 var(--side, calc(min(100vw, 1728px) * 96 / 1728));   /* the site's side margin: style-guide */
   font-family: "PP Neue Montreal", "Helvetica Neue", Helvetica, Arial, sans-serif;
-  font-size: min(24px, 2.4cqw);                /* full size from 1000px wide */
+  font-size: min(20px, 2.4cqw);                /* full size from 834px wide */
   line-height: 1.2;
   white-space: nowrap;
 }
@@ -45,6 +43,7 @@
 }
 .header .header-brand {
   font-family: "PP Editorial New", Georgia, serif;
+  font-size: min(28.8px, 2.88cqw);             /* the name is 20% over 24; the menu is 20 */
   transition: color 160ms ease;
 }
 .header .header-brand:focus-visible,
@@ -52,10 +51,10 @@
 @media (hover: hover) { .header .header-brand:hover { color: var(--header-accent); } }
 
 /* Links touch each other, so the pointer never falls into a dead gap. */
-.header .header-nav { position: relative; margin: 0 -1.3333em 0 0; touch-action: pan-y; }
+.header .header-nav { position: relative; margin: 0 max(-32px, -3.2cqw) 0 0; touch-action: pan-y; }
 .header .header-list { display: flex; margin: 0; padding: 0; list-style: none; }
 .header .header-item { margin: 0; padding: 0; }
-.header .header-link { display: block; padding: 1.3333em; }   /* 32px each side = 64px gap */
+.header .header-link { display: block; padding: min(32px, 3.2cqw); }   /* 32px each side = 64px gap */
 .header .header-label {
   position: relative; display: block;
   transition: color var(--header-fade) ease;
@@ -82,7 +81,7 @@
     height: auto; padding: 8px 12px 0;
     font-size: min(16px, 4.1cqw);
   }
-  .header .header-brand { align-self: flex-start; padding: .8em .375em; font-size: 1.25em; }
+  .header .header-brand { align-self: flex-start; padding: .65em .3125em; font-size: 1.5em; }
   .header .header-nav { margin: 0; }
   .header .header-list { justify-content: space-between; }
   .header .header-link { padding: max(1em, 22px - .6em) .375em; }   /* at least 44px tall */

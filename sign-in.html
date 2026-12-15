@@ -7,9 +7,12 @@
 <meta name="description" content="The Docks, Toronto's floating market at Queens Quay East. Student concept site.">
 <title>Sign in: The Docks</title>
 <link rel="stylesheet" href="shared/fonts.css">
-<link rel="stylesheet" href="buttons/key.css">
-<link rel="stylesheet" href="header/header.css">
-<link rel="stylesheet" href="site.css?v=2">
+<link rel="stylesheet" href="buttons/key.css?v=2">
+<link rel="stylesheet" href="header/header.css?v=12">
+<link rel="stylesheet" href="site.css?v=17">
+<link rel="stylesheet" href="shared/scroll.css?v=13">
+<link rel="stylesheet" href="shared/transitions.css?v=1">
+<script src="shared/transitions.js?v=1"></script>
 </head>
 <body>
 <section class="header" role="banner">
@@ -27,19 +30,22 @@
   </div>
 </section>
 
-<main class="site-wrap">
-  <section class="frame" style="--fh:820">
-    <h1 class="at site-h1" style="--x:64;--y:172">Join the Crew</h1>
-    <ul class="at join-list" style="--x:64;--y:315;--w:400">
+<main data-screen class="site-wrap">
+  <section class="frame join-frame" style="--fh:820">
+    <h1 class="at site-h1" style="--x:96;--y:30">Join the Crew</h1>
+    <ul class="at join-list" style="--x:96;--y:173;--w:400">
       <li>Member exclusive events</li>
       <li>Access to our mailing list</li>
       <li>Members get 10% off at participating vendors</li>
     </ul>
-    <div class="at join-form" style="--x:1132;--y:172;--w:480">
+    <div class="at join-form" style="--x:1152;--y:30;--w:480">
       <h2 class="site-h1">Sign up with</h2>
       <form class="contact-form" id="joinForm" novalidate>
         <label><span>Email <small>(required)</small></span><input type="email" name="email" autocomplete="email" required></label>
+        <button class="join-bar" type="button" data-with="Google"><svg viewBox="0 0 48 48" aria-hidden="true"><path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"/><path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.78 7.18l7.73 6c4.51-4.18 7.09-10.36 7.09-17.65z"/><path fill="#FBBC05" d="M10.53 28.59c-.48-1.45-.76-2.99-.76-4.59s.27-3.14.76-4.59l-7.98-6.19C.92 16.46 0 20.12 0 24c0 3.88.92 7.54 2.56 10.78l7.97-6.19z"/><path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.89-5.81l-7.73-6c-2.15 1.45-4.92 2.3-8.16 2.3-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z"/></svg>Sign up with Google</button>
+        <button class="join-bar" type="button" data-with="Apple"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#000" d="M12.152 6.896c-.948 0-2.415-1.078-3.96-1.04-2.04.027-3.91 1.183-4.961 3.014-2.117 3.675-.546 9.103 1.519 12.09 1.013 1.454 2.208 3.09 3.792 3.039 1.52-.065 2.09-.987 3.935-.987 1.831 0 2.35.987 3.96.948 1.637-.026 2.676-1.48 3.676-2.948 1.156-1.688 1.636-3.325 1.662-3.415-.039-.013-3.182-1.221-3.22-4.857-.026-3.04 2.48-4.494 2.597-4.559-1.429-2.09-3.623-2.324-4.39-2.376-2-.156-3.675 1.09-4.61 1.09zM15.53 3.83c.843-1.012 1.4-2.427 1.245-3.83-1.207.052-2.662.805-3.532 1.818-.78.896-1.454 2.338-1.273 3.714 1.338.104 2.715-.688 3.559-1.701"/></svg>Sign up with Apple</button>
         <div class="send"><button class="key" data-button="key" type="submit">Sign up</button><p class="form-note" id="joinNote" role="status"></p></div>
+        <p class="join-have"><a href="404.html">Already have an account? Click here to sign in</a></p>
       </form>
     </div>
   </section>
@@ -85,12 +91,14 @@
   </div>
 </footer>
 <script src="buttons/key.js"></script>
-<script src="header/header.js"></script>
-<script src="site.js"></script>
-<script src="shared/scroll-hold.js?v=7"></script>
+<script src="header/header.js?v=10"></script>
+<script src="site.js?v=13"></script>
 <script>
 // Concept site: nothing is sent or stored.
 const form = document.getElementById('joinForm'), note = document.getElementById('joinNote');
+form.querySelectorAll('.join-bar').forEach(b => b.addEventListener('click', () => {
+  note.textContent = `This is a concept site, so ${b.dataset.with} sign up is not connected.`;
+}));
 form.addEventListener('submit', e => {
   e.preventDefault();
   if (!form.checkValidity()) { note.textContent = 'Please enter your email.'; form.querySelector(':invalid').focus(); return; }
@@ -98,5 +106,6 @@ form.addEventListener('submit', e => {
   note.textContent = 'Welcome aboard. This is a concept site, so no account was made.';
 });
 </script>
+<script src="shared/scroll.js?v=13"></script>
 </body>
 </html>

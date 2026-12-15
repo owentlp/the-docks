@@ -13,12 +13,18 @@
 <meta name="description" content="The Docks, Toronto's floating market at Queens Quay East. Student concept site.">
 <title>Page not found: The Docks</title>
 <link rel="stylesheet" href="shared/fonts.css">
-<link rel="stylesheet" href="buttons/key.css">
-<link rel="stylesheet" href="header/header.css">
-<link rel="stylesheet" href="site.css?v=2">
+<link rel="stylesheet" href="buttons/key.css?v=2">
+<link rel="stylesheet" href="header/header.css?v=12">
+<link rel="stylesheet" href="site.css?v=17">
+<link rel="stylesheet" href="shared/scroll.css?v=13">
 <style>
-.lost { padding: 0 calc(var(--u) * 64) calc(var(--u) * 112); }
-.lost-sea { position: relative; height: min(56vh, 600px); min-height: 300px; overflow: hidden; margin: 0 calc(var(--u) * -64); }
+.lost { padding: 0 var(--side) calc(var(--u) * 112); }
+/* desktop: one screen, leaving the top of the footer showing */
+@media (min-width: 901px) {
+  main.lost[data-screen] { display: flex; flex-direction: column; height: calc(var(--screen, 100svh) - var(--hh, 95px) - 56px); padding-bottom: calc(var(--u) * 40); }
+  main.lost .lost-sea { flex: 1; height: auto; min-height: 240px; }
+}
+.lost-sea { position: relative; height: min(56vh, 600px); min-height: 300px; overflow: hidden; margin: 0 calc(var(--side) * -1); }
 .lost-digits { position: absolute; left: 0; right: 0; bottom: 31%; display: flex; justify-content: center; gap: .03em;
   font-size: clamp(150px, 27vw, 460px); font-weight: 600; line-height: .74; letter-spacing: -.02em; user-select: none; }
 .lost-digits span { display: inline-block; transform-origin: 50% 78%; animation: lost-bob 5.4s ease-in-out infinite; will-change: transform; }
@@ -43,6 +49,8 @@
 }
 @media (prefers-reduced-motion: reduce) { .lost-digits span, .lost-wave { animation: none; } }
 </style>
+<link rel="stylesheet" href="shared/transitions.css?v=1">
+<script src="shared/transitions.js?v=1"></script>
 </head>
 <body>
 <section class="header" role="banner">
@@ -60,7 +68,7 @@
   </div>
 </section>
 
-<main class="site-wrap lost">
+<main data-screen class="site-wrap lost">
   <div class="lost-sea" role="img" aria-label="404, floating in the water">
     <svg class="lost-wave back" viewBox="0 0 4800 200" preserveAspectRatio="none" aria-hidden="true"><path class="line" d="M0 22 q60 -14 120 0 t120 0 t120 0 t120 0 t120 0 t120 0 t120 0 t120 0 t120 0 t120 0 t120 0 t120 0 t120 0 t120 0 t120 0 t120 0 t120 0 t120 0 t120 0 t120 0 t120 0 t120 0 t120 0 t120 0 t120 0 t120 0 t120 0 t120 0 t120 0 t120 0 t120 0 t120 0 t120 0 t120 0 t120 0 t120 0 t120 0 t120 0 t120 0 t120 0"/></svg>
     <div class="lost-digits" aria-hidden="true"><span>4</span><span>0</span><span>4</span></div>
@@ -116,8 +124,8 @@
   </div>
 </footer>
 <script src="buttons/key.js"></script>
-<script src="header/header.js"></script>
-<script src="site.js"></script>
-<script src="shared/scroll-hold.js?v=7"></script>
+<script src="header/header.js?v=10"></script>
+<script src="site.js?v=13"></script>
+<script src="shared/scroll.js?v=13"></script>
 </body>
 </html>

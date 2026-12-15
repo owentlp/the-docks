@@ -1,0 +1,17 @@
+/* The Docks scroll feel. Load with scroll.js; guide in SCROLL.md. */
+
+.docks-scroll { overscroll-behavior-y: contain; scroll-behavior: auto; }
+.docks-scroll.scroll-locked { overflow: hidden; }
+.docks-scroll [data-scroll-header] { z-index: 10; }   /* it scrolls away with the page, fading (scroll.js) */
+
+/* one screen: the window */
+[data-screen] { box-sizing: border-box; min-height: var(--screen, 100svh); }
+
+.scroll-ticks { position: fixed; right: 4px; top: 50%; z-index: 15; translate: 0 -50%; display: flex; flex-direction: column; }
+.scroll-ticks button { width: 32px; height: 28px; padding: 0; border: 0; background: none; cursor: pointer; display: grid; place-items: center end; }
+.scroll-ticks button::after { content: ""; width: 20px; height: 2px; background: #000; transform-origin: right; transform: scaleX(.5); opacity: .6; transition: transform 200ms ease, opacity 200ms ease; }
+.scroll-ticks button[aria-current="true"]::after { transform: none; opacity: 1; }
+.scroll-ticks.light button::after { background: #fff; box-shadow: 0 0 3px rgb(0 0 0 / .16); }
+.scroll-ticks button:focus-visible { outline: 1.5px solid #ff562c; }
+/* no room for them on a phone or tablet, where they would sit on the content */
+@media (max-width: 700px), (pointer: coarse) { .scroll-ticks { display: none; } }

@@ -1,0 +1,30 @@
+/* Page transition "Gangway": a straight edge crosses the window and lays the next page down behind it.
+   Chosen on 2026-12-14 in page-transitions/ (variant D): time 700 ms, ease 18%, drift 11%, edge 2px,
+   leaving page fades to 10% and blurs by 4px. Load with transitions.js, both in <head>.
+   Browsers without page-to-page view transitions change page as usual. */
+@media (prefers-reduced-motion: no-preference) {
+  @view-transition { navigation: auto; }
+}
+
+.gangway-edge { position: fixed; top: 0; bottom: 0; left: 0; width: 2px; z-index: 5; background: #ff562c; pointer-events: none;
+  translate: -4px 0; view-transition-name: gangway-edge; }
+
+::view-transition { --time: 700ms; --ease: cubic-bezier(.483, 0, .517, 1); background: #fff; }
+::view-transition-group(*) { animation-duration: var(--time); animation-timing-function: var(--ease); }
+::view-transition-old(root), ::view-transition-new(root) { mix-blend-mode: normal; animation: var(--time) var(--ease) both; }
+::view-transition-old(root) { animation-name: gangway-old; }
+::view-transition-new(root) { animation-name: gangway-new; }
+::view-transition-new(gangway-edge) { animation: var(--time) var(--ease) both gangway-line; mix-blend-mode: normal; }
+
+/* forward (further along the menu): the edge comes from the right */
+@keyframes gangway-new { from { translate: 11vw 0; clip-path: inset(0 0 0 89%); } to { translate: 0 0; clip-path: inset(0); } }
+@keyframes gangway-old { from { translate: 0 0; opacity: 1; filter: blur(0); scale: 1; } to { translate: -11vw 0; opacity: .1; filter: blur(4px); scale: 1.01; } }
+@keyframes gangway-line { from { translate: calc(100vw + 4px) 0; } to { translate: 2px 0; } }
+
+/* back: the same, mirrored */
+html:active-view-transition-type(back)::view-transition-new(root) { animation-name: gangway-new-back; }
+html:active-view-transition-type(back)::view-transition-old(root) { animation-name: gangway-old-back; }
+html:active-view-transition-type(back)::view-transition-new(gangway-edge) { animation-name: gangway-line-back; }
+@keyframes gangway-new-back { from { translate: -11vw 0; clip-path: inset(0 89% 0 0); } to { translate: 0 0; clip-path: inset(0); } }
+@keyframes gangway-old-back { from { translate: 0 0; opacity: 1; filter: blur(0); scale: 1; } to { translate: 11vw 0; opacity: .1; filter: blur(4px); scale: 1.01; } }
+@keyframes gangway-line-back { from { translate: 2px 0; } to { translate: calc(100vw + 4px) 0; } }

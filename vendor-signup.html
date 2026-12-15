@@ -7,9 +7,12 @@
 <meta name="description" content="The Docks, Toronto's floating market at Queens Quay East. Student concept site.">
 <title>Vendor Sign Up: The Docks</title>
 <link rel="stylesheet" href="shared/fonts.css">
-<link rel="stylesheet" href="buttons/key.css">
-<link rel="stylesheet" href="header/header.css">
-<link rel="stylesheet" href="site.css?v=2">
+<link rel="stylesheet" href="buttons/key.css?v=2">
+<link rel="stylesheet" href="header/header.css?v=12">
+<link rel="stylesheet" href="site.css?v=17">
+<link rel="stylesheet" href="shared/scroll.css?v=13">
+<link rel="stylesheet" href="shared/transitions.css?v=1">
+<script src="shared/transitions.js?v=1"></script>
 </head>
 <body>
 <section class="header" role="banner">
@@ -27,7 +30,7 @@
   </div>
 </section>
 
-<main>
+<main data-screen>
   <script>
   /* the sign-up reports its height, so the frame fits it and only this page scrolls */
   const fit = w => w.postMessage({docksFit:1, vw:innerWidth}, '*');
@@ -39,7 +42,7 @@
     if (e.data.docksTop) scrollTo({top:0, behavior:'instant'});
   });
   </script>
-  <iframe class="planner-frame" src="apps/vendor-signup.html?v=5" title="Vendor sign up: pick an open slot on the market's rafts, choose your dates and request a booking"></iframe>
+  <iframe class="planner-frame" src="apps/vendor-signup.html?v=11" title="Vendor sign up: pick an open slot on the market's rafts, choose your dates and request a booking"></iframe>
 </main>
 <footer class="footer">
   <div class="footer-in">
@@ -82,8 +85,8 @@
   </div>
 </footer>
 <script src="buttons/key.js"></script>
-<script src="header/header.js"></script>
-<script src="site.js"></script>
-<script src="shared/scroll-hold.js?v=7"></script>
+<script src="header/header.js?v=10"></script>
+<script src="site.js?v=13"></script>
+<script src="shared/scroll.js?v=13"></script>
 </body>
 </html>

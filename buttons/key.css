@@ -4,9 +4,11 @@
 @property --key-d { syntax: "<number>"; inherits: false; initial-value: 0; }
 
 .key {
-  --key-surface: #e8e8e7;   /* set to the colour of whatever the key sits on */
+  --key-surface: #fff;      /* set to the colour of whatever the key sits on */
   --key-ink: #111;
-  --key-accent: #e9611c;
+  --key-accent: #ff562c;
+
+  --key-size: .75;          /* scales the whole key: type, shape and shadows */
 
   --key-d: 0;
   --key-up: calc(1 - var(--key-d));
@@ -14,25 +16,25 @@
   box-sizing: border-box;
   display: inline-flex; align-items: center; justify-content: center;
   min-width: 12.9em; height: 4em; margin: 0;
-  padding: calc(var(--key-d) * 2px) 2.25em 0;
+  padding: calc(var(--key-d) * var(--key-size) * 2px) 2.25em 0;
   border: 0; border-radius: 99em;
-  font: 400 18px/1 "PP Neue Montreal", "Helvetica Neue", Helvetica, Arial, sans-serif;
+  font: 400 calc(18px * var(--key-size))/1 "PP Neue Montreal", "Helvetica Neue", Helvetica, Arial, sans-serif;
   white-space: nowrap; text-decoration: none;
   color: var(--key-ink);
   background: linear-gradient(232deg,
-    color-mix(in srgb, var(--key-surface), #000 calc(4.9% + var(--key-d) * 3.3%)),
-    color-mix(in srgb, color-mix(in srgb, var(--key-surface), #fff 22%), #000 calc(var(--key-d) * 4.3%)));
+    color-mix(in srgb, var(--key-surface), #000 calc(1.47% + var(--key-d) * 3.3%)),
+    color-mix(in srgb, color-mix(in srgb, var(--key-surface), #fff 6.6%), #000 calc(var(--key-d) * 4.3%)));
   box-shadow:
-    calc(var(--key-up) * -2px) calc(var(--key-up) * 3px) calc(1px + var(--key-up) * 4px) rgba(0,0,0,.14),
-    calc(var(--key-up) * 2px) calc(var(--key-up) * -2px) calc(var(--key-up) * 4px) rgba(255,255,255,.9),
-    inset calc(var(--key-d) * -1px) calc(var(--key-d) * 2px) calc(var(--key-d) * 4px) rgba(0,0,0,.11);
+    calc(var(--key-up) * var(--key-size) * -2px) calc(var(--key-up) * var(--key-size) * 3px) calc((1px + var(--key-up) * 4px) * var(--key-size)) rgba(0,0,0,.098),
+    calc(var(--key-up) * var(--key-size) * 2px) calc(var(--key-up) * var(--key-size) * -2px) calc(var(--key-up) * var(--key-size) * 4px) rgba(255,255,255,.63),
+    inset calc(var(--key-d) * var(--key-size) * -1px) calc(var(--key-d) * var(--key-size) * 2px) calc(var(--key-d) * var(--key-size) * 4px) rgba(0,0,0,.11);
   cursor: pointer; outline: none;
   user-select: none; -webkit-user-select: none;
   touch-action: manipulation; -webkit-tap-highlight-color: transparent;
   transition: --key-d 60ms ease-out;   /* no overshoot */
 }
 
-.key--small { font-size: 14px; }
+.key--small { font-size: calc(14px * var(--key-size)); }
 
 .key[aria-pressed="true"] { --key-d: .75; }
 .key.is-down { --key-d: 1; transition-duration: 30ms; }

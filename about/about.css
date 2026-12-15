@@ -1,0 +1,78 @@
+/* About page. Sizes are Figma pixels (--u) limited by width and height.
+   Without the script the screens simply stack and the page scrolls as normal. */
+
+:root {
+  --ground: #fff;
+  --ink: #000;
+  --accent: #ff562c;
+  --behind: #e8e8e7;
+  --shade: rgb(0 0 0 / .16);
+}
+.page { color: var(--ink); font-family: var(--docks-font-sans); }
+.page *, .page *::before, .page *::after { box-sizing: border-box; }
+.page h1, .page h2, .page h3, .page p, .page ul { margin: 0; padding: 0; }
+.page ul { list-style: none; }
+
+/* ---------- screens ---------- */
+
+.screen { container-type: size; position: relative; height: 100svh; background: var(--ground); }
+.screen > * { --w: calc(100cqw / 1728); --u: min(var(--w), 100cqh / 900); }
+.row > * { --w: calc(100cqw / 1600); }   /* inside the 64px side padding */
+
+/* ---------- opening ---------- */
+
+.shrink { position: absolute; inset: 0 0 auto; height: 74%; z-index: 2; }
+.window { position: relative; height: 100%; overflow: hidden; }
+.film { position: absolute; inset: 0; }
+.film video { position: absolute; display: block; max-width: none; left: -16.75%; bottom: 0; width: 133.5%; aspect-ratio: 16 / 9; }
+.page .hero h1 { position: absolute; z-index: 1; bottom: calc(64 * var(--u)); left: var(--side); display: flex; align-items: center; font-size: calc(128 * var(--u)); font-weight: 600; line-height: 1.1; white-space: pre; }
+.mask { display: block; overflow: hidden; padding-bottom: .06em; }
+.line { display: inline-block; }
+.new { color: var(--accent); }
+
+/* ---------- picture and words ---------- */
+
+.row { display: flex; align-items: center; justify-content: space-between; gap: 24px; padding: 0 var(--side); }
+.today { flex-direction: row-reverse; }
+.picture { position: relative; flex: none; overflow: hidden; height: min(calc(var(--high) * var(--w)), 100cqh - 96px); aspect-ratio: var(--ratio); }
+.picture img { position: absolute; display: block; max-width: none; }
+.history .picture { --high: 502; --ratio: 920 / 502; max-width: 58%; height: auto; width: min(calc(920 * var(--w)), (100cqh - 96px) * 920 / 502); }
+.history img { width: 100%; height: 100%; object-fit: cover; }
+.today .picture { --high: 732; --ratio: 784 / 732; }
+.today img { width: 169.4%; height: 100%; left: -29.47%; top: 0; object-fit: cover; }
+.together .picture { --high: 1031; --ratio: 784 / 1031; }
+.together img { width: 166.89%; height: 100%; left: 0; top: 0; }
+.words { display: flex; flex-direction: column; gap: calc(24 * var(--u)); min-width: 0; width: calc(512 * var(--w)); }
+.today .words { width: calc(648 * var(--w)); }
+.page .words h2 { font-size: max(28px, calc(64 * var(--u))); font-weight: 400; line-height: 1.194; }
+.page .words p { font-size: max(14px, calc(24 * var(--u))); line-height: 1.25; max-width: 27em; }
+
+/* ---------- phones and upright tablets: picture above words ---------- */
+
+@media (max-width: 700px), (orientation: portrait) and (max-width: 1100px) {
+  .row, .today { flex-direction: column; justify-content: flex-start; gap: 20px; padding: 16px clamp(20px, 5vw, 48px) 24px; }
+  .row .picture { width: 100%; max-width: none; height: auto; aspect-ratio: auto; flex: 1 1 0; min-height: 140px; }
+  .row .words { width: 100%; gap: clamp(10px, 1.6vw, 18px); }
+  .page .words h2 { font-size: clamp(28px, 5.2vw, 44px); }
+  .page .words p { font-size: clamp(14px, 2.35vw, 18px); line-height: 1.35; }
+  .page .hero h1 { left: clamp(20px, 5vw, 48px); bottom: 24px; }
+}
+/* ---------- phones on their side ---------- */
+
+@media (orientation: landscape) and (max-height: 500px) {
+  .row { gap: 32px; padding: 0 32px; }
+  .row .picture { width: 46%; max-width: 46%; height: calc(100% - 32px); aspect-ratio: auto; }
+  .row .words { width: 48%; gap: 8px; }
+  .page .words h2 { font-size: 24px; }
+  .page .words p { font-size: 13px; }
+}
+
+/* ---------- with ../../shared/scroll.js ---------- */
+
+.docks-scroll .screen { height: var(--screen); overflow: hidden; }
+.docks-scroll .screen.hero { height: calc(var(--screen) - var(--hh, 95px)); min-height: 0; }   /* under the header */
+.docks-scroll .page > .screen:last-child { height: calc(var(--screen) - 56px); min-height: 0; }   /* the footer peeks */
+.docks-scroll .window { clip-path: inset(0 0 100% 0); }
+.docks-scroll .line { transform: translateY(115%); }
+@media (max-width: 700px) {
+  }

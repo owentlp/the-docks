@@ -7,15 +7,20 @@
 <meta name="description" content="The Docks, Toronto's floating market at Queens Quay East. Student concept site.">
 <title>The Docks</title>
 <link rel="stylesheet" href="shared/fonts.css">
-<link rel="stylesheet" href="buttons/key.css">
-<link rel="stylesheet" href="header/header.css">
-<link rel="stylesheet" href="landing/landing.css?v=6">
-<link rel="stylesheet" href="events/events.css?v=5">
+<link rel="stylesheet" href="buttons/key.css?v=2">
+<link rel="stylesheet" href="header/header.css?v=12">
+<link rel="stylesheet" href="shared/scroll.css?v=13">
+<link rel="stylesheet" href="landing/landing.css?v=12">
+<link rel="preload" as="image" href="landing/assets/render.webp">
+<link rel="stylesheet" href="events/events.css?v=7">
+<link rel="stylesheet" href="events/month-drop.css?v=13">
 <link rel="stylesheet" href="community-photos/community-photos.css?v=6">
-<link rel="stylesheet" href="site.css?v=2">
+<link rel="stylesheet" href="site.css?v=17">
+<link rel="stylesheet" href="shared/transitions.css?v=1">
+<script src="shared/transitions.js?v=1"></script>
 </head>
-<body class="home">
-<section class="header" role="banner">
+<body class="home" data-scroll-ticks>
+<section class="header landing-pending" role="banner">
   <div class="header-bar">
     <a class="header-brand" href="index.html" draggable="false">The Docks</a>
     <nav class="header-nav" aria-label="Main">
@@ -30,74 +35,57 @@
   </div>
 </section>
 
-<main class="runway" id="runway">
-  <section class="stage" aria-label="Welcome Aboard">
-    <div class="art-viewport" id="artViewport">
-      <div class="art-canvas">
-        <div class="layer-svg" id="svgLayer"></div>
-        <div class="layer-render" id="renderLayer">
-          <img src="landing/assets/render.png" alt="An orange shipping-container coffee stall on the Lake Ontario waterfront">
-        </div>
+<main>
+<section class="landing" data-screen aria-label="Welcome Aboard">
+  <div class="landing-art">
+    <div class="landing-canvas">
+      <div class="landing-sketch" aria-hidden="true"></div>
+      <div class="landing-render">
+        <img class="landing-photo" src="landing/assets/render.webp" alt="Orange shipping-container coffee stall on the Queens Quay East waterfront">
       </div>
     </div>
-    <article class="white-sheet" id="whiteSheet" aria-label="About The Docks">
-      <div class="sheet-inner">
-        <div class="sheet-title-wrap">
-          <h1 class="sheet-title" id="sheetTitle">Welcome Aboard</h1>
-        </div>
-        <div class="sheet-body-wrap">
-          <p class="sheet-body" id="sheetBody">The Docks make up Toronto's very first floating market located in the beating heart of Queen’s Quay East. Formerly the site of Toronto's booming portside industry, The Docks manages to blend its history into a vibrant and modern landscape that brings you closer to nature through the beauty of Lake Ontario. Perfectly situated between iconic Sugar Beach and the Parliament Slip, The Docks are loaded with a diverse selection of vendors and activities bringing something for everyone. To see what The Docks have in store for you, come on down!</p>
-          <div class="sheet-action"><a class="key" data-button="key" href="vendors.html">Check out our vendors</a></div>
-        </div>
-      </div>
-    </article>
-  </section>
-</main>
+  </div>
 
-<div class="community-photos-track" data-community-photos-track>
-<div data-community-photos-pin>
-<div class="events-track" data-events-track>
-<section class="events" aria-label="This Month Events">
-  <div class="events-left">
-    <div class="events-intro">
-      <h2 class="events-heading">This Month</h2>
-      <p class="events-subtitle">Check out what’s on at The Docks this month!</p>
+  <article class="landing-sheet">
+    <h1 class="landing-title">Welcome <em class="landing-accent">Aboard</em></h1>
+    <div class="landing-more">
+      <p class="landing-text">The Docks make up Toronto's very first floating market located in the beating heart of Queen’s Quay East. Formerly the site of Toronto's booming portside industry, The Docks manages to blend its history into a vibrant and modern landscape that brings you closer to nature through the beauty of Lake Ontario. Perfectly situated between iconic Sugar Beach and the Parliament Slip, The Docks are loaded with a diverse selection of vendors and activities bringing something for everyone. To see what The Docks have in store for you, come on down!</p>
+      <div class="landing-action"><a class="key" data-button="key" href="vendors.html">Vendors</a></div>
     </div>
-    <div class="events-cal" data-events-cal role="group" aria-label="Events calendar">
-      <div class="events-cal-head">
-        <p class="events-cal-title" data-events-cal-title aria-live="polite">June 2026</p>
-        <button class="events-nav-btn" type="button" data-events-month="-1" aria-label="Previous month">
-          <svg width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true"><path d="M8.5 3L4.5 7L8.5 11" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
-        </button>
-        <button class="events-nav-btn" type="button" data-events-month="1" aria-label="Next month">
-          <svg width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true"><path d="M5.5 3L9.5 7L5.5 11" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
-        </button>
-      </div>
-      <div class="events-cal-week" aria-hidden="true"><span>S</span><span>M</span><span>T</span><span>W</span><span>T</span><span>F</span><span>S</span></div>
-      <div class="events-cal-days" data-events-cal-days></div>
-      <div class="events-signup-line"><p class="events-signup-note" data-events-note aria-live="polite"></p><button class="events-signup-cancel" type="button" data-events-cancel hidden>Cancel</button></div>
-      <div class="events-signup-buttons" data-events-buttons>
-        <button class="key" data-button="key" type="button" data-events-open="rsvp">RSVP</button>
-        <button class="key" data-button="key" type="button" data-events-open="news">Subscribe</button>
-      </div>
-      <form class="events-form" data-events-form novalidate hidden>
-        <input class="events-form-input" type="email" name="email" autocomplete="email" placeholder="Email address" required>
-        <button class="events-form-send" type="submit" aria-label="Sign up">
-          <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8H13M9 4L13 8L9 12" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
-        </button>
-      </form>
-    </div>
-    <span class="events-counter" data-events-counter aria-live="polite">1 / 4 · June 1-3</span>
-  </div>
-  <div class="events-right" data-events-right aria-label="June events">
-    <div class="events-month">June</div>
-    <div class="events-stage" data-events-stage>
-      <div class="events-arc-guide" data-events-guide aria-hidden="true"></div>
-    </div>
-  </div>
+  </article>
 </section>
-</div>
 
+  <section class="events" data-screen aria-label="This Month Events">
+    <div class="events-left">
+      <div class="events-intro">
+        <h2 class="events-heading">This Month</h2>
+        <p class="events-subtitle">Check out what’s on at The Docks this month!</p>
+      </div>
+
+      <div class="events-controls">
+        <button class="events-nav-btn" type="button" data-events-prev aria-label="Previous event">
+          <svg width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true">
+            <path d="M3 8.5L7 4.5L11 8.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </button>
+        <button class="events-nav-btn" type="button" data-events-next aria-label="Next event">
+          <svg width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true">
+            <path d="M3 5.5L7 9.5L11 5.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </button>
+        <span class="events-counter" data-events-counter aria-live="polite">1 / 4 · June 1-3</span>
+      </div>
+    </div>
+
+    <div class="events-right" data-events-right aria-label="June events">
+      <div class="events-month">June</div>
+      <div class="events-stage" data-events-stage>
+        <div class="events-arc-guide" data-events-guide aria-hidden="true"></div>
+      </div>
+    </div>
+  </section>
+
+<div data-screen aria-label="Join the Community">
 <section class="community-photos" aria-labelledby="community-photos-title">
   <div class="community-photos-layout">
     <div class="community-photos-stack" tabindex="0" role="group" aria-label="Community photos. Use the left and right arrow keys to change photo.">
@@ -130,7 +118,7 @@
   </div>
 </section>
 </div>
-</div>
+</main>
 
 <footer class="footer">
   <div class="footer-in">
@@ -173,13 +161,13 @@
   </div>
 </footer>
 <script src="buttons/key.js"></script>
-<script src="header/header.js"></script>
-<script src="site.js"></script>
-<script src="shared/scroll-hold.js?v=7"></script>
-<script src="landing/vendor-svg.js"></script>
-<script src="landing/spring.js"></script>
-<script src="landing/landing.js"></script>
-<script src="events/events.js?v=5"></script>
-<script src="community-photos/community-photos.js?v=5"></script>
+<script src="header/header.js?v=10"></script>
+<script src="site.js?v=13"></script>
+<script src="landing/landing-sketch.js"></script>
+<script src="landing/landing.js?v=15"></script>
+<script src="events/events.js?v=11"></script>
+<script src="events/month-drop.js?v=13"></script>
+<script src="community-photos/community-photos.js?v=7"></script>
+<script src="shared/scroll.js?v=13"></script>
 </body>
 </html>

@@ -7,11 +7,16 @@
 <meta name="description" content="The Docks, Toronto's floating market at Queens Quay East. Student concept site.">
 <title>About: The Docks</title>
 <link rel="stylesheet" href="shared/fonts.css">
-<link rel="stylesheet" href="buttons/key.css">
-<link rel="stylesheet" href="header/header.css">
-<link rel="stylesheet" href="site.css?v=2">
+<link rel="stylesheet" href="buttons/key.css?v=2">
+<link rel="stylesheet" href="header/header.css?v=12">
+<link rel="stylesheet" href="shared/tokens.css">
+<link rel="stylesheet" href="site.css?v=17">
+<link rel="stylesheet" href="shared/scroll.css?v=13">
+<link rel="stylesheet" href="about/about.css?v=13">
+<link rel="stylesheet" href="shared/transitions.css?v=1">
+<script src="shared/transitions.js?v=1"></script>
 </head>
-<body>
+<body data-scroll-ticks>
 <section class="header" role="banner">
   <div class="header-bar">
     <a class="header-brand" href="index.html" draggable="false">The Docks</a>
@@ -27,33 +32,45 @@
   </div>
 </section>
 
-<main class="site-wrap">
-  <section class="frame flush" style="--fh:1028">
-    <figure class="at pic wide" style="--x:0;--y:0;--w:1728;--h:757"><img src="assets/about-hero.png" alt="Fishing boats and sheds on the Toronto waterfront, in an old black and white photograph"></figure>
-    <h1 class="at about-big" style="--x:66;--y:778;font-size:calc(var(--u) * 128);line-height:1;font-weight:600;margin:0;white-space:nowrap">Old &amp; <span style="color:#ff562c">New</span></h1>
+<main class="page">
+  <section class="screen hero" data-screen data-tone="dark" aria-label="Old and New">
+    <div class="shrink">
+      <div class="window">
+        <div class="film">
+          <video src="about/assets/opening.mp4" muted autoplay loop playsinline preload="auto"
+                 aria-label="Archival black and white footage of a working harbour"></video>
+        </div>
+      </div>
+    </div>
+    <h1><span class="mask"><span class="line">Old &amp; <span class="new">New</span></span></span></h1>
   </section>
-  <section class="frame" style="--fh:556">
-    <figure class="at pic" style="--x:41;--y:0;--w:884;--h:482"><img src="assets/about-history.jpg" alt="Aerial photograph of the Toronto harbour and its piers in the early 1900s"></figure>
-    <div class="at" style="--x:1094;--y:0;--w:479">
-      <h2 class="site-h1">Waterfront History</h2>
-      <p class="site-body" style="margin-top:calc(var(--u) * 24)">Formerly at the heart of Toronto’s thriving port-side industry, The Docks leans into our industrial past while bringing visitors closer to the beauty of Toronto’s natural waterway.</p>
+
+  <section data-screen class="screen row history" aria-label="Waterfront History">
+    <div class="picture" data-scroll-focus><img src="about/assets/waterfront-history.jpg" alt="Vintage aerial view of the Toronto waterfront"></div>
+    <div class="words" data-scroll-focus>
+        <h2>Waterfront History</h2>
+        <p>Formerly at the heart of Toronto’s thriving port-side industry, The Docks leans into our industrial past while bringing visitors closer to the beauty of Toronto’s natural waterway.</p>
     </div>
   </section>
-  <section class="frame" style="--fh:1000">
-    <h2 class="at site-h1" style="--x:69;--y:110;--w:704">Queens Quay Today</h2>
-    <div class="at" style="--x:78;--y:250;--w:588">
-      <p class="site-body">Decades of development have transformed Toronto’s waterfront into a world renowned destination.</p>
-      <p class="site-body">Our strategic revitalisation has allowed for the growth of a vibrant and inclusive community whose strength comes from our diversity. Listening to community members and helping them to create a brighter and more positive living space has been a cornerstone in turning Queens Quay into the dynamic space it is today.</p>
+  <section data-screen class="screen row today" aria-label="Queens Quay Today">
+    <div class="picture" data-scroll-focus><img src="about/assets/queens-quay-today.jpg" alt="Toronto’s waterfront and skyline from above"></div>
+    <div class="words" data-scroll-focus>
+        <h2>Queens Quay Today</h2>
+        <p>Decades of development have transformed Toronto’s waterfront into a world renowned destination.</p>
+        <p>Our strategic revitalisation has allowed for the growth of a vibrant and inclusive community whose strength comes from our diversity. Listening to community members and helping them to create a brighter and more positive living space has been a cornerstone in turning Queens Quay into the dynamic space it is today.</p>
     </div>
-    <figure class="at pic" style="--x:850;--y:120;--w:839;--h:783"><img src="assets/about-today.jpg" alt="Aerial view of the Toronto waterfront today, with the floating market at the water's edge" style="object-position:42% 0"></figure>
   </section>
-  <section class="frame" style="--fh:1000">
-    <figure class="at pic" style="--x:0;--y:0;--w:795;--h:1000"><img src="assets/about-together.png" alt="People gathering in a tree-lined waterfront plaza" style="object-position:0 50%"></figure>
-    <h2 class="at site-h1" style="--x:1098;--y:124;--w:536">Coming Together</h2>
-    <p class="at site-body" style="--x:1098;--y:338;--w:472">Creating a meeting point at the junction of several Toronto communities.</p>
-    <p class="at site-body" style="--x:1077;--y:482;--w:472">A complete and inclusive community, including purpose-built affordable and market rentals, mixed use residential, recreation, green space, community services and easy access to the necessities of daily life. At its heart, The Docks welcomes everyone, placing community at its core, and offering a vibrant and energetic experience in a beautiful setting.</p>
+  <section data-screen class="screen row together" aria-label="Coming Together">
+    <div class="picture" data-scroll-focus><img src="about/assets/coming-together.jpg" alt="People walking among trees in a waterfront park"></div>
+    <div class="words" data-scroll-focus>
+        <h2>Coming Together</h2>
+        <p>Creating a meeting point at the junction of several Toronto communities.</p>
+        <p>A complete and inclusive community, including purpose-built affordable and market rentals, mixed use residential, recreation, green space, community services and easy access to the necessities of daily life. At its heart, The Docks welcomes everyone, placing community at its core, and offering a vibrant and energetic experience in a beautiful setting.</p>
+    </div>
   </section>
+
 </main>
+
 <footer class="footer">
   <div class="footer-in">
     <div class="footer-top">
@@ -95,8 +112,9 @@
   </div>
 </footer>
 <script src="buttons/key.js"></script>
-<script src="header/header.js"></script>
-<script src="site.js"></script>
-<script src="shared/scroll-hold.js?v=7"></script>
+<script src="header/header.js?v=10"></script>
+<script src="site.js?v=13"></script>
+<script src="shared/scroll.js?v=13"></script>
+<script src="about/about.js?v=13"></script>
 </body>
 </html>

@@ -9,8 +9,9 @@ body {
   overflow-x: clip;
   --u: calc(min(100vw, 1728px) / 1728);
 }
+:root { --side: max(20px, calc(min(100vw, 1728px) * 96 / 1728)); } /* the side margin of every page */
 .site-wrap { max-width: 1728px; margin: 0 auto; }
-.site-h1 { font-size: calc(var(--u) * 64); line-height: 1.194; font-weight: 400; margin: 0; }
+.site-h1 { font-size: 64px; line-height: 1.194; font-weight: 400; margin: 0; }
 .site-body { font-size: calc(var(--u) * 24); line-height: 1.25; margin: 0; }
 .site-body + .site-body { margin-top: 1.25em; }
 .key { --key-surface: #fff; }
@@ -30,7 +31,7 @@ body {
 .footer a { color: inherit; }
 .footer-in {
   max-width: 1728px; margin: 0 auto; box-sizing: border-box;
-  padding: calc(var(--u) * 64);
+  padding: max(64px, calc(var(--u) * 64)) var(--side) calc(var(--u) * 64);   /* 64px at least at the top, below the 56px that peeks */
   display: flex; flex-direction: column; gap: calc(var(--u) * 411);
   font-size: calc(var(--u) * 24); line-height: 1.25;
 }
@@ -57,33 +58,44 @@ body {
 .footer-note { display: block; margin-top: .9em; font-size: max(11px, .58em); line-height: 1.35; opacity: .92; }
 
 /* ---------- home ---------- */
-.home .header { position: relative; z-index: 20; }
+/* the header lies over the top of the landing and drops in after the text sheet */
+.home .header { position: absolute; top: 0; left: 0; right: 0; z-index: 20; }
+.home .header.landing-pending { opacity: 0; visibility: hidden; }
+/* This Month is one screen under the header */
+@media (min-width: 769px) { .home .events { height: var(--screen, 100svh); min-height: 600px; } }
+.home .events .events-controls { display: none; } /* the month heading and calendar replace the arrows */
+/* The last screen of every page stops with the top 56px of the footer showing */
+.home main > [data-screen]:last-child { min-height: calc(var(--screen, 100svh) - 56px); display: flex; flex-direction: column; justify-content: center; }
+.home .community-photos { margin: 0; padding-bottom: 0; }
+main[data-screen] { min-height: calc(var(--screen, 100svh) - var(--hh, 95px) - 56px); }
 .events { margin: 0 auto; }
 
 /* ---------- vendors ---------- */
 .market { padding: 0; } /* the map runs to both edges of the window */
 .market-frame {
   display: block; width: 100%; border: 0; background: #fff;
-  height: clamp(520px, calc(100dvh - 150px), 940px);
+  height: max(760px, calc(min(100vw, 1728px) * 1160 / 1728));   /* title, then the whole drawing; the page scrolls to the legend */
 }
+@media (max-width: 900px) { .market-frame { height: clamp(640px, calc(100dvh - 95px), 1040px); } }
 /* phone: the map is held while the page scrolls along the waterfront (market.js) */
 .market.is-journey { height: calc(100vh + var(--journey)); height: calc(100svh + var(--journey)); }
 .is-journey .market-frame { position: sticky; top: 0; height: 100vh; height: 100svh; }
 .rent {
   display: grid; grid-template-columns: 1fr 1fr; gap: calc(var(--u) * 64);
-  padding: calc(var(--u) * 96) calc(var(--u) * 64) calc(var(--u) * 140);
+  padding: calc(var(--u) * 96) var(--side) calc(var(--u) * 140);
   align-items: start;
 }
 .rent-copy { display: flex; flex-direction: column; gap: calc(var(--u) * 36); align-items: flex-start; max-width: calc(var(--u) * 640); }
-.planner-frame { display: block; width: 100%; border: 0; height: calc(100dvh - 96px); min-height: 560px; background: #fff; }
+.planner-frame { display: block; width: 100%; border: 0; height: calc(100dvh - var(--hh, 95px) - 56px); min-height: 560px; background: #fff; }
 
 /* ---------- in the area ---------- */
+.area-map #stage > svg { overflow: visible; }   /* the shoreline runs past the drawing */
 /* the page is at least a window tall under the header, so the footer is always off screen at first */
 .area-page { min-height: 100vh; min-height: 100svh; }
-.area-head { padding: calc(var(--u) * 30) calc(var(--u) * 64) 0; }
+.area-head { padding: calc(var(--u) * 30) var(--side) 0; }
 .area-head .site-body { margin-top: calc(var(--u) * 16); max-width: calc(var(--u) * 520); }
 /* as wide as the window, or as wide as the window's height allows with the heading and the hint in view */
-.area-map { max-width: max(1360px, calc((100vh - 300px) * 2.41)); margin: 0 auto; padding: 12px clamp(12px, 1.6vw, 28px) calc(var(--u) * 48); }
+.area-map { max-width: max(1360px, calc((100vh - 300px) * 2.41)); margin: 0 auto; padding: 56px clamp(12px, 1.6vw, 28px) calc(var(--u) * 48); clip-path: inset(0 -100vw); }   /* the shoreline reaches the window edges */
 .area-map .scroll, .area-map .crop { overflow: visible; }
 .area-map .crop { position: relative; aspect-ratio: 400 / 166; }
 .area-map #stage { position: absolute; left: 0; width: 100%; top: -50.6%; aspect-ratio: 400 / 320; }
@@ -113,9 +125,9 @@ body {
 .contact-form .key { font-size: 18px; }
 .form-note { font-size: 14px; line-height: 1.35; color: #666664; margin: 0; }
 
-.board { overflow-x: clip; padding: calc(var(--u) * 64) calc(var(--u) * 64) calc(var(--u) * 80); }
+.board { overflow-x: clip; padding: calc(var(--u) * 64) var(--side) calc(var(--u) * 80); }
 .board .persona-deck { margin-top: calc(var(--u) * 48); }
-.partners { padding: calc(var(--u) * 64) calc(var(--u) * 64) calc(var(--u) * 164); }
+.partners { padding: calc(var(--u) * 64) var(--side) calc(var(--u) * 164); }
 .partners-row {
   border-top: 1px solid rgba(0,0,0,.14); padding-top: calc(var(--u) * 110);
   display: flex; align-items: center; justify-content: space-between; gap: 24px;
@@ -125,17 +137,36 @@ body {
 .partners-toronto { position: relative; }
 .partners-toronto img { position: absolute; display: block; width: 100%; height: 100%; }
 .partners-toronto span { position: absolute; display: block; }
+.partner { display: block; flex: none; color: inherit; text-decoration: none; transition: opacity 160ms ease; }
+.partner > * { display: block; }
+.partner:hover { opacity: .65; }
+.partner:focus-visible { outline: 1.5px solid #ff562c; outline-offset: 6px; }
+.board-sub { margin-top: calc(var(--u) * 16); }
+/* "Meet the Board" starts half out of the window, to say there is more below */
+@media (min-width: 901px) {
+  .contact-first[data-screen] { min-height: 0; height: max(calc(var(--u) * 600), calc(var(--screen, 100svh) - var(--hh, 95px) - var(--u) * 64 - 38px)); }
+}
 
 /* ---------- sign in ---------- */
+@media (min-width: 901px) { .frame.join-frame { height: max(calc(var(--u) * 700), calc(var(--screen, 100svh) - var(--hh, 95px) - 56px)); } }
 .join-list { margin: 0; padding-left: 1.5em; font-size: calc(var(--u) * 24); line-height: 1.25; }
 .join-form { display: flex; flex-direction: column; gap: 18px; align-items: flex-start; }
 .join-form .contact-form { width: 100%; }
+.join-form .contact-form .key { font-size: calc(18px * var(--key-size)); }   /* as on the home page */
+.join-bar { box-sizing: border-box; width: 100%; height: 44px; border: 1px solid #000; border-radius: 0; background: #fff; color: #000; font: inherit; font-size: 15px; cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 10px; transition: color 160ms ease, border-color 160ms ease, transform 130ms ease-out; }
+.join-bar svg { width: 18px; height: 18px; flex: none; }
+.join-bar:hover { color: #ff562c; border-color: #ff562c; }
+.join-bar:active { transform: scale(.99); }
+.join-have { margin: 0; font-size: 20px; font-weight: 400; line-height: 1.35; }
+.join-have a { color: #000; text-decoration: underline; text-underline-offset: .15em; transition: color 160ms ease; }
+.join-have a:hover { color: #ff562c; }
 
 /* ---------- narrow screens: Figma has no mobile frames, so the frames stack ---------- */
 @media (max-width: 900px) {
   .site-h1 { font-size: 36px; }
   .site-body, .join-list { font-size: 17px; }
   .frame { height: auto; padding: 28px 20px; display: flex; flex-direction: column; gap: 22px; overflow: visible; }
+  .frame.contact-first, .frame.join-frame { padding-top: 24px; }
   .frame.flush { padding: 0; }
   .at { position: static; width: auto; height: auto; }
   .at.pic img { height: auto; max-height: 70vh; }
@@ -150,7 +181,7 @@ body {
   .partners-row { padding-top: 40px; flex-wrap: wrap; justify-content: center; gap: 32px 40px; }
   .partners-docks { font-size: 44px; }
   .contact-form .row { flex-direction: column; gap: 18px; }
-  .footer-in { padding: 36px 20px; gap: 56px; font-size: 16px; }
+  .footer-in { padding: 64px 20px 36px; gap: 56px; font-size: 16px; }
   .footer-top, .footer-bottom { flex-direction: column; align-items: flex-start; gap: 32px; }
   .footer-brand { font-size: 44px; }
   .footer-cols { flex-direction: column; gap: 32px; }

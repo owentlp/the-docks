@@ -7,17 +7,18 @@
 <meta name="description" content="The Docks, Toronto's floating market at Queens Quay East. Student concept site.">
 <title>In the Area: The Docks</title>
 <link rel="stylesheet" href="shared/fonts.css">
-<link rel="stylesheet" href="buttons/key.css">
-<link rel="stylesheet" href="header/header.css">
-<link rel="stylesheet" href="site.css?v=2">
+<link rel="stylesheet" href="buttons/key.css?v=2">
+<link rel="stylesheet" href="header/header.css?v=12">
+<link rel="stylesheet" href="site.css?v=17">
+<link rel="stylesheet" href="shared/scroll.css?v=13">
 <style>
   /* from interactive-map/7-hairline-focus.html: line weights, greys, colours and focus */
   #stage[data-hairline] { --hairline-plate: #fff; --hairline-lo: #d6d6da; --hairline-mid: #a9a9b0; --hairline-edge: #83838b; --hairline-hi: #55555d; --hairline-stroke: 0.8; cursor: default; }
-  #stage[data-hairline] > svg g[data-place] .pink { fill: #f4b6c8; }
-  #stage[data-hairline] > svg g[data-place] .green { fill: #b7d9ad; }
-  #stage[data-hairline] > svg g[data-place] .yellow { fill: #f6da7c; }
-  #stage[data-hairline] > svg g[data-place] .blue { fill: #afd2ec; }
-  #stage[data-hairline] > svg g[data-place] .red { fill: #ee998e; }
+  #stage[data-hairline] > svg g[data-place] .pink { fill: #ff69b4; }
+  #stage[data-hairline] > svg g[data-place] .green { fill: #1fa84a; }
+  #stage[data-hairline] > svg g[data-place] .yellow { fill: #f5a800; }
+  #stage[data-hairline] > svg g[data-place] .blue { fill: #1b8ce3; }
+  #stage[data-hairline] > svg g[data-place] .red { fill: #ff4f3a; }
   #stage[data-hairline] > svg g[data-place] :is(path, ellipse) { transition: fill 450ms ease, stroke 450ms ease; }
   #stage[data-hairline] > svg g[data-place]:is(.on, .held) :is(path, ellipse) { fill: #8f8f97; stroke: #fff; }
   #stage[data-hairline] > svg g[data-place]:is(.on, .held) .sil { stroke: #66666e; }
@@ -33,7 +34,9 @@
   #stage[data-focus] { cursor: pointer; }
   #stage[data-hairline] > svg g[data-place].going :is(path, ellipse) { transition: fill 750ms ease-in-out, stroke 750ms ease-in-out; }
 </style>
-<link rel="stylesheet" href="map/area.css?v=3">
+<link rel="stylesheet" href="map/area.css?v=4">
+<link rel="stylesheet" href="shared/transitions.css?v=1">
+<script src="shared/transitions.js?v=1"></script>
 </head>
 <body>
 <section class="header" role="banner">
@@ -51,7 +54,7 @@
   </div>
 </section>
 
-<main class="area-page">
+<main data-screen class="area-page">
   <div class="site-wrap area-head">
     <h1 class="site-h1">In The Area</h1>
     <p class="site-body">Check out the action around The Docks.</p>
@@ -105,14 +108,14 @@
   </div>
 </footer>
 <script src="buttons/key.js"></script>
-<script src="header/header.js"></script>
-<script src="site.js"></script>
-<script src="shared/scroll-hold.js?v=7"></script>
+<script src="header/header.js?v=10"></script>
+<script src="site.js?v=13"></script>
 <script src="map/kernel.js"></script>
 <script src="map/sounds.js"></script>
 <script src="map/places.js?v=1"></script>
 <script src="map/cluster.js?v=2"></script>
 <script src="map/focus.js?v=3"></script>
-<script src="map/quay-clean.js?v=3"></script>
+<script src="map/quay-clean.js?v=10"></script>
+<script src="shared/scroll.js?v=13"></script>
 </body>
 </html>

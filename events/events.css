@@ -1,6 +1,6 @@
 /* ==========================================================================
-   Events - "This Month" Silk Wave Section (Final Production Stylesheet)
-   Scoped strictly to .events - affects nothing outside <section class="events">.
+   Events — "This Month" Silk Wave Section (Final Production Stylesheet)
+   Scoped strictly to .events — affects nothing outside <section class="events">.
    Reference: Figma node 126:159 (Queens Quay East · The Docks)
    ========================================================================== */
 
@@ -19,8 +19,9 @@
   --events-card-overhang: 28px;
 
   position: relative;
-  width: 100%;   /* edge to edge, like the header above it */
-  margin: 0;
+  width: 100%;
+  max-width: 1728px;
+  margin: 0 auto;
   height: 100vh;
   height: 100svh;
   min-height: 760px;
@@ -30,33 +31,10 @@
   background: var(--events-bg);
   color: var(--events-ink);
   font-family: var(--events-font-sans);
-  overflow-x: clip;   /* only the faint guide circle passes the window edge */
-  overflow-y: visible;
+  overflow: hidden;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
   text-rendering: optimizeLegibility;
-}
-
-/* Page-held scroll, first time through only (class set by events.js). The section sticks to the
-   window while the spacer after it scrolls past. --events-travel is in hundredths of the window. */
-.events-track { position: relative; }
-.events-track--held .events { position: sticky; top: 0; }
-.events-track--held::after {
-  content: "";
-  display: block;
-  height: calc(var(--events-travel) * 1vh);
-  height: calc(var(--events-travel) * 1svh);
-}
-
-/* fills the window wherever it can be held, held or not, so ending the hold changes nothing */
-@media (min-width: 769px) and (min-height: 620px) {
-  .events {
-    height: 100vh;
-    height: 100lvh;
-    min-height: 0;
-    max-height: none;
-    padding-bottom: calc(100lvh - 100svh);
-  }
 }
 
 .events,
@@ -97,126 +75,11 @@
   max-width: 378px;
 }
 
-/* ---------- dotted calendar ---------- */
-.events-cal {
-  --events-cal-cell: 34px;
-  width: 300px;
-  margin-left: 4px;
-}
-.events-cal-head {
+.events-controls {
   display: flex;
   align-items: center;
-  gap: 4px;
-  width: calc(var(--events-cal-cell) * 7);
-  margin-bottom: 10px;
+  gap: 10px;
 }
-/* 11px: the width from a column's edge to its dot, so type and dots share a left edge */
-.events-cal-title { margin: 0 auto 0 0; padding-left: 11px; font-size: 18px; line-height: 1.2; }
-.events-cal-week,
-.events-cal-days { display: grid; grid-template-columns: repeat(7, var(--events-cal-cell)); }
-.events-cal-week { font-size: 11px; line-height: 20px; text-align: center; color: var(--events-ink-muted); }
-.events-cal-days { grid-auto-rows: 26px; align-content: start; height: 156px; }   /* room for six weeks */
-
-.events-cal-day {
-  appearance: none;
-  display: grid;
-  place-items: center;
-  margin: 0;
-  padding: 0;
-  border: 0;
-  background: none;
-  outline: none;
-  -webkit-tap-highlight-color: transparent;
-}
-.events-cal-day::before {
-  content: "";
-  width: 6px;
-  height: 6px;
-  border-radius: 50%;
-  background: #d6d6d4;
-  transition: transform 260ms var(--events-ease-out), box-shadow 260ms var(--events-ease-out);
-}
-button.events-cal-day { cursor: pointer; }
-button.events-cal-day::before { width: 12px; height: 12px; background: var(--events-color); }
-/* the event whose card is open: larger, with a ring */
-.events-cal-day[aria-current]::before {
-  transform: scale(1.17);
-  box-shadow: 0 0 0 2px var(--events-bg), 0 0 0 3.5px var(--events-color);
-}
-.events-cal-day:focus-visible::before { box-shadow: 0 0 0 2px var(--events-bg), 0 0 0 4px var(--events-ink); }
-@media (hover: hover) and (pointer: fine) {
-  button.events-cal-day:not([aria-current]):hover::before { transform: translateY(-3px) scale(1.17); }
-}
-
-/* ---------- RSVP and newsletter ---------- */
-.events-signup-line {
-  display: flex;
-  align-items: baseline;
-  justify-content: space-between;
-  gap: 12px;
-  min-height: 18px;
-  margin: 4px 0 10px;
-  padding-left: 11px;
-  font-size: 14px;
-  line-height: 18px;
-}
-.events-signup-note { margin: 0; }
-.events-signup-cancel {
-  margin: 0;
-  padding: 0;
-  border: 0;
-  background: none;
-  font: inherit;
-  color: var(--events-ink-muted);
-  text-decoration: underline;
-  text-underline-offset: 3px;
-  cursor: pointer;
-}
-.events-signup-buttons { display: flex; gap: 14px; height: 52px; }
-.events-cal .key { --key-surface: #fff; flex: 1; min-width: 0; height: 52px; padding-inline: 0; font-size: 16px; }
-.events-form {
-  display: flex;
-  align-items: center;
-  height: 52px;
-  padding: 0 6px 0 22px;
-  border: 1px solid rgba(0, 0, 0, 0.2);
-  border-radius: 26px;
-  transition: border-color 160ms ease;
-}
-.events-form:focus-within { border-color: var(--events-ink); }
-.events-form-input {
-  flex: 1;
-  min-width: 0;
-  height: 100%;
-  margin: 0;
-  padding: 0;
-  border: 0;
-  outline: none;
-  background: none;
-  font: 400 16px/1.2 var(--events-font-sans);
-  color: var(--events-ink);
-}
-.events-form-input::placeholder { color: var(--events-ink-muted); opacity: 1; }
-.events-form-send {
-  flex: none;
-  display: grid;
-  place-items: center;
-  width: 38px;
-  height: 38px;
-  margin: 0;
-  padding: 0;
-  border: 0;
-  border-radius: 50%;
-  background: var(--events-ink);
-  color: #fff;
-  cursor: pointer;
-  transition: transform 120ms var(--events-ease-out);
-}
-.events-form-send:active { transform: scale(0.93); }
-.events-nav-btn:focus-visible,
-.events-form-send:focus-visible,
-.events-signup-cancel:focus-visible { outline: 1.5px solid var(--events-ink); outline-offset: 3px; }
-.events [hidden] { display: none; }
 
 .events-nav-btn {
   appearance: none;
@@ -225,8 +88,8 @@ button.events-cal-day::before { width: 12px; height: 12px; background: var(--eve
   width: 36px;
   height: 36px;
   border-radius: 50%;
-  border: 0;
-  background: none;
+  border: 1px solid rgba(0, 0, 0, 0.14);
+  background: #ffffff;
   color: var(--events-ink);
   display: grid;
   place-items: center;
@@ -235,12 +98,14 @@ button.events-cal-day::before { width: 12px; height: 12px; background: var(--eve
   user-select: none;
   transition:
     transform 120ms var(--events-ease-out),
-    background-color 160ms ease;
+    background-color 160ms ease,
+    border-color 160ms ease;
 }
 
 @media (hover: hover) and (pointer: fine) {
   .events-nav-btn:hover:not(:disabled) {
     background: #f5f5f4;
+    border-color: rgba(0, 0, 0, 0.28);
   }
 }
 
@@ -253,22 +118,23 @@ button.events-cal-day::before { width: 12px; height: 12px; background: var(--eve
   cursor: default;
 }
 
-/* read out by screen readers, the calendar shows it to everyone else */
 .events-counter {
-  position: absolute;
-  width: 1px;
-  height: 1px;
-  overflow: hidden;
-  clip-path: inset(50%);
-  white-space: nowrap;
+  font-size: 13px;
+  font-variant-numeric: tabular-nums;
+  color: var(--events-ink-muted);
+  margin-left: 4px;
+  user-select: none;
 }
 
 /* Right Column: isolated Silk Wave semicircle stage */
 .events-right {
   position: relative;
   height: 100%;
+  overflow: hidden;
+  overscroll-behavior: contain;
+  cursor: ns-resize;
   -webkit-tap-highlight-color: transparent;
-  touch-action: pan-y pinch-zoom;
+  touch-action: pan-x;
 }
 
 .events-month {
@@ -289,6 +155,7 @@ button.events-cal-day::before { width: 12px; height: 12px; background: var(--eve
   position: relative;
   width: 100%;
   height: 100%;
+  overflow: hidden;
 }
 
 .events-arc-guide {
@@ -345,26 +212,6 @@ button.events-cal-day::before { width: 12px; height: 12px; background: var(--eve
   .events-item:not(.events-item--active):hover .events-bubble {
     box-shadow: 0 14px 30px -8px rgba(0, 0, 0, 0.3);
   }
-}
-
-/* The lift itself is in events.js. This keeps the pointer on a bubble that has risen away from it. */
-.events-item--lifted .events-bubble::after {
-  content: "";
-  position: absolute;
-  inset: 0 0 -20px;
-  border-radius: 50px;
-}
-
-.events-item--lifted .events-card-shell::after {
-  content: "";
-  position: absolute;
-  inset: 100% 0 -12px;
-}
-
-.events-bubble:focus { outline: none; }
-.events-bubble:focus-visible {
-  outline: 2px solid var(--events-ink);
-  outline-offset: 3px;
 }
 
 /* Collapsed Event Label beside inactive date bubbles */
@@ -489,31 +336,185 @@ button.events-cal-day::before { width: 12px; height: 12px; background: var(--eve
   color: #ffffff;
 }
 
-.events-card-rsvp {
+/* RSVP link and the email sign-up it unfurls into (Figma node 166:283) */
+.events-card-body:has(.events-signup) {
+  padding-top: 11px;
+  padding-bottom: 6px;
+}
+
+.events-card-copy:has(.events-signup) {
+  gap: 6px;
+  min-width: 0; /* let the bar narrow instead of widening the column */
+}
+
+.events-signup {
+  position: relative;
+  width: 190px;
+  max-width: 100%;
+  height: 33px;
+}
+
+.events-signup button,
+.events-signup input {
   margin: 0;
   padding: 0;
+  border: 0;
+  background: none;
+  color: #ffffff;
+  font-family: inherit;
+}
+
+.events-signup button {
+  cursor: pointer;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.events-signup .events-card-rsvp {
+  position: absolute;
+  left: 0;
+  top: 4px;
+  z-index: 2;
   font-size: 15px;
   font-weight: 400;
-  color: #ffffff;
+  line-height: 18px;
+  white-space: nowrap;
   text-decoration: underline;
   text-underline-offset: 3px;
-  width: fit-content;
-  cursor: pointer;
-  background: none;
-  border: 0;
-  font-family: inherit;
-  -webkit-tap-highlight-color: transparent;
-  transition: opacity 150ms ease, transform 120ms var(--events-ease-out);
+  transform-origin: left top;
+}
+
+.events-signup-form {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 100%;
+  height: 33px;
+  margin: 0;
+  visibility: hidden;
+  transform-origin: 50% 0;
+}
+
+.events-signup-shell {
+  position: absolute;
+  left: 0;
+  top: 0;
+  border: 1px solid #ffffff;
+  border-radius: 41px;
+  pointer-events: none;
+}
+
+.events-signup-form:focus-within .events-signup-shell {
+  box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.35);
+}
+
+.events-signup--invalid .events-signup-shell {
+  box-shadow: 0 0 0 1.5px #ffffff;
+}
+
+.events-signup-field {
+  position: absolute;
+  left: 16px;
+  right: 38px;
+  top: 0;
+  height: 33px;
+  overflow: hidden;
+}
+
+.events-signup .events-signup-input {
+  width: 100%;
+  height: 33px;
+  border-radius: 0;
+  outline: none;
+  font-size: 16px; /* 16px or more stops iOS zooming on focus */
+  line-height: 33px;
+  cursor: text;
+  user-select: text;
+  -webkit-user-select: text;
+}
+
+.events-signup-input::placeholder {
+  color: #ffffff;
+  opacity: 1;
+}
+
+.events-signup-input:focus::placeholder {
+  opacity: 0.65;
+}
+
+.events-signup--invalid .events-signup-input {
+  text-decoration: underline wavy rgba(255, 255, 255, 0.7);
+  text-underline-offset: 4px;
+}
+
+.events-signup-thanks {
+  position: absolute;
+  inset: 0;
+  font-size: 14px;
+  line-height: 32px;
+  white-space: nowrap;
+  pointer-events: none;
+  opacity: 0;
+}
+
+.events-signup .events-signup-go {
+  position: absolute;
+  left: 0;
+  top: 2px;
+  width: 29px;
+  height: 29px;
+}
+
+.events-signup-go::after {
+  content: "";
+  position: absolute;
+  inset: -7px;
+  border-radius: 50%;
+}
+
+.events-signup .events-card-rsvp:focus-visible,
+.events-signup .events-signup-go:focus-visible {
+  outline: 2px solid #ffffff;
+  outline-offset: 3px;
+  border-radius: 20px;
+}
+
+.events-signup-disc {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  background: #097a09;
+  opacity: 0;
+}
+
+.events-signup-go svg {
+  position: relative;
+  display: block;
+  overflow: hidden;
+  border-radius: 50%;
+  stroke: #ffffff;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.events-signup-ring,
+.events-signup-arrow {
+  stroke-width: 1;
+}
+
+.events-signup-check {
+  stroke-width: 2;
+  opacity: 0;
 }
 
 @media (hover: hover) and (pointer: fine) {
-  .events-card-rsvp:hover {
-    opacity: 0.82;
+  .events-signup .events-card-rsvp:hover {
+    text-decoration-thickness: 2px;
   }
-}
 
-.events-card-rsvp:active {
-  transform: scale(0.95);
+  .events-signup-go:hover svg {
+    filter: drop-shadow(0 1px 4px rgba(80, 10, 0, 0.28));
+  }
 }
 
 /* Reduced motion: gentle opacity feedback only */
@@ -559,27 +560,17 @@ button.events-cal-day::before { width: 12px; height: 12px; background: var(--eve
     --events-badge-size: 68px;
     --events-card-overhang: 18px;
 
-    display: flex;
-    flex-direction: column;
     height: auto;
-    min-height: 0;
+    min-height: 100svh;
     max-height: none;
+    grid-template-columns: 1fr;
+    grid-template-rows: auto 1fr;
   }
 
-  /* heading, then the cards, then the calendar */
-  .events-left { display: contents; }
-  .events-intro { padding: 36px 20px 0; }
-  .events-right { order: 1; }
-  .events-cal {
-    --events-cal-cell: calc((100vw - 40px) / 7);
-    order: 2;
-    width: auto;
-    margin: 0 20px;
-    padding: 12px 0 56px;
+  .events-left {
+    padding: 36px 20px 18px 20px;
+    gap: 18px;
   }
-  .events-cal-title,
-  .events-signup-line { padding-left: 0; }
-  .events-cal-days { grid-auto-rows: 34px; height: 204px; }
 
   .events-heading {
     font-size: 40px;
@@ -597,11 +588,11 @@ button.events-cal-day::before { width: 12px; height: 12px; background: var(--eve
   }
 
   .events-right {
-    height: calc(100svh - 128px);
-    min-height: 480px;
+    height: 64svh;
+    min-height: 500px;
     max-height: 640px;
+    cursor: grab;
   }
-
 
   .events-month {
     top: 12px;
@@ -640,7 +631,12 @@ button.events-cal-day::before { width: 12px; height: 12px; background: var(--eve
     line-height: 1.26;
   }
 
-  .events-card-rsvp {
+  .events-card-body:has(.events-signup) {
+    padding-top: 10px;
+    padding-bottom: 6px;
+  }
+
+  .events-signup .events-card-rsvp {
     font-size: 13.5px;
   }
 }

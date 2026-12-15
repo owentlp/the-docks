@@ -1,67 +1,74 @@
-/* Landing intro on the home page. Values from landing/shared.css and landing/reference.html.
-   Changed for the site: the reset is kept inside .runway, the stage sits under the header,
-   the runway is shorter, and the sheet carries the "Check out our vendors" button. */
-
-.runway {
-  --paper: #ffffff;
-  --ink: #000000;
-  --accent: #e9611c;
-  --font-display: "PP Neue Montreal", "Neue Montreal", "Helvetica Neue", Helvetica, Arial, sans-serif;
-  --sheet-height: clamp(232px, 32dvh, 324px);
-  --stage-h: calc(100dvh - var(--hh, 95px));
+/* Landing: line drawing, render, text sheet, then the header. Everything is inside section.landing. */
+.landing {
   position: relative;
-  height: calc(var(--stage-h) + 45dvh);
-  background: var(--paper);
-  color: var(--ink);
-  font-family: var(--font-display);
-  text-rendering: optimizeLegibility;
+  isolation: isolate;
+  overflow: hidden;
+  height: 100svh;
+  min-height: 480px;
+  container: landing / size;
+  background: #fff;
+  color: #000;
+  font-family: "PP Neue Montreal", "Helvetica Neue", Helvetica, Arial, sans-serif;
+  font-weight: 400;
+  -webkit-font-smoothing: antialiased;
+  -webkit-tap-highlight-color: transparent;
 }
-.runway, .runway *, .runway *::before, .runway *::after { box-sizing: border-box; margin: 0; padding: 0; }
+.landing *, .landing *::before, .landing *::after { box-sizing: border-box; }
 
-.runway .stage {
-  position: sticky; top: 0; width: 100%; height: var(--stage-h);
-  overflow: hidden; background: var(--paper); isolation: isolate;
-}
-.runway .art-viewport { position: absolute; inset: 0; overflow: hidden; will-change: transform; transform-origin: center 42%; }
-.runway .art-canvas {
-  position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%);
-  width: max(100%, calc(var(--stage-h) * 1728 / 800));
-  height: max(100%, calc(100vw * 800 / 1728));
+/* Drawing and render share one 1728 x 800 canvas that always covers the section */
+.landing-art { position: absolute; inset: 0; overflow: hidden; }
+.landing-canvas {
+  position: absolute; top: 50%; left: 50%; transform: translate(-50%, calc(-50% + 32px));   /* 32px lower, to give the header room */
+  width: max(100cqw, calc(100cqh * 1728 / 800));
   aspect-ratio: 1728 / 800;
 }
-.runway .layer-svg, .runway .layer-render { position: absolute; inset: 0; pointer-events: none; }
-.runway .layer-svg { z-index: 2; will-change: opacity, transform; mix-blend-mode: multiply; }
-.runway .vendor-svg { display: block; width: 100%; height: 100%; }
-.runway .layer-render { z-index: 3; opacity: 0; will-change: opacity, transform, filter, clip-path; }
-.runway .layer-render img {
+.landing-sketch, .landing-render { position: absolute; inset: 0; pointer-events: none; }
+.landing-sketch { z-index: 2; mix-blend-mode: multiply; }
+.landing-sketch svg { display: block; width: 100%; height: 100%; }
+.landing-render { z-index: 3; opacity: 0; }
+.landing-photo {
   position: absolute; left: 0; top: -13.25%; width: 99.942%; height: 123.25%;
   max-width: none; object-fit: cover; display: block; user-select: none; -webkit-user-drag: none;
 }
 
-.runway .white-sheet {
-  position: absolute; left: 0; right: 0; bottom: -2px; z-index: 10;   /* 2px past the edge, or a hairline of the artwork shows under it */
-  min-height: var(--sheet-height); background: var(--paper);
-  transform: translate3d(0, 102%, 0); will-change: transform;
+/* Text sheet */
+.landing-sheet {
+  position: absolute; left: 0; right: 0; bottom: 0; z-index: 10;
+  min-height: clamp(232px, 32cqh, 324px);
+  display: grid;
+  grid-template-columns: minmax(220px, 37.5%) minmax(0, 1fr);
+  column-gap: clamp(20px, 3.2cqw, 56px);
+  row-gap: 14px;
+  align-content: start;
+  align-items: start;
+  padding: clamp(22px, 3.1cqh, 34px) var(--side, 96px) clamp(24px, 3.4cqh, 36px);
+  background: #fff;
   border-top: 1px solid rgba(0, 0, 0, 0.04);
+  transform: translate3d(0, 102%, 0);
 }
-.runway .sheet-inner {
-  width: 100%; height: 100%;
-  padding: clamp(22px, 3.1dvh, 34px) clamp(24px, 3.7vw, 64px) clamp(24px, 3.4dvh, 36px);
-  display: grid; grid-template-columns: minmax(220px, 37.5%) minmax(0, 1fr);
-  column-gap: clamp(20px, 3.2vw, 56px); row-gap: 14px; align-items: start;
-}
-.runway .sheet-title {
-  font-weight: 400; font-size: clamp(2rem, 3.7vw, 4rem); line-height: 1.194; letter-spacing: -0.015em;
-  opacity: 0; will-change: transform, opacity, filter;
-}
-.runway .sheet-body-wrap { max-width: 961px; padding-top: clamp(0px, 0.7dvh, 7px); }
-.runway .sheet-body {
-  font-weight: 400; font-size: clamp(0.95rem, 1.389vw, 1.5rem); line-height: 1.25;
-  text-wrap: pretty; opacity: 0; will-change: transform, opacity, filter;
-}
-.runway .sheet-action { margin-top: clamp(14px, 2dvh, 22px); }
-.runway .sheet-action .key { padding: calc(var(--key-d) * 2px) 2.25em 0; font-size: 18px; }   /* the reset above clears the key's own padding */
+/* keeps white underneath if the rise ever overshoots */
+.landing-sheet::after { content: ""; position: absolute; left: 0; right: 0; top: 100%; height: 80px; background: #fff; }
 
-@media (max-width: 700px) {
-  .runway .sheet-inner { grid-template-columns: 1fr; }
+.landing-title {
+  margin: 0; font-weight: 400;
+  font-size: clamp(2rem, 3.7cqw, 4rem); line-height: 1.194; letter-spacing: -0.015em;
+  opacity: 0;
+}
+.landing-accent { font-style: italic; color: #ff562c; }
+.landing-text {
+  margin: 0; padding-top: clamp(0px, 0.7cqh, 7px); max-width: 961px;
+  font-size: clamp(0.95rem, 1.389cqw, 1.5rem); line-height: 1.25; text-wrap: pretty;
+  opacity: 0;
+}
+
+/* the text column, then the way through to the vendors */
+.landing-more { opacity: 0; }
+.landing-more .landing-text { opacity: 1; }
+.landing-action { margin-top: clamp(14px, 2.2cqh, 22px); }
+.landing-action .key { font-size: 20px; min-width: 0; height: 2.7em; padding-left: 1.7em; padding-right: 1.7em; }   /* sized to the one word */
+
+@container landing (max-width: 860px) {
+  .landing-sheet { grid-template-columns: 1fr; row-gap: 10px; min-height: 0; padding: 24px 20px 28px; }
+  .landing-title { font-size: clamp(1.75rem, 7cqw, 2.5rem); }
+  .landing-text { font-size: clamp(0.92rem, 3.6cqw, 1.08rem); line-height: 1.38; }
 }

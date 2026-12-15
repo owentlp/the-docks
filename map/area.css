@@ -1,7 +1,7 @@
 /* In the Area: the pop-up pieces, the path highlight and the place buttons.
    Base rules for the map are in site.css (.area-map) and in the page head. */
 .area-map { position: relative; --area-ease: cubic-bezier(.22, 1, .36, 1); --area-line: #d6d6da; }
-#stage[data-hairline] > svg g[data-place] .orange { fill: #ffb9a1; }
+#stage[data-hairline] > svg g[data-place] .orange { fill: #ff7a3d; }
 
 /* the stage is taller than the map: its empty top lies over the page's header and heading,
    so it lets the pointer through, except over the map band (.pane) and the drawn places */
@@ -52,12 +52,12 @@
   --hairline-plate: #fff; --hairline-lo: #d6d6da; --hairline-mid: #a9a9b0; --hairline-edge: #83838b; --hairline-hi: #55555d; --hairline-stroke: .8;
 }
 .area-drawn svg { display: block; width: 100%; height: 100%; opacity: .5; }
-.area-drawn svg .pink { fill: #f4b6c8; }
-.area-drawn svg .green { fill: #b7d9ad; }
-.area-drawn svg .yellow { fill: #f6da7c; }
-.area-drawn svg .blue { fill: #afd2ec; }
-.area-drawn svg .red { fill: #ee998e; }
-.area-drawn svg .orange { fill: #ffb9a1; }
+.area-drawn svg .pink { fill: #ff69b4; }
+.area-drawn svg .green { fill: #1fa84a; }
+.area-drawn svg .yellow { fill: #f5a800; }
+.area-drawn svg .blue { fill: #1b8ce3; }
+.area-drawn svg .red { fill: #ff4f3a; }
+.area-drawn svg .orange { fill: #ff7a3d; }
 .area-soon { position: absolute; left: 0; bottom: 0; padding: 4px 9px 6px; color: #55555d; font-size: 12px; line-height: 1.2; }
 .area-shut { display: none; }
 

@@ -1,14 +1,11 @@
 /* ==========================================================================
-   Events - "This Month" Silk Wave Section (Final Production Script)
+   Events — "This Month" Silk Wave Section (Final Production Script)
    - Scoped strictly to <section class="events"> (no global leaks or side effects)
    - Silk Wave scroll @ 45% stickiness
    - Liquid Cushion tap @ 10% intensity, 800ms duration, 15% tap placement
    - 02 Soft Blip tap sound @ 25% volume (Web Audio API, zero audio files)
-   - Page-held scroll: .events-track is taller than the window and the section is
-     sticky inside it, so ordinary page scrolling (wheel, trackpad, keys, touch)
-     steps through the events. The hold itself is shared/scroll-hold.js.
-   - Hover or keyboard focus lifts a bubble
-   - In windows too short to hold the section, swipe and buttons work as before
+   - RSVP email sign-up: Liquid Stretch unfurl, Roll Up checkmark
+   - Full mouse, trackpad, keyboard, and phone touch support
    ========================================================================== */
 
 (() => {
@@ -21,6 +18,16 @@
   const TAP_PLACEMENT = 15;
   const SOUND_VOLUME = 0.25;
 
+  // RSVP email sign-up, study 4D Roll Up (there is no sending pause)
+  const SIGNUP = {
+    openMs: 640,
+    delayMs: 120,
+    checkMs: 800,
+    intensity: 0.45,
+    press: 0.55,
+    width: 190, // narrower when the card's text column is
+  };
+
   const SILK_ANIM = {
     bloomStiff: 58,
     bloomDamp: 14.8,
@@ -29,27 +36,11 @@
     angleStep: 0.6,
   };
 
-  // Page-held scroll. One event takes STEP_VH of window height to scroll through.
-  // Keep STEP_VH near 0.8: Page Down moves 0.875 of a window, so it lands on the next event.
-  const HOLD_QUERY =
-    "(min-width: 769px) and (min-height: 620px), (max-width: 768px) and (min-height: 640px)";
-  const STEP_VH = 0.8;
-  const LEAD = 0.1; // rest before the first event moves, in events
-  const TAIL = 0.15; // rest after the last event arrives, in events
-
-  // Hover lift
-  const LIFT = { rise: 18, cardRise: 10, grow: 0.08, stiff: 190, damp: 24 };
-
-  const YEAR = 2026;
-  const MONTH = 5; // June, counted from 0
-  const STORE = "docks-events"; // sign-ups are kept on this device only, nothing is sent
-
-  // June events (Figma node 126:159) - all relative asset paths
+  // June events (Figma node 126:159) — all relative asset paths
   const EVENTS = [
     {
       id: "salsa",
       date: "1-3",
-      days: [1, 2, 3],
       monthDay: "June 1–3 · Free Workshop",
       title: "Salsa in the Park",
       titleHtml: "Salsa in<br>the Park",
@@ -63,7 +54,6 @@
     {
       id: "tall-ships",
       date: "8",
-      days: [8],
       monthDay: "June 8 · Waterfront Parade",
       title: "Tall Ships",
       titleHtml: "Tall<br>Ships",
@@ -77,7 +67,6 @@
     {
       id: "jazz-fest",
       date: "16-17",
-      days: [16, 17],
       monthDay: "June 16–17 · Live Music",
       title: "Jazz Fest",
       titleHtml: "Jazz<br>Fest",
@@ -91,7 +80,6 @@
     {
       id: "weaving",
       date: "30",
-      days: [30],
       monthDay: "June 30 · Community Craft",
       title: "Weaving Workshop",
       titleHtml: "Weaving<br>Workshop",
@@ -201,15 +189,12 @@
       return ctx;
     }
 
-    return function play(panNorm) {
-      // Browsers refuse sound before the first real tap or key
-      const activation = navigator.userActivation;
-      if (!ctx && activation && !activation.hasBeenActive) return;
+    return function play(panNorm, pitch = 1) {
       const audioCtx = ensureContext();
       if (!audioCtx || !masterGain || !reverbNode) return;
 
       const t = audioCtx.currentTime + 0.003;
-      const drift = 1 + (Math.random() - 0.5) * 0.04;
+      const drift = pitch * (1 + (Math.random() - 0.5) * 0.04);
 
       const input = audioCtx.createGain();
       const panner =
@@ -271,148 +256,246 @@
     };
   })();
 
-  // Dotted calendar with the RSVP and newsletter sign-ups under it
-  function initCalendar(section, { pick, current }) {
-    const $ = (name) => section.querySelector(`[data-events-${name}]`);
-    const box = $("cal");
-    if (!box) return { show() {}, open() {} };
-    const title = $("cal-title");
-    const grid = $("cal-days");
-    const note = $("note");
-    const cancel = $("cancel");
-    const buttons = $("buttons");
-    const form = $("form");
-    const field = form.querySelector("input");
-    const [rsvpBtn, newsBtn] = buttons.children;
-
-    let month = new Date(YEAR, MONTH, 1);
-    let openFor = null; // { kind, idx } while the email field is showing
-
-    let saved = { rsvp: {}, news: null };
-    try {
-      saved = { ...saved, ...JSON.parse(localStorage.getItem(STORE)) };
-    } catch {}
-    const save = () => {
-      try {
-        localStorage.setItem(STORE, JSON.stringify(saved));
-      } catch {}
-    };
-
-    const isJune = () => month.getFullYear() === YEAR && month.getMonth() === MONTH;
-    const listed = (ev) => `You’re on the list for ${ev.title}.`;
-    const say = (text) => (note.textContent = text);
-
-    function draw() {
-      const label = month.toLocaleString("en-CA", { month: "long" });
-      title.textContent = `${label} ${month.getFullYear()}`;
-      const count = new Date(month.getFullYear(), month.getMonth() + 1, 0).getDate();
-      const days = [];
-      for (let d = 1; d <= count; d++) {
-        const i = isJune() ? EVENTS.findIndex((ev) => ev.days.includes(d)) : -1;
-        const el = document.createElement(i < 0 ? "span" : "button");
-        el.className = "events-cal-day";
-        if (d === 1) el.style.gridColumnStart = month.getDay() + 1;
-        if (i >= 0) {
-          el.type = "button";
-          el.style.setProperty("--events-color", EVENTS[i].color);
-          el.setAttribute("aria-label", `${label} ${d}, ${EVENTS[i].title}`);
-          el.dataset.event = i;
-          el.addEventListener("click", () => pick(i));
-        }
-        days.push(el);
+  // RSVP link that unfurls into an email sign-up (Figma node 166:283)
+  function createSignup(ev, section) {
+    const seg = (v, a, b) => clamp((v - a) / (b - a), 0, 1);
+    const spring = () => ({ v: 0, vel: 0, to: 0 });
+    function stepSpring(s, dt, response, bounce) {
+      const k = (2 * Math.PI / response) ** 2;
+      const c = 4 * Math.PI * (1 - bounce) / response;
+      for (let i = 0, h = dt / 4; i < 4; i++) {
+        s.vel += ((s.to - s.v) * k - s.vel * c) * h;
+        s.v += s.vel * h;
       }
-      grid.replaceChildren(...days);
+      if (Math.abs(s.to - s.v) < 0.0005 && Math.abs(s.vel) < 0.005) {
+        s.v = s.to;
+        s.vel = 0;
+        return false;
+      }
+      return true;
     }
 
-    function update() {
-      const ev = EVENTS[current()];
-      grid.querySelectorAll("[data-event]").forEach((el) => {
-        if (+el.dataset.event === current()) el.setAttribute("aria-current", "true");
-        else el.removeAttribute("aria-current");
+    const el = document.createElement("div");
+    el.className = "events-signup";
+    el.innerHTML = `
+      <button class="events-card-rsvp" type="button" data-events-rsvp="${ev.id}" aria-expanded="false">${ev.rsvp}</button>
+      <form class="events-signup-form" novalidate inert>
+        <span class="events-signup-shell" aria-hidden="true"></span>
+        <span class="events-signup-field">
+          <input class="events-signup-input" type="email" name="email" autocomplete="email" placeholder="Email Address" aria-label="Email address for ${ev.title}">
+          <span class="events-signup-thanks" role="status"></span>
+        </span>
+        <button class="events-signup-go" type="submit" aria-label="Sign up">
+          <span class="events-signup-disc"></span>
+          <svg viewBox="0 0 29 29" width="29" height="29" fill="none" aria-hidden="true">
+            <circle class="events-signup-ring" cx="14.5" cy="14.5" r="14" />
+            <path class="events-signup-arrow" d="M9 14.5 H21.2 M17.9 11 L21.4 14.5 L17.9 18" />
+            <path class="events-signup-check" d="M9.2 14.8 L13 18.6 L20.2 11" />
+          </svg>
+        </button>
+      </form>`;
+
+    const q = (sel) => el.querySelector(sel);
+    const link = q(".events-card-rsvp");
+    const form = q(".events-signup-form");
+    const shell = q(".events-signup-shell");
+    const field = q(".events-signup-field");
+    const input = q(".events-signup-input");
+    const thanks = q(".events-signup-thanks");
+    const go = q(".events-signup-go");
+    const disc = q(".events-signup-disc");
+    const ring = q(".events-signup-ring");
+    const arrow = q(".events-signup-arrow");
+    const check = q(".events-signup-check");
+
+    const open = spring();
+    const content = spring();
+    const done = spring();
+    const shake = spring();
+    const pressLink = spring();
+    const pressGo = spring();
+    const pressBar = spring();
+    const tap = { x: 0, y: 0 };
+    let state = "closed";
+    let contentIn = 0; // seconds until the field fades in
+    let dirty = false;
+
+    function reset() {
+      [open, content, done, shake, pressLink, pressGo, pressBar].forEach((s) => {
+        s.v = s.vel = s.to = 0;
       });
-      rsvpBtn.textContent = saved.rsvp[ev.id] ? "RSVP’d" : "RSVP";
-      newsBtn.textContent = saved.news ? "Subscribed" : "Subscribe";
-      section.querySelectorAll("[data-events-rsvp]").forEach((el) => {
-        const own = EVENTS.find((e) => e.id === el.dataset.eventsRsvp);
-        el.textContent = saved.rsvp[own.id] ? "You’re on the list" : own.rsvp;
+      state = "closed";
+      contentIn = 0;
+      input.value = "";
+      input.readOnly = false;
+      thanks.textContent = "";
+      form.inert = true;
+      link.inert = false;
+      link.setAttribute("aria-expanded", "false");
+      el.classList.remove("events-signup--invalid");
+      dirty = true;
+    }
+
+    function bindPress(target, s) {
+      target.addEventListener("pointerdown", (e) => {
+        const r = target.getBoundingClientRect();
+        tap.x = clamp(((e.clientX - r.left) / r.width) * 2 - 1, -1, 1);
+        tap.y = clamp(((e.clientY - r.top) / r.height) * 2 - 1, -1, 1);
+        s.to = 1;
+        s.vel += 9; // so a very quick tap still reads as a press
+        dirty = true;
       });
-      // the line above the buttons: where things stand, or what the open field is for
-      if (openFor) return;
-      if (!isJune()) say("Nothing listed yet");
-      else say(saved.rsvp[ev.id] ? listed(ev) : "");
+      ["pointerup", "pointercancel", "pointerleave"].forEach((type) =>
+        target.addEventListener(type, () => {
+          if (!s.to) return;
+          s.to = 0;
+          dirty = true;
+        })
+      );
     }
 
-    function open(kind, idx = current()) {
-      const ev = EVENTS[idx];
-      if (kind === "rsvp" && saved.rsvp[ev.id]) return say(listed(ev));
-      if (kind === "news" && saved.news) return say("You’re subscribed.");
-      openFor = { kind, idx };
-      const text = kind === "rsvp" ? `Email me about ${ev.title}` : "Email me the newsletter";
-      say(text);
-      field.setAttribute("aria-label", text);
-      field.removeAttribute("aria-invalid");
-      field.value = saved.news || Object.values(saved.rsvp)[0] || "";
-      buttons.hidden = true;
-      form.hidden = cancel.hidden = false;
-      field.focus();
-    }
+    // The sign-up never presses the card or steps the carousel
+    ["pointerdown", "click", "keydown"].forEach((type) =>
+      el.addEventListener(type, (e) => e.stopPropagation())
+    );
+    bindPress(link, pressLink);
+    bindPress(go, pressGo);
+    bindPress(field, pressBar);
+    link.addEventListener("pointerdown", () => playSoftBlip(0));
+    go.addEventListener("pointerdown", () => playSoftBlip(0, 1.12));
 
-    function close(text) {
-      const { kind } = openFor;
-      openFor = null;
-      buttons.hidden = false;
-      form.hidden = cancel.hidden = true;
-      update();
-      if (text) say(text);
-      (kind === "rsvp" ? rsvpBtn : newsBtn).focus({ preventScroll: true });
-    }
+    link.addEventListener("click", () => {
+      section.dispatchEvent(new CustomEvent("events:rsvp", { bubbles: true, detail: ev }));
+      state = "open";
+      form.inert = false;
+      link.inert = true;
+      link.setAttribute("aria-expanded", "true");
+      open.to = 1;
+      contentIn = (SIGNUP.delayMs + SIGNUP.openMs * 0.25) / 1000;
+      dirty = true;
+      form.style.visibility = "visible"; // a hidden field cannot take focus
+      input.focus({ preventScroll: true });
+    });
 
     form.addEventListener("submit", (e) => {
       e.preventDefault();
-      const email = field.value.trim();
-      if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) {
-        field.setAttribute("aria-invalid", "true");
-        say("Enter an email like name@example.com");
-        field.focus();
+      if (state !== "open") return;
+      const email = input.value.trim();
+      dirty = true;
+      if (!/^\S+@\S+\.\S+$/.test(email)) {
+        el.classList.add("events-signup--invalid");
+        shake.vel += 90 + SIGNUP.intensity * 200;
+        input.focus({ preventScroll: true });
         return;
       }
-      const { kind, idx } = openFor;
-      if (kind === "rsvp") saved.rsvp[EVENTS[idx].id] = email;
-      else saved.news = email;
-      save();
-      close(kind === "rsvp" ? listed(EVENTS[idx]) : "You’re subscribed.");
+      state = "done";
+      input.readOnly = true;
+      done.to = 1;
+      thanks.textContent = "You’re on the list";
+      playSoftBlip(0, 1.5);
+      section.dispatchEvent(
+        new CustomEvent("events:signup", { bubbles: true, detail: { event: ev, email } })
+      );
     });
-    form.addEventListener("keydown", (e) => e.key === "Escape" && close());
-    // typing clears the correction and puts the label back
-    field.addEventListener("input", () => {
-      field.removeAttribute("aria-invalid");
-      say(field.getAttribute("aria-label"));
-    });
-    cancel.addEventListener("click", () => close());
-    buttons.addEventListener("click", (e) => {
-      const btn = e.target.closest("[data-events-open]");
-      if (btn) open(btn.dataset.eventsOpen);
-    });
-    box.querySelectorAll("[data-events-month]").forEach((btn) =>
-      btn.addEventListener("click", () => {
-        month = new Date(month.getFullYear(), month.getMonth() + +btn.dataset.eventsMonth, 1);
-        draw();
-        update();
-      })
-    );
-    draw();
 
-    return {
-      open,
-      // another card has opened: back to its month, with a ring on its dots
-      show() {
-        if (!isJune()) {
-          month = new Date(YEAR, MONTH, 1);
-          draw();
+    input.addEventListener("input", () => el.classList.remove("events-signup--invalid"));
+    el.addEventListener("keydown", (e) => {
+      if (e.key !== "Escape" || state !== "open") return;
+      reset(); // keyboard actions do not animate
+      link.focus({ preventScroll: true });
+    });
+
+    function draw() {
+      const I = SIGNUP.intensity;
+      const W = el.offsetWidth || SIGNUP.width;
+      const o = open.v;
+      const c = clamp(o, 0, 1);
+      const q01 = clamp(content.v, 0, 1);
+      const depth = SIGNUP.press * 0.12;
+
+      // the link lifts away
+      link.style.transform = `translateY(${(-7 * seg(c, 0, 0.45)).toFixed(2)}px) scale(${(1 - pressLink.v * depth).toFixed(4)})`;
+      const linkOpacity = 1 - seg(c, 0, 0.35);
+      link.style.opacity = linkOpacity.toFixed(3);
+      link.style.visibility = linkOpacity < 0.01 ? "hidden" : "visible";
+      link.style.filter = c > 0 && c < 1 ? `blur(${(seg(c, 0, 0.35) * 2).toFixed(2)}px)` : "none";
+
+      // Liquid Stretch: a drop that stretches into the bar with a little squash
+      const stretch = seg(o, 0.12, 1) + Math.max(0, o - 1);
+      const squash = clamp(Math.abs(open.vel) * I * 0.085, 0, 0.3);
+      const shellW = lerp(33, W, stretch);
+      const shellH = 33 * (1 - squash);
+      shell.style.width = `${shellW.toFixed(2)}px`;
+      shell.style.height = `${shellH.toFixed(2)}px`;
+      shell.style.transform = `translateY(${((33 - shellH) / 2).toFixed(2)}px)`;
+
+      // the bar leans toward the point you press, like the card's cushion
+      const press = pressGo.v + pressBar.v;
+      const lean = press * SIGNUP.press;
+      form.style.visibility = c > 0.001 ? "visible" : "hidden";
+      form.style.opacity = seg(c, 0, 0.15).toFixed(3);
+      form.style.transform =
+        `translateX(${shake.v.toFixed(2)}px) perspective(500px) ` +
+        `rotateY(${(tap.x * lean * 7).toFixed(2)}deg) rotateX(${(-tap.y * lean * 9).toFixed(2)}deg) ` +
+        `scale(${(1 - press * depth * 0.35).toFixed(4)})`;
+
+      field.style.opacity = q01.toFixed(3);
+      field.style.transform = `translateX(${((1 - q01) * -8).toFixed(2)}px)`;
+      field.style.filter = q01 < 0.99 ? `blur(${((1 - q01) * 2).toFixed(2)}px)` : "none";
+
+      // arrow button
+      const d = done.v;
+      const dc = clamp(d, 0, 1);
+      const pop = 1 + Math.sin(dc * Math.PI) * I * 0.22 + Math.max(0, d - 1) * 0.6;
+      const goScale = lerp(0.5, 1, seg(c, 0, 0.3)) * (1 - squash * 0.5) * (1 - pressGo.v * depth * 1.3) * pop;
+      go.style.opacity = seg(c, 0, 0.2).toFixed(3);
+      go.style.transform = `translateX(${(shellW - 32).toFixed(2)}px) scale(${goScale.toFixed(4)})`;
+
+      // Roll Up: the arrow leaves upward, the check arrives from below
+      const out = smoothstep(seg(dc, 0, 0.7));
+      const into = smoothstep(seg(dc, 0.25, 1)) + Math.max(0, d - 1);
+      disc.style.opacity = seg(dc, 0, 0.45).toFixed(3);
+      ring.style.opacity = (1 - seg(dc, 0, 0.4)).toFixed(3);
+      arrow.setAttribute("transform", `translate(0 ${(-out * 22).toFixed(2)})`);
+      check.setAttribute("transform", `translate(0 ${((1 - into) * 20).toFixed(2)})`);
+      check.style.opacity = dc > 0.25 ? 1 : 0;
+
+      // confirmation text
+      const t = smoothstep(seg(dc, 0.15, 0.85));
+      input.style.opacity = (1 - seg(dc, 0, 0.4)).toFixed(3);
+      thanks.style.opacity = t.toFixed(3);
+      thanks.style.transform = `translateY(${((1 - t) * 7).toFixed(2)}px)`;
+      thanks.style.filter = t > 0 && t < 1 ? `blur(${((1 - t) * 2).toFixed(2)}px)` : "none";
+    }
+
+    function step(dt, reducedMotion, isCardOpen) {
+      // never leave the cursor in a card that has scrolled away
+      if (!isCardOpen && document.activeElement === input) input.blur();
+
+      if (contentIn > 0) {
+        contentIn -= dt;
+        if (contentIn <= 0) content.to = 1;
+      }
+      let moving = contentIn > 0;
+      const bounce = SIGNUP.intensity * 0.42;
+      const run = (s, ms, b) => {
+        if (reducedMotion) {
+          s.v = s.to;
+          s.vel = 0;
+          return;
         }
-        update();
-      },
-    };
+        moving = stepSpring(s, dt, ms / 1000, b) || moving;
+      };
+      run(open, SIGNUP.openMs * 0.85, bounce);
+      run(content, SIGNUP.openMs * 0.6, 0);
+      run(done, SIGNUP.checkMs * 0.85, bounce);
+      run(shake, 220, 0.75);
+      [pressLink, pressGo, pressBar].forEach((p) => run(p, 190, p.to ? 0 : bounce));
+      if (moving || dirty) draw();
+      dirty = moving;
+    }
+
+    return { el, step };
   }
 
   function initEventsSection(section) {
@@ -422,8 +505,9 @@
     const rightZone = section.querySelector("[data-events-right]");
     const stage = section.querySelector("[data-events-stage]");
     const guide = section.querySelector("[data-events-guide]");
-    const track = section.closest("[data-events-track]");
     const counterEl = section.querySelector("[data-events-counter]");
+    const prevBtn = section.querySelector("[data-events-prev]");
+    const nextBtn = section.querySelector("[data-events-next]");
     if (!rightZone || !stage || !guide) return;
 
     const scrollPhysics = computeScrollPhysics(STICKINESS, EVENTS.length);
@@ -465,54 +549,7 @@
     let lastActiveIdx = -1;
     let suppressNextClick = false;
 
-    const last = EVENTS.length - 1;
-    const holdQuery = window.matchMedia(HOLD_QUERY);
-    const hold =
-      track &&
-      window.ScrollHold.create({
-        track,
-        section,
-        last,
-        lead: LEAD,
-        tail: TAIL,
-        fits: () => holdQuery.matches,
-        onToggle: (on, travel) => {
-          track.style.setProperty("--events-travel", (travel * STEP_VH * 100).toFixed(1));
-          track.classList.toggle("events-track--held", on);
-          if (!on) targetPos = gestureAnchor = Math.round(clamp(targetPos, 0, last));
-          setSwipe(!holdQuery.matches);
-        },
-      });
-    const isHeld = () => !!hold && hold.held;
-
-    // Each event has a soft well, so it lingers before it moves on
-    function heldPos() {
-      const p = hold.pos();
-      const base = Math.floor(p);
-      return base + lerp(p - base, smoothstep(p - base), 0.7);
-    }
-
-    function currentIdx() {
-      return isHeld() && hold.gliding !== null ? hold.gliding : Math.round(clamp(targetPos, 0, last));
-    }
-
-    const calendar = initCalendar(section, {
-      pick(i) {
-        playSoftBlip(0);
-        goTo(i);
-        // on a phone the cards are above the calendar: bring them back if they have gone
-        if (!isHeld() && rightZone.getBoundingClientRect().bottom < window.innerHeight * 0.35) {
-          section.scrollIntoView({ behavior: prefersReducedMotion ? "instant" : "smooth" });
-        }
-      },
-      current: () => Math.max(0, lastActiveIdx),
-    });
-
     function goTo(idx) {
-      if (isHeld()) {
-        hold.glideTo(clamp(idx, 0, last));
-        return;
-      }
       clearTimeout(settleTimer);
       const dest = clamp(idx, 0, EVENTS.length - 1);
       targetPos = dest;
@@ -526,7 +563,8 @@
       if (counterEl) {
         counterEl.textContent = `${idx + 1} / ${EVENTS.length} · June ${ev.date}`;
       }
-      calendar.show();
+      if (prevBtn) prevBtn.disabled = idx <= 0;
+      if (nextBtn) nextBtn.disabled = idx >= EVENTS.length - 1;
     }
 
     // Build event items inside the stage
@@ -549,14 +587,13 @@
                 <div class="events-card-title">${ev.titleHtml}</div>
                 <div class="events-card-copy">
                   <p class="events-card-desc">${ev.desc}</p>
-                  ${ev.rsvp ? `<button class="events-card-rsvp" type="button" data-events-rsvp="${ev.id}">${ev.rsvp}</button>` : ""}
                 </div>
               </div>
             </div>
           </div>
         </div>
         <div class="events-bubble-wrap">
-          <div class="events-bubble" role="button" tabindex="0" aria-label="${ev.title}, June ${ev.date}">${ev.date}</div>
+          <div class="events-bubble">${ev.date}</div>
         </div>
       `;
 
@@ -582,48 +619,11 @@
         tiltXVel: 0,
         tiltY: 0,
         tiltYVel: 0,
-        isLifted: false,
-        lift: 0,
-        liftVel: 0,
       };
 
-      // Hover or keyboard focus pulls the bubble up
-      let pointerOver = false;
-      const syncLift = () => {
-        node.isLifted = pointerOver || node.bubbleEl.matches(":focus-visible");
-        el.classList.toggle("events-item--lifted", node.isLifted);
-      };
-      el.addEventListener("pointerenter", (e) => {
-        pointerOver = e.pointerType !== "touch";
-        syncLift();
-      });
-      el.addEventListener("pointerleave", () => {
-        pointerOver = false;
-        syncLift();
-      });
-      node.bubbleEl.addEventListener("focus", () => {
-        syncLift();
-        // Tabbing to a date that has faded out brings it round
-        if (node.isLifted && Math.abs(i - currentPos) > 1.5) goTo(i);
-      });
-      node.bubbleEl.addEventListener("blur", syncLift);
-      node.bubbleEl.addEventListener("keydown", (e) => {
-        if (e.key !== "Enter" && e.key !== " ") return;
-        e.preventDefault();
-        playSoftBlip(0);
-        goTo(i);
-      });
-
-      const rsvpBtn = el.querySelector("[data-events-rsvp]");
-      if (rsvpBtn) {
-        rsvpBtn.addEventListener("pointerdown", (e) => {
-          e.stopPropagation();
-          playSoftBlip(0);
-        });
-        rsvpBtn.addEventListener("click", (e) => {
-          e.stopPropagation();
-          calendar.open("rsvp", i);
-        });
+      if (ev.rsvp) {
+        node.signup = createSignup(ev, section);
+        el.querySelector(".events-card-copy").appendChild(node.signup.el);
       }
 
       function updateTapCoords(clientX, clientY) {
@@ -684,7 +684,7 @@
           suppressNextClick = false;
           return;
         }
-        if (currentIdx() !== i) {
+        if (Math.round(targetPos) !== i) {
           goTo(i);
         }
       });
@@ -705,10 +705,6 @@
       cardHalfH: 144.5,
       overhang: 28,
       rightMargin: 36,
-      edgeY: 82,
-      farRoom: 1,
-      farRoomAbove: 1,
-      aboveShift: 0,
     };
 
     function measureGeometry() {
@@ -727,42 +723,16 @@
         (isPhone ? 256 : isCompact ? 264 : 289);
 
       const overhang = isPhone ? 18 : 28;
-      const bubbleR = ((nodes[0] && nodes[0].bubbleEl.offsetWidth) || 100) / 2;
-
-      // Every bubble stays whole, lift included: closest its centre may come to the top or bottom
-      const edge = bubbleR * (1 + LIFT.grow) + 10;
-      const edgeY = edge + LIFT.rise;
-      const sinStep = Math.sin(SILK_ANIM.angleStep);
-
-      // Neighbours clear the open card; beyond that the arc grows with the height
-      const minR = (cardH * 0.5 + bubbleR + 12) / sinStep;
-      const R = clamp((H * 0.5 - edgeY) / Math.sin(SILK_ANIM.angleStep * 2), minR, Math.max(minR, 460));
-
-      // The next bubble touches the very edge of the window, the open card is just inside it
-      const rightMargin = bubbleR;
-      const apexX = Math.max(
-        W - bubbleR - R * (1 - Math.cos(SILK_ANIM.angleStep)),
-        Math.min(cardW - overhang + 24, W - bubbleR)
-      );
-      // Short windows: the faded third bubble goes when it would crowd the second
-      const room = H * 0.5 - edgeY;
-      const farRoom = smoothstep((room - R * sinStep - bubbleR * 1.3) / (bubbleR * 0.7));
-
-      // The open card carries its bubble on its top corner, so bubbles above it move up to clear it
-      const above = Math.max(R * sinStep, cardH * 0.5 + bubbleR * 2 + 18);
-      const aboveShift = above - R * sinStep;
-      const farRoomAbove = smoothstep((room - above - bubbleR * 1.3) / (bubbleR * 0.7));
+      const R = isPhone ? clamp(H * 0.46, 250, 340) : clamp(H * 0.48, 340, 460);
+      const apexX = W - (isPhone ? 44 : isCompact ? 74 : 108);
+      const rightMargin = isPhone ? 24 : 36;
 
       geometry = {
         W,
         H,
         R,
         cx: apexX + R,
-        cy: H * 0.5,
-        edgeY,
-        farRoom,
-        farRoomAbove,
-        aboveShift,
+        cy: H * (isPhone ? 0.56 : 0.54),
         cardW,
         cardH,
         cardHalfH: cardH * 0.5,
@@ -857,36 +827,62 @@
       settleTimer = setTimeout(settleToDetent, scrollPhysics.settleDelay);
     }
 
-    // Swipe support for windows too short to hold the section (releases cleanly to page scroll at top/bottom bounds)
+    // The cards only take over the scroll close to them: within 32px of the furthest edge of any
+    // card or date on show. Anywhere else the page scrolls.
+    const ZONE = 32;
+    function nearCards(x, y) {
+      const frame = section.getBoundingClientRect();
+      let l = Infinity, t = Infinity, r = -Infinity, b = -Infinity;
+      rightZone.querySelectorAll(".events-card-shell, .events-bubble, .events-collapsed").forEach((el) => {
+        let seen = 1;
+        for (let n = el; n && n !== rightZone; n = n.parentElement) {
+          const c = getComputedStyle(n);
+          seen *= c.visibility === "hidden" || c.display === "none" ? 0 : +c.opacity;
+        }
+        const box = el.getBoundingClientRect();
+        if (seen < 0.15 || !box.width || box.bottom < frame.top || box.top > frame.bottom) return;
+        l = Math.min(l, box.left); r = Math.max(r, box.right);
+        t = Math.min(t, Math.max(box.top, frame.top)); b = Math.max(b, Math.min(box.bottom, frame.bottom));
+      });
+      return x >= l - ZONE && x <= r + ZONE && y >= t - ZONE && y <= b + ZONE;
+    }
+    // who has a scroll is decided as it starts, so a page scroll is not caught half way
+    let wheelAt = -Infinity, cardsHaveIt = false, mouse = null;
+    window.addEventListener("wheel", (e) => {
+      if (e.timeStamp - wheelAt > 200) cardsHaveIt = nearCards(e.clientX, e.clientY);
+      wheelAt = e.timeStamp;
+    }, { capture: true, passive: true });
+    window.addEventListener("pointermove", (e) => { mouse = [e.clientX, e.clientY]; }, { passive: true });
+
+    section.addEventListener(
+      "wheel",
+      (e) => {
+        if (e.ctrlKey || !cardsHaveIt) return;
+        e.preventDefault();
+        applyScrollDelta(e.deltaY);
+      },
+      { passive: false }
+    );
+
+    // Phone touch swipe support (releases cleanly to page scroll at top/bottom bounds)
     let touchLastY = null;
     let touchStartX = null;
     let touchStartY = null;
     let touchTotalMove = 0;
-    let touchIdx = 0; // event the swipe started on
-    let touchMovedEvents = false;
 
-    const swipe = [];
-    function setSwipe(on) {
-      swipe.forEach(([type, fn, opts]) =>
-        rightZone[on ? "addEventListener" : "removeEventListener"](type, fn, opts)
-      );
-    }
-
-    swipe.push([
+    rightZone.addEventListener(
       "touchstart",
       (e) => {
-        if (e.touches.length !== 1) return;
+        if (e.touches.length !== 1 || !nearCards(e.touches[0].clientX, e.touches[0].clientY)) { touchLastY = null; return; }
         touchStartX = e.touches[0].clientX;
         touchStartY = e.touches[0].clientY;
         touchLastY = touchStartY;
         touchTotalMove = 0;
-        touchIdx = Math.round(clamp(targetPos, 0, last));
-        touchMovedEvents = false;
       },
-      { passive: true },
-    ]);
+      { passive: true }
+    );
 
-    swipe.push([
+    rightZone.addEventListener(
       "touchmove",
       (e) => {
         if (touchLastY === null || e.touches.length !== 1) return;
@@ -915,18 +911,14 @@
 
         touchLastY = y;
         e.preventDefault();
-        touchMovedEvents = true;
         applyScrollDelta(dyRaw * 1.45);
       },
-      { passive: false },
-    ]);
+      { passive: false }
+    );
 
-    swipe.push([
+    rightZone.addEventListener(
       "touchend",
       () => {
-        // Every real swipe moves one event on, so it can never bounce back and hold the person
-        const moved = touchLastY === null ? 0 : touchStartY - touchLastY;
-        if (touchMovedEvents && Math.abs(moved) > 24) goTo(touchIdx + Math.sign(moved));
         touchLastY = null;
         touchStartX = null;
         touchStartY = null;
@@ -936,10 +928,10 @@
           }, 80);
         }
       },
-      { passive: true },
-    ]);
+      { passive: true }
+    );
 
-    swipe.push([
+    rightZone.addEventListener(
       "touchcancel",
       () => {
         touchLastY = null;
@@ -947,34 +939,43 @@
         touchStartY = null;
         suppressNextClick = false;
       },
-      { passive: true },
-    ]);
+      { passive: true }
+    );
 
-    if (hold) hold.start();
-    else setSwipe(!holdQuery.matches);
+    if (prevBtn) {
+      prevBtn.addEventListener("click", () => {
+        playSoftBlip(-0.12);
+        goTo(Math.round(targetPos) - 1);
+      });
+    }
+
+    if (nextBtn) {
+      nextBtn.addEventListener("click", () => {
+        playSoftBlip(0.12);
+        goTo(Math.round(targetPos) + 1);
+      });
+    }
 
     // Scoped keyboard navigation (only when hovering right zone or focus is inside this section)
     window.addEventListener("keydown", (e) => {
       if (e.metaKey || e.ctrlKey || e.altKey) return;
       const focusInside = section.contains(document.activeElement);
-      if (!isHovered && !focusInside) return;
-      if (e.target.closest && e.target.closest("input")) return;
+      if (!(mouse && nearCards(...mouse)) && !focusInside) return;
 
-      // Up and down are always the browser's own scrolling
-      const dir = e.key === "ArrowRight" ? 1 : e.key === "ArrowLeft" ? -1 : 0;
-      const dest = currentIdx() + dir;
-      if (!dir || dest < 0 || dest > last) return; // at the ends the key goes back to the page
-      e.preventDefault();
-      goTo(dest);
-    });
+      if (e.key === "ArrowDown" || e.key === "ArrowRight") {
+        e.preventDefault();
+        goTo(Math.round(targetPos) + 1);
+      } else if (e.key === "ArrowUp" || e.key === "ArrowLeft") {
+        e.preventDefault();
+        goTo(Math.round(targetPos) - 1);
+      }
+    }, true); // first in line, so the page does not scroll as well
 
     let lastTime = performance.now();
 
     function render(now) {
       const dt = Math.min((now - lastTime) / 1000, 0.04);
       lastTime = now;
-
-      if (isHeld()) targetPos = heldPos();
 
       if (prefersReducedMotion) {
         currentPos = clamp(Math.round(targetPos), 0, EVENTS.length - 1);
@@ -1004,7 +1005,7 @@
         const theta = offset * SILK_ANIM.angleStep;
 
         const x = g.cx - g.R * Math.cos(theta);
-        const y = g.cy + g.R * Math.sin(theta) - g.aboveShift * smoothstep(-offset);
+        const y = g.cy + g.R * Math.sin(theta);
 
         const targetBloom = clamp(1 - absOff / 0.66, 0, 1);
 
@@ -1019,8 +1020,6 @@
           n.tiltXVel = 0;
           n.tiltY = 0;
           n.tiltYVel = 0;
-          n.lift = n.isLifted ? 1 : 0;
-          n.liftVel = 0;
         } else {
           const closing = targetBloom < n.bloom;
           const bStiff = closing ? SILK_ANIM.bloomStiff * 1.45 : SILK_ANIM.bloomStiff;
@@ -1043,41 +1042,27 @@
 
           n.tiltYVel += ((tiltYTarget - n.tiltY) * tiltStiff - n.tiltYVel * tiltDamp) * dt;
           n.tiltY = clamp(n.tiltY + n.tiltYVel * dt, -12, 12);
-
-          // The lift gives way while the wave is moving
-          const liftTarget = n.isLifted ? 1 - smoothstep(Math.abs(wheelVel) / 1.4) : 0;
-          n.liftVel += ((liftTarget - n.lift) * LIFT.stiff - n.liftVel * LIFT.damp) * dt;
-          n.lift = clamp(n.lift + n.liftVel * dt, 0, 1.1);
         }
 
         const b01 = clamp(n.bloom, 0, 1);
+        if (n.signup) n.signup.step(dt, prefersReducedMotion, b01 > 0.52);
         const eCubic = easeOutCubic(b01);
         const eQuint = easeOutQuint(b01);
 
-        // growing on hover pushes the bubble in, never out past the window
-        const clampedX = Math.min(
-          x,
-          g.W - g.rightMargin * (1 + n.lift * LIFT.grow * (1 - eCubic))
-        );
-        const liftY = n.lift * lerp(LIFT.rise, LIFT.cardRise, eCubic);
-        const anchorY = clamp(y, g.edgeY, g.H - g.edgeY) - eCubic * g.cardHalfH - liftY;
+        const clampedX = Math.min(x, g.W - g.rightMargin);
+        const anchorY = y - eCubic * g.cardHalfH;
         const itemOpacity =
-          absOff > 2.2
-            ? 0
-            : clamp(1 - Math.max(0, absOff - 1.15) * 0.9, 0, 1) *
-              lerp(1, offset < 0 ? g.farRoomAbove : g.farRoom, clamp(absOff - 1, 0, 1));
+          absOff > 2.2 ? 0 : clamp(1 - Math.max(0, absOff - 1.15) * 0.9, 0, 1);
 
         n.el.style.transform = `translate3d(${clampedX.toFixed(2)}px, ${anchorY.toFixed(2)}px, 0)`;
         n.el.style.opacity = itemOpacity.toFixed(3);
-        n.el.style.zIndex = String(Math.round(20 - absOff * 5) + (n.lift > 0.02 ? 20 : 0));
-        n.el.style.pointerEvents = itemOpacity < 0.05 ? "none" : "";
+        n.el.style.zIndex = String(Math.round(20 - absOff * 5));
         n.el.classList.toggle("events-item--active", b01 > 0.52);
 
         const shellAlpha = smoothstep((b01 - 0.04) / 0.28);
         const radius = lerp(30, maxR, eCubic);
         const bloomScale = lerp(0.91, 1, eCubic);
         n.shell.style.opacity = shellAlpha.toFixed(3);
-        n.shell.style.visibility = shellAlpha < 0.01 ? "hidden" : "";
         n.shell.style.transform = `translate3d(${lerp(6, 0, eCubic).toFixed(2)}px, ${lerp(-2, 0, eCubic).toFixed(2)}px, 0) skewY(${scrollSkewY.toFixed(2)}deg) scale(${bloomScale.toFixed(4)})`;
         n.shell.style.clipPath = `circle(${radius.toFixed(1)}px at calc(100% - ${g.overhang}px) 0px)`;
 
@@ -1098,7 +1083,7 @@
         n.body.style.transform = `translateY(${lerp(9, 0, copyT).toFixed(2)}px)`;
 
         const scrollPulse = 1 + Math.sin(b01 * Math.PI) * 0.065;
-        const bScale = scrollPulse * (1 + n.press * 1.45) * (1 + n.lift * LIFT.grow * (1 - eCubic));
+        const bScale = scrollPulse * (1 + n.press * 1.45);
         const bTiltPart = hasTilt
           ? `perspective(600px) rotateX(${(n.tiltX * 0.9).toFixed(2)}deg) rotateY(${(n.tiltY * 0.9).toFixed(2)}deg) `
           : "";

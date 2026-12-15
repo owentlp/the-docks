@@ -46,11 +46,11 @@ function mount({ stage, svg, read }, value) {
   /* every entry is { box: [x0, x1, y0, y1], draw }; painted far to near */
   const scene = [];
   const ground = mk("g", {}, svg);
-  line(ground, [[-8, 0], [244, 0]], 0, "nf");
-  line(ground, [[272, 0], [380, 0]], 0, "nf");
-  line(ground, [[-8, -7], [244, -7]], 0);
-  line(ground, [[272, -7], [380, -7]], 0);
-  line(ground, [[-8, -50], [380, -50]], 0);
+  line(ground, [[-1500, 0], [244, 0]], 0, "nf");
+  line(ground, [[272, 0], [1900, 0]], 0, "nf");
+  line(ground, [[-1500, -7], [244, -7]], 0);
+  line(ground, [[272, -7], [1900, -7]], 0);
+  line(ground, [[-1500, -50], [1900, -50]], 0);
   [[40, 30], [88, 56], [232, 34], [262, 62], [70, 70], [196, 68], [18, 46]].forEach(([x, y]) =>
     line(ground, [[x, y], [x + 5, y - 1.5], [x + 10, y], [x + 15, y - 1.5]], 0));
 
