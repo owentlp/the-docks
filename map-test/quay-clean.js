@@ -12,7 +12,7 @@ const DUR = 950, STEP = 55;
 function mount({ stage, svg, read }, value) {
   const bag = disposer();
   const C = Cam(14, 0.56, 1.0);
-  fit(C, [[-30, -80, 34], [372, -80, 34], [-30, 30, 0], [372, 82, 0]], 200, 166);
+  fit(C, [[-64, -80, 34], [372, -80, 34], [-64, 30, 0], [372, 82, 0]], 200, 166);
   const P = proj(C), front = facing(C);
   let lift = value, act = -1;
 
@@ -51,32 +51,23 @@ function mount({ stage, svg, read }, value) {
   const scene = [];
   const ground = mk("g", {}, svg);
   /* the dock edge and the back of the promenade, broken at Jarvis Slip and Parliament Slip */
-  line(ground, [[-1500, 0], [-13, 0]], 0, "nf");
+  line(ground, [[-1500, 0], [-26, 0]], 0, "nf");
   line(ground, [[1, 0], [244, 0]], 0, "nf");
   line(ground, [[272, 0], [1900, 0]], 0, "nf");
-  line(ground, [[-1500, -7], [-9.1, -7]], 0);
-  line(ground, [[4.9, -7], [244, -7]], 0);
+  line(ground, [[-1500, -7], [-22, -7]], 0);
+  line(ground, [[5.3, -7], [244, -7]], 0);
   line(ground, [[272, -7], [1900, -7]], 0);
 
   /* Jarvis Slip: the inlet follows Sugar Beach's west shore north, and stops well short of Queens Quay */
-  const SLIP = [[-13, 0], [3, -27.5], [6, -32], [10, -34], [16, -34], [19, -32.5], [20, -31], [1, 0]];
-  path(ground, "fo t-water", poly(SLIP.map((p) => P(p[0], p[1], 0))));
-  line(ground, SLIP, 0, "nf");
-  [[-5, -9], [2, -20]].forEach(([x, y]) => line(ground, [[x, y], [x + 2.5, y - 0.8], [x + 5, y], [x + 7.5, y - 0.8]], 0, "nf t-wave"));
+  line(ground, [[-26, 0], [-10, -28], [-6, -32.5], [0, -34.5], [12, -34.5], [18, -33], [20, -31], [1, 0]], 0, "nf");
+  [[-14, -10], [-6, -22]].forEach(([x, y]) => line(ground, [[x, y], [x + 5, y - 1.5], [x + 10, y], [x + 15, y - 1.5]], 0));
 
-  /* Queens Quay, south to north: the bike path (Martin Goodman Trail), the streetcar in its own lanes,
-     then two car lanes */
-  const road = (y, cls) => line(ground, [[-1500, y], [1900, y]], 0, cls);
-  road(-50, "nf");
-  road(-51, "nf t-bike"); road(-55, "nf t-bike"); road(-53, "nf t-bike t-dash");
-  road(-56.5, "nf lo"); road(-63.5, "nf lo");
-  [-58, -59.4, -60.6, -62].forEach((y) => road(y, "nf t-rail"));
-  road(-67.5, "nf lo t-dash");
-  road(-71, "nf");
+  /* Queens Quay, south to north: the bike path, the streetcar, two car lanes */
+  [-50, -54, -64, -71].forEach((y, k) => line(ground, [[-1500, y], [1900, y]], 0, k % 3 ? "nf lo" : "nf"));
 
-  /* the water taxi: from the east, past Biidaasige Park's north shore, along the dock to the market, then on west.
-     A smooth line through these points; stops are listed below. */
-  const smooth = (pts, n = 10) => {
+  /* the water taxi: in from the lake to the west tip of Biidaasige Park, up to the Arts Centre, into the
+     middle of the market, then on west. One smooth line through these points, the stops among them (STOPS). */
+  const smooth = (pts, n = 16) => {
     const out = [];
     for (let i = 0; i < pts.length - 1; i++) {
       const [a, b, c, d] = [pts[Math.max(i - 1, 0)], pts[i], pts[i + 1], pts[Math.min(i + 2, pts.length - 1)]];
@@ -87,8 +78,10 @@ function mount({ stage, svg, read }, value) {
     }
     return out.concat([pts[pts.length - 1]]);
   };
-  const ROUTE = [[470, 9], [390, 9], [352, 11], [326, 10], [300, 10], [286, 10.5], [270, 10.5], [254, 10.5], [222, 22], [182, 40], [160, 48], [110, 55], [40, 57], [-80, 59]];
-  line(ground, smooth(ROUTE), 0, "nf t-taxi");
+  const STOPS = [[310, 40], [290, 9], [109, 39]];          // Biidaasige Park, Arts Centre, the market
+  const ROUTE = [[318, 104], [308, 70], STOPS[0], [298, 22], STOPS[1], [258, 18], [200, 44], [136, 54], STOPS[2], [82, 54], [20, 60], [-110, 64]];
+  const WAY = smooth(ROUTE);
+  line(ground, WAY, 0, "nf t-taxi");
   [[40, 30], [88, 56], [232, 34], [262, 62], [70, 70], [196, 68], [18, 46]].forEach(([x, y]) =>
     line(ground, [[x, y], [x + 5, y - 1.5], [x + 10, y], [x + 15, y - 1.5]], 0));
 
@@ -99,27 +92,24 @@ function mount({ stage, svg, read }, value) {
   [50, 62, 100, 134, 148, 162, 176, 190, 204, 218, 232, 330, 346, 362].forEach((x) =>
     scene.push({ box: [x - 2, x + 2, -5.5, -1.5], draw: (g) => tree(g, x, -3.5, 2.1, 0, "lo") }));
 
-  /* water taxi stops: a short pier, a post and a blue disc. [x, y] on the water */
-  const stop = (g, x, y) => {
-    block(g, x - 3.2, y - 1.6, x + 3.2, y + 1.6, 1, 0, 1.2);
-    path(g, "nf", open([P(x + 2, y, 1.2), P(x + 2, y, 7)]));
-    place(mk("ellipse", { class: "sil t-blue", rx: 1.9, ry: 1.8 }, g), P(x + 2, y, 7.6));
-  };
-  [[352, 14.5], [286, 7], [254, 7], [161, 46]].forEach(([x, y]) =>
-    scene.push({ box: [x - 3.2, x + 3.2, y - 1.6, y + 1.6], draw: (g) => stop(g, x, y) }));
-  /* a water taxi on its way west, between the slip and the market */
-  scene.push({ box: [196, 212, 27, 32], draw: (g) => {
-    slab(g, [[196, 27.5], [208, 27.5], [212, 29.5], [208, 31.5], [196, 31.5]], 1.2, 1.4).classList.add("t-blue");
-    block(g, 199, 28.3, 205, 30.7, 1, 1.4, 3.6);
+  /* the Redpath sugar refinery, across the slip from Sugar Beach */
+  scene.push({ box: [-54, -30, -40, -8], draw: (g) => { block(g, -54, -40, -30, -8, 5, 0, 16, "lo"); block(g, -50, -36, -38, -22, 4, 16, 30, "lo"); } });
+
+  /* water taxi stops: a blue dot on the line */
+  STOPS.forEach(([x, y]) => scene.push({ box: [x - 2, x + 2, y - 2, y + 2],
+    draw: (g) => place(mk("ellipse", { class: "sil t-blue", rx: 2.2, ry: 2 }, g), P(x, y, 0.4)) }));
+  /* a water taxi on its way west, between the Arts Centre and the market */
+  const [bx, by] = WAY.reduce((a, b) => (Math.abs(b[0] - 214) < Math.abs(a[0] - 214) ? b : a));
+  scene.push({ box: [bx - 8, bx + 8, by - 2, by + 2], draw: (g) => {
+    slab(g, [[bx - 8, by - 2], [bx + 4, by - 2], [bx + 8, by], [bx + 4, by + 2], [bx - 8, by + 2]], 1.2, 1.4).classList.add("t-blue");
+    block(g, bx - 5, by - 1.2, bx + 1, by + 1.2, 1, 1.4, 3.6);
   } });
-  /* a streetcar, westbound */
-  scene.push({ box: [180, 210, -62.4, -59.6], draw: (g) => block(g, 180, -62.4, 210, -59.6, 1.4, 0.4, 5, "sil t-red") });
+  /* a streetcar, westbound, in the open stretch behind Sherbourne Common */
+  scene.push({ box: [102, 132, -60.8, -57.2], draw: (g) => block(g, 102, -60.8, 132, -57.2, 1.6, 0, 5, "sil t-red") });
   /* the bike lock-up: at the corner of Sugar Beach and Queens Quay, between the head of the slip and the road */
-  scene.push({ box: [9, 25, -47, -41], draw: (g) => {
-    slab(g, [[9, -47], [25, -47], [25, -41], [9, -41]], 1.2, 0.6);
-    for (let x = 11; x <= 23; x += 2) path(g, "nf t-bike", open([P(x, -45, 0.6), P(x, -45, 3.2), P(x, -43, 3.2), P(x, -43, 0.6)]));
-    path(g, "nf", open([P(24, -42, 0.6), P(24, -42, 7)]));
-    place(mk("ellipse", { class: "sil t-green", rx: 1.9, ry: 1.8 }, g), P(24, -42, 7.6));
+  scene.push({ box: [6, 23, -47, -39], draw: (g) => {
+    block(g, 6, -47, 23, -39, 3, 0, 4);
+    block(g, 9, -45, 20, -41, 2, 4, 6).sil.classList.add("t-green");
   } });
 
   /* the seven places: top is the height used for pointing, pieces are lifted one after another */

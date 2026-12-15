@@ -33,19 +33,14 @@
   #stage > svg > g.dim { opacity: 0.3; transition-duration: 400ms; }
   #stage[data-focus] { cursor: pointer; }
   #stage[data-hairline] > svg g[data-place].going :is(path, ellipse) { transition: fill 750ms ease-in-out, stroke 750ms ease-in-out; }
-  /* TEST: the transit layer (map-test/quay-clean.js) and its key */
-  #stage[data-hairline] > svg .t-bike { stroke: #1fa84a; }
-  #stage[data-hairline] > svg .t-rail { stroke: #ff4f3a; }
-  #stage[data-hairline] > svg .t-taxi { stroke: #1b8ce3; stroke-dasharray: 4 3; }
-  #stage[data-hairline] > svg .t-dash { stroke-dasharray: 3 3; }
+  /* TEST: the transit layer (map-test/quay-clean.js) and its key; colours as the places use them */
+  #stage[data-hairline] > svg .t-taxi { stroke: #1b8ce3; }
   #stage[data-hairline] > svg .t-blue { fill: #1b8ce3; }
   #stage[data-hairline] > svg .t-red { fill: #ff4f3a; }
   #stage[data-hairline] > svg .t-green { fill: #1fa84a; }
-  #stage[data-hairline] > svg .t-water { fill: #e3f0fb; }
-  #stage[data-hairline] > svg .t-wave { stroke: #8cc0ea; }
   .t-key { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px 22px; margin: 14px 0 0; padding: 0; list-style: none; font-size: 13px; line-height: 1.4; color: #666664; position: relative; }
   .t-key li { display: flex; align-items: center; gap: 8px; }
-  .t-key i { display: inline-block; width: 22px; height: 0; border-top: 2px solid; }
+  .t-key i { display: inline-block; width: 22px; height: 0; border-top: 1.5px solid; }
   .t-key i.dot { width: 9px; height: 9px; border: 0; border-radius: 50%; }
   .test-note { text-align: center; font-size: 12px; color: #83838b; margin: 10px 0 0; position: relative; }
 </style>
@@ -80,10 +75,9 @@
     <div class="paths" role="group" aria-label="Travel path"></div>
     <p class="hint">Press a place, or the waterfront path, to see what is there. Press away from it or Escape to put it back.</p>
     <ul class="t-key" aria-label="Map key">
-      <li><i style="border-color:#1b8ce3;border-top-style:dashed"></i>Water taxi</li>
+      <li><i style="border-color:#1b8ce3"></i>Water taxi</li>
       <li><i class="dot" style="background:#1b8ce3"></i>Water taxi stop</li>
-      <li><i style="border-color:#ff4f3a"></i>Streetcar</li>
-      <li><i style="border-color:#1fa84a"></i>Bike path</li>
+      <li><i class="dot" style="background:#ff4f3a"></i>Streetcar</li>
       <li><i class="dot" style="background:#1fa84a"></i>Bike lock-up</li>
     </ul>
     <p class="test-note">Test page: not linked from the site.</p>
