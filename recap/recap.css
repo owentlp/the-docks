@@ -183,8 +183,9 @@
 /* 05: the ideation scatter, placed as in Figma; each one comes up in the viewer */
 .mo-scatter { position: relative; width: var(--colw); height: calc(640 * var(--r)); }
 .mo-scatter .mo-scat { position: absolute; left: calc(var(--x) * var(--r)); top: calc(var(--y) * var(--r)); width: calc(var(--w) * var(--r)); height: calc(var(--h) * var(--r));
-  box-shadow: 0 1px 3px rgba(0, 0, 0, .14); background: #fff; }
-@media (hover: hover) and (pointer: fine) { .mo-scatter .rc-zoom:hover { z-index: 30; } }
+  background: none; }                                       /* see-through drawings show the work behind them */
+.mo-scatter .mo-scat img { filter: drop-shadow(0 1px 2px rgba(0, 0, 0, .16)); }
+@media (hover: hover) and (pointer: fine) { .mo-scatter .rc-zoom:hover { z-index: 30; box-shadow: none; } }
 .mo-cards span { color: var(--grey); }
 .mo-sketch { display: grid; grid-template-columns: repeat(4, 1fr); gap: calc(24 * var(--r)); font-size: calc(14 * var(--r)); line-height: 1.3; color: var(--grey); }
 .mo-sketch.is-small { grid-template-columns: repeat(6, 1fr); gap: calc(16 * var(--r)); }
