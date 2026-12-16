@@ -170,8 +170,8 @@
       facts: [['Look for', 'The green roof at the corner of Sugar Beach and Queens Quay.'],
               ['Getting there', 'Straight off the bike path on Queens Quay, at the head of Jarvis Slip.']],
       photos: [
-        { src: 'bike-lock-up-2', alt: 'A cyclist with a red backpack on a bike lane by the waterfront', credit: C('Maksim Sokolov', 'CC BY-SA 4.0') },
-        { src: 'bike-lock-up-1', alt: 'Bikes locked under the green roof', soon: 'Picture to come' }] },
+        { src: 'bike-lock-up-1', alt: 'A covered bike shelter with a row of stands, beside a lawn and a path', credit: C('Ben Coleman', 'CC0') },
+        { src: 'bike-lock-up-2', alt: 'A cyclist with a red backpack on a bike lane by the waterfront', credit: C('Maksim Sokolov', 'CC BY-SA 4.0') }] },
 
     { id: 'water-taxi', tab: 12, name: 'Water Taxi', kind: 'Boat service', walk: 'Stops at the market',
       line: 'Boats between the market, the Arts Centre and Biidaasige Park.',

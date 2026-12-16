@@ -36,6 +36,9 @@
 .rc-pic { position: relative; flex: none; width: calc(490 * var(--r)); height: calc(296 * var(--r)); overflow: hidden; }
 .rc-pic img { width: 100%; height: 100%; object-fit: cover; }
 .rc-pic.is-contain img { object-fit: contain; }
+/* the closing screen's QR code: square, never cropped */
+.rc-pic.rc-qr { width: calc(296 * var(--r)); height: calc(296 * var(--r)); }
+.rc-pic.rc-qr img { object-fit: contain; image-rendering: pixelated; }
 .rc-points { flex: 1 1 0; min-width: 0; max-width: calc(432 * var(--r)); display: flex; flex-direction: column; gap: calc(16 * var(--u));
   font-size: max(14px, calc(24 * var(--u))); line-height: 1.25; }
 .rc-by { color: var(--grey); white-space: nowrap; }
@@ -290,6 +293,7 @@
   .rc .rc-title { font-size: clamp(28px, 7vw, 46px); }
   .rc .rc-body { flex-direction: column; gap: 18px; margin-top: 20px; }
   .rc-pic, .rc-blueprint { width: 100%; height: auto; aspect-ratio: 3 / 2; }
+  .rc-pic.rc-qr { width: min(100%, 260px); aspect-ratio: 1; }
   .rc .rc-duo { grid-template-columns: 1fr; gap: 18px; width: auto; }
   .rc-duo .rc-pic { height: auto; aspect-ratio: 4 / 3; }
   .rc-duo figcaption { margin-top: 8px; font-size: clamp(17px, 4.4vw, 24px); }
