@@ -34,6 +34,10 @@
 .rc-points { flex: 1 1 0; min-width: 0; max-width: calc(432 * var(--r)); display: flex; flex-direction: column; gap: calc(20 * var(--r));
   font-size: calc(30 * var(--r)); line-height: 1.267; }
 .rc-by { color: var(--grey); white-space: nowrap; }
+.rc .rc-duo { display: grid; grid-template-columns: 1fr 1fr; gap: calc(32 * var(--r)); width: var(--colw); }
+.rc-duo .rc-pic { width: 100%; height: calc(300 * var(--r)); }
+.rc-duo figcaption { margin-top: calc(16 * var(--r)); font-size: calc(30 * var(--r)); line-height: 1.267; }
+.rc-duo figcaption b { display: block; font-weight: 400; color: var(--grey); }
 
 /* the line at the foot of each screen: it opens what it talks about */
 .rc-leadrow { position: absolute; left: var(--col); bottom: calc(40 * var(--r)); display: flex; align-items: center; gap: calc(28 * var(--r)); max-width: var(--colw); }
@@ -250,6 +254,9 @@
   .rc .rc-title { font-size: clamp(28px, 7vw, 46px); }
   .rc .rc-body { flex-direction: column; gap: 18px; margin-top: 20px; }
   .rc-pic, .rc-blueprint { width: 100%; height: auto; aspect-ratio: 3 / 2; }
+  .rc .rc-duo { grid-template-columns: 1fr; gap: 18px; width: auto; }
+  .rc-duo .rc-pic { height: auto; aspect-ratio: 4 / 3; }
+  .rc-duo figcaption { margin-top: 8px; font-size: clamp(17px, 4.4vw, 24px); }
   .rc-blueprint { aspect-ratio: auto; }
   .rc-points { max-width: none; font-size: clamp(17px, 4.4vw, 24px); gap: 10px; }
   .rc-role { grid-template-columns: 52px repeat(7, 1fr); column-gap: 3px; row-gap: 4px; width: 100%; }

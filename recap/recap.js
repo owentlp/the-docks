@@ -33,10 +33,11 @@
         a.classList.toggle('is-current', i === k);
         if (i === k) a.setAttribute('aria-current', 'step'); else a.removeAttribute('aria-current');
       });
-      steps[0].disabled = k === 0;
-      steps[1].disabled = k === screens.length - 1;
       try { history.replaceState(null, '', k ? `#${screens[k].id}` : location.pathname + location.search); } catch {}
     }
+    const at = where();
+    steps[0].disabled = at.k === 0 && !at.panel;
+    steps[1].disabled = at.k === screens.length - 1 && at.panel;
     // the column steps aside once the footer comes up
     const foot = footer.getBoundingClientRect().top;
     rail.classList.toggle('is-away', foot < innerHeight * .7);
@@ -46,17 +47,50 @@
   addEventListener('scroll', () => { if (!queued) queued = requestAnimationFrame(() => { queued = 0; mark(); }); }, { passive: true });
   addEventListener('resize', mark);
 
-  const goTo = k => { k = Math.max(0, Math.min(screens.length - 1, k)); glide(startOf(k)); };
+  const goTo = k => { k = Math.max(0, Math.min(screens.length - 1, k)); aim = { k, panel: false, t: performance.now() }; glide(startOf(k)); };
   links.forEach((a, i) => a.addEventListener('click', e => { e.preventDefault(); goTo(i); }));
-  steps.forEach(b => b.addEventListener('click', () => goTo(current() + Number(b.dataset.step))));
 
-  // the arrow keys up and down are the site's (scroll.js); left and right, and Escape, are this page's (a clicker may send either)
+  /* ---------- the presentation: each step is a screen, then what its line opens ---------- */
+
+  // where the page rests where an open line's content fills the window
+  const panelRest = k => pageTop(screens[k]) + screens[k].offsetHeight - (k === screens.length - 1 ? room() - 56 : room());
+  let aim = null;                                       // the last step asked for, while the page is still on its way
+  function where() {
+    if (aim && performance.now() - aim.t < 1400) return aim;
+    const k = current(), s = screens[k];
+    const panel = s.classList.contains('is-open') && scrollY > (startOf(k) + panelRest(k)) / 2;
+    return { k, panel };
+  }
+  function show(k, panel) {
+    const s = screens[k];
+    aim = { k, panel, t: performance.now() };
+    if (!panel) { glide(startOf(k)); return; }
+    if (s.classList.contains('is-open')) glide(panelRest(k)); else toggle(s);
+  }
+  function step(way) {
+    const { k, panel } = where();
+    if (way > 0) {
+      if (!panel) show(k, true);                         // open what the line talks about
+      else if (k < screens.length - 1) show(k + 1, false);
+    } else if (panel) {
+      aim = { k, panel: false, t: performance.now() };
+      toggle(screens[k]);                                // fold it back up and return to the screen
+    } else if (k > 0) show(k - 1, true);
+  }
+  steps.forEach(b => b.addEventListener('click', () => step(Number(b.dataset.step))));
+
+  // arrow keys, Page Up and Down and the space bar step through the presentation (a clicker sends these);
+  // this listens before the site's scroll (scroll.js), which then leaves the key alone; the wheel still just scrolls
   addEventListener('keydown', e => {
     if (e.defaultPrevented || e.metaKey || e.ctrlKey || e.altKey) return;
     if (e.target.closest?.('input, textarea, select, [contenteditable], [data-scroll-ignore]')) return;
-    if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') { e.preventDefault(); goTo(current() + (e.key === 'ArrowRight' ? 1 : -1)); }
-    else if (e.key === 'Escape') { const s = screens[current()]; if (s.classList.contains('is-open')) { e.preventDefault(); toggle(s); } }
-  });
+    if (footer.getBoundingClientRect().top < innerHeight * .5) return;   // down at the footer the page scrolls as usual
+    const space = e.key === ' ' && !e.target.closest?.('button, a');
+    const next = ['ArrowDown', 'ArrowRight', 'PageDown'].includes(e.key) || (space && !e.shiftKey);
+    const back = ['ArrowUp', 'ArrowLeft', 'PageUp'].includes(e.key) || (space && e.shiftKey);
+    if (next || back) { e.preventDefault(); step(next ? 1 : -1); }
+    else if (e.key === 'Escape') { const s = screens[current()]; if (s.classList.contains('is-open')) { e.preventDefault(); aim = null; toggle(s); } }
+  }, true);
 
   /* ---------- the line at the foot of a screen opens what it talks about ---------- */
 
@@ -99,7 +133,10 @@
       requestAnimationFrame(wait);
     }
   }
-  screens.forEach(s => s.querySelector('.rc-lead')?.addEventListener('click', () => toggle(s)));
+  screens.forEach((s, k) => s.querySelector('.rc-lead')?.addEventListener('click', () => {
+    aim = { k, panel: !s.classList.contains('is-open'), t: performance.now() };
+    toggle(s);
+  }));
 
   /* ---------- screen 10: the first blueprint, from sketchbook page 19 (week 11) ---------- */
 
