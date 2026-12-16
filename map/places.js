@@ -14,7 +14,7 @@
      (caption here replaces the shot's own), { title, text } is a block of words. Places without a story
      get one built from their photos, intro and facts.
    Written as if it is 2035 and everything on the map is built: present tense, no "planned" or "proposed".
-   Seating words and pictures for Sherbourne Common and the path are to come from Owen.
+   Seating words for Sherbourne Common and the path are Owen's (16 Dec); renders from the FigJam board 3011 - Service Design.
    Walking times are from the market's middle gangway, at an easy pace: check before publishing.
    Renders and Waterfront Toronto photos belong to the people credited. Wikimedia Commons photos carry their
    licence in the credit; sources are in In the Area - Pictures to Supply.txt and
@@ -67,24 +67,24 @@
         types: [['Long runs', 'Pieces join end to end into snaking lines that follow the paths between the trees.'],
                 ['Rounds', 'Curved pieces close into rings around shared tables, for families and groups.']],
         shots: [
-          { src: 'seating-sherbourne-plan', alt: 'Bird’s-eye view of the seating in Sherbourne Common', caption: 'From above', soon: 'Bird’s-eye render to come' },
-          { src: 'seating-sherbourne-view', alt: 'Eye-level render of people at the seating in the park', caption: 'At eye level', soon: 'Render to come' },
-          { src: 'seating-system-1', alt: 'Plan drawing of two Wave seating pieces, an S and a U, with their tables', caption: 'The system: one kit of curved pieces, used in both places' }] },
+          { src: 'seating-sherbourne-view', alt: 'Wooden Wave seating along the park path under the trees, with people sitting at it' },
+          { src: 'seating-elevation', alt: 'Side view drawing of the Wave seating, with notes on its wave form, two-way bench, tables, layout and orange frame' },
+          { src: 'seating-sherbourne-plan', alt: 'Plan of the market and Sherbourne Common, with the Wave seating in orange along the edges and in rings in the park' }] },
       story: [
         { pic: 0 },
-        { title: 'Seating that leads you in',
-          text: 'Wave seating runs through the park in long, snaking lines that follow the paths between the trees. Follow one and ' +
-                'it carries you past the water channel and the Light Showers sculptures, down to the lake. Where the lines curl in, ' +
-                'they close into rounds around shared tables.' },
-        { shot: 0, caption: 'From above: long runs along the paths, rounds where the park opens up' },
-        { title: 'Why it is here',
-          text: 'The market brings people to the water, but a stall is for buying, not staying. The park next door has the room ' +
-                'the rafts do not. Seats here turn market food into a meal that lasts, give families and groups a place to settle, ' +
-                'and draw people off the gangway and into the park. In a round you sit face to face, so strangers end up at the same table.' },
-        { shot: 1, caption: 'At eye level' },
-        { title: 'One kit, two places',
-          text: 'The same curved pieces line the waterfront path, set out small and quiet. Here they join up into something bigger, made for groups.' },
-        { shot: 2 }] },
+        { text: 'By encouraging movement and exploration within the park, an underutilized open space can be transformed into an ' +
+                'active environment that invites people to pause, gather, and connect with the surrounding community.' },
+        { shot: 0 },
+        { title: 'Encouraging interaction within the area',
+          text: 'While the floating market draws people to the waterfront, the park provides the space to stay. Our solution was to ' +
+                'design seating that forms social pockets, inviting visitors from the market into the park and offering families ' +
+                'and groups a place to settle, enjoy their food, and spend time together.' },
+        { shot: 1 },
+        { text: 'The form draws inspiration from the natural elements of the surrounding landscape and the historical character of the area.' },
+        { shot: 2 },
+        { title: 'Directing movement',
+          text: 'Strategic placement of seating encourages lateral movement across the park, guiding visitors through the area ' +
+                'and promoting greater use of the open space.' }] },
 
     { id: 'the-docks', tab: 3, name: 'The Docks', kind: 'Floating market', walk: 'You are here',
       line: 'The floating market, on rafts in the harbour.',
@@ -181,12 +181,12 @@
       facts: [['Stops', 'The market, the Arts Centre at Parliament Slip and Biidaasige Park, then west along the harbour.'],
               ['Good to know', 'Sit outside if you can, and bring a layer. It is always cooler on the water.']],
       photos: [
-        { src: 'water-taxi-1', alt: 'A yellow water taxi crossing the harbour on a sunny day', credit: C('Dillan Payne', 'CC BY-SA 4.0') },
-        { src: 'water-taxi-2', alt: 'Yellow water taxis at the dock beside the floating pools, in the evening', credit: 'West 8 + DTAH for Waterfront Toronto' }] },
+        { src: 'water-taxi-2', alt: 'Yellow water taxis at the dock beside the floating pools, in the evening', credit: 'West 8 + DTAH for Waterfront Toronto' },
+        { src: 'water-taxi-1', alt: 'A yellow water taxi crossing the harbour on a sunny day', credit: C('Dillan Payne', 'CC BY-SA 4.0') }] },
 
     { id: 'waterfront-path', tab: 5, name: 'Waterfront Path', kind: 'Promenade and bike trail', walk: 'Runs past the market', along: true,
       line: 'The promenade that ties every place on this map together.',
-      headline: 'A slower way along the water', lede: 'Small, quiet seating off the path, for watching the lake or the people going by.',
+      headline: 'A slower way along the water', lede: 'Relaxing, quiet seating off the path, for watching the lake or the people going by.',
       intro: 'The water’s edge promenade runs along the lake from Sugar Beach to Parliament Slip, with the Martin Goodman ' +
              'Trail for bikes beside Queens Quay. It ties every place on this map together.',
       facts: [['Good for', 'A slow walk between the parks, or a ride along the lake.'],
@@ -203,18 +203,15 @@
         types: [['Two-sided', 'Sit one way to watch people go by on the path, or turn round to face the lake.'],
                 ['One or two pieces', 'Short runs, spaced well apart, so each spot feels like its own.']],
         shots: [
-          { src: 'seating-path-plan', alt: 'Bird’s-eye view of the seating along the promenade', caption: 'From above', soon: 'Bird’s-eye render to come' },
-          { src: 'seating-path-view', alt: 'Eye-level render of the seating beside the water', caption: 'At eye level', soon: 'Render to come' }] },
+          { src: 'seating-path-plan', alt: 'Bird’s-eye view of wooden Wave seating curving between the trees on the promenade, beside the water' },
+          { src: 'seating-path-aerial', alt: 'Aerial view of the promenade, with Wave seating between the trees and yellow umbrellas by the water' }] },
       story: [
         { pic: 0 },
         { title: 'Seating that keeps to the edge',
-          text: 'Along the promenade the Wave seating stays small: one or two pieces at a time, set just off the path so walkers and bikes keep their room.' },
+          text: 'Tucked into the open spaces between the trees along the promenade, the wave seating transitions into a more relaxed form with higher backrests.' },
         { shot: 0 },
-        { title: 'Why it is here',
-          text: 'The path is busy, but the water beside it is calm. These seats give people a quieter place to stop: a date, a coffee ' +
-                'alone, a book by the lake. Spaced well apart, each one feels like its own spot.' },
-        { shot: 1 },
-        { title: 'Sit either way',
-          text: 'Each piece is two-sided. Face the path to watch people go by, or turn round and look out over the lake.' }] }
+        { text: 'The design encourages people to slow down, settle in, and spend more time enjoying the waterfront views while ' +
+                'remaining separate from the flow of pedestrians and cyclists.' },
+        { shot: 1 }] }
   ];
 })();
