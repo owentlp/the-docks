@@ -173,6 +173,11 @@
 .mo-five img { aspect-ratio: 2.7; }
 .mo-cards b { font-weight: 600; }
 .mo-opps b { align-self: flex-start; padding-bottom: calc(4 * var(--r)); border-bottom: 2px solid var(--c); margin-bottom: calc(4 * var(--r)); }
+/* 04 dropdown: the three opportunities alone, large */
+.mo-opps.is-big { gap: calc(32 * var(--r)); margin-top: calc(40 * var(--u)); }
+.mo-opps.is-big li { font-size: max(14px, calc(24 * var(--u))); line-height: 1.25; gap: calc(8 * var(--u)); }
+.mo-opps.is-big img { aspect-ratio: 4 / 3; margin-bottom: calc(16 * var(--u)); }
+.mo-opps.is-big b { font-weight: 400; font-size: max(20px, calc(36 * var(--u))); line-height: 1.2; padding-bottom: calc(8 * var(--u)); border-bottom-width: 3px; }
 .mo-years img { aspect-ratio: 3.4; }
 .mo-row4 { display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 1.25fr); gap: calc(32 * var(--r)); }
 .mo-row4 .mo-key { font-size: calc(16 * var(--r)); }
