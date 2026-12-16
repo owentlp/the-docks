@@ -11,7 +11,7 @@
 <link rel="stylesheet" href="shared/tokens.css">
 <link rel="stylesheet" href="site.css?v=18">
 <link rel="stylesheet" href="shared/scroll.css?v=13">
-<link rel="stylesheet" href="recap/recap.css?v=16">
+<link rel="stylesheet" href="recap/recap.css?v=17">
 <link rel="stylesheet" href="shared/transitions.css?v=1">
 <script src="shared/transitions.js?v=1"></script>
 </head>
@@ -81,8 +81,9 @@
       <span class="rc-print-brand" aria-hidden="true">The Docks</span>
       <div class="rc-content">
         <h2 class="rc-title" data-scroll-focus>Location Refinement</h2>
+        <p class="rc-sub" data-scroll-focus>Narrowing our location to the span from Sugar Beach to Sherbourne Common.</p>
         <div class="rc-body" data-scroll-focus>
-          <figure class="rc-pic"><img src="recap/img/research-whiteboard.jpg" alt="Whiteboard: direct and indirect stakeholders of Queens Quay East, drawn in coloured marker"></figure>
+          <figure class="rc-pic is-aerial"><img src="recap/img/location-aerial.jpg" alt="Aerial view of the Queens Quay East waterfront, with its towers, the expressway behind and the lake in front"></figure>
           <ul class="rc-points">
             <li>0 people in 2005, 10,000 now, over 20,000 by 2045.</li>
             <li>61% are 20 to 39.</li>
@@ -92,7 +93,7 @@
         </div>
       </div>
       <div class="rc-leadrow">
-        <button class="rc-lead" type="button" aria-expanded="false" aria-controls="research-more"><svg class="rc-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h17M13.5 5.5 20 12l-6.5 6.5"/></svg><span>Most visitors are local, so it has to bring people back.</span></button>
+        <button class="rc-lead" type="button" aria-expanded="false" aria-controls="research-more"><svg class="rc-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h17M13.5 5.5 20 12l-6.5 6.5"/></svg><span>Demographic Makeup</span></button>
       </div>
     </div>
     <div class="rc-more" id="research-more" hidden>
@@ -503,13 +504,13 @@
       <span class="rc-print-brand" aria-hidden="true">The Docks</span>
       <div class="rc-content">
         <h2 class="rc-title" data-scroll-focus>Visit The Docks</h2>
-        <div class="rc-body" data-scroll-focus>
-          <figure class="rc-pic rc-qr"><img src="recap/img/qr-site.svg" alt="QR code that opens owentlp.github.io/the-docks"></figure>
-          <ul class="rc-points">
-            <li>Scan to open the site on your phone.</li>
-            <li>Book a stall, plan a visit and find your way around the market.</li>
-            <li><a class="rc-go" href="index.html">owentlp.github.io/the-docks</a></li>
-          </ul>
+        <p class="rc-sub" data-scroll-focus>Follow the URL to experience the market</p>
+        <div class="rc-visit" data-scroll-focus>
+          <a class="rc-url" href="https://thedocks.pages.dev">Thedocks.pages.dev</a>
+          <div class="rc-timer">
+            <span class="rc-time" role="timer">1:30</span>
+            <button class="rc-play" type="button" aria-label="Start timer"><svg viewBox="0 0 30 30" aria-hidden="true"><path class="rc-i-play" d="M5 2 27 15 5 28z"/><path class="rc-i-pause" d="M6 3h6v24H6zM18 3h6v24h-6z"/></svg></button>
+          </div>
         </div>
       </div>
     </div>
@@ -561,6 +562,6 @@
 <script src="header/header.js?v=10"></script>
 <script src="site.js?v=13"></script>
 <script src="shared/scroll.js?v=14"></script>
-<script src="recap/recap.js?v=4"></script>
+<script src="recap/recap.js?v=5"></script>
 </body>
 </html>

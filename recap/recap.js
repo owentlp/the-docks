@@ -314,3 +314,27 @@
   mark();
   addEventListener('load', mark);
 })();
+
+// Last screen's 1:30 timer: play, pause, and start over once it has run out.
+(() => {
+  const btn = document.querySelector('.rc-play'), out = document.querySelector('.rc-time');
+  if (!btn) return;
+  const total = 90000;
+  let left = total, end = 0, tick = 0;
+  const show = () => {
+    const s = Math.ceil(left / 1000);
+    out.textContent = Math.floor(s / 60) + ':' + String(s % 60).padStart(2, '0');
+  };
+  const set = running => {
+    clearInterval(tick);
+    if (running) { end = Date.now() + left; tick = setInterval(step, 100); }
+    btn.classList.toggle('is-running', running);
+    btn.setAttribute('aria-label', running ? 'Pause timer' : 'Start timer');
+  };
+  // counted from the clock, so it stays right in a background tab
+  function step() { left = Math.max(0, end - Date.now()); show(); if (!left) set(false); }
+  btn.addEventListener('click', () => {
+    if (btn.classList.contains('is-running')) { step(); set(false); }
+    else { if (!left) left = total; show(); set(true); }
+  });
+})();
