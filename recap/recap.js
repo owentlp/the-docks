@@ -14,6 +14,9 @@
   const pageTop = el => el.getBoundingClientRect().top + scrollY;
   const room = () => parseFloat(getComputedStyle(root).getPropertyValue('--screen')) || innerHeight;
   const startOf = k => (k <= 0 ? 0 : pageTop(screens[k]));          // the header belongs to the first screen
+  const hasMore = k => !!screens[k]?.querySelector('.rc-more');       // some screens open nothing and lead straight on
+  const railOf = k => Number(screens[k].dataset.rail);                // two screens can share one name in the list
+  const firstOf = i => screens.findIndex(s => Number(s.dataset.rail) === i);
   const glide = y => (window.DocksScroll?.glide ? DocksScroll.glide(y) : scrollTo({ top: y, behavior: reduced.matches ? 'auto' : 'smooth' }));
 
   /* ---------- where we are ---------- */
@@ -30,14 +33,14 @@
     if (k !== here) {
       here = k;
       links.forEach((a, i) => {
-        a.classList.toggle('is-current', i === k);
-        if (i === k) a.setAttribute('aria-current', 'step'); else a.removeAttribute('aria-current');
+        a.classList.toggle('is-current', i === railOf(k));
+        if (i === railOf(k)) a.setAttribute('aria-current', 'step'); else a.removeAttribute('aria-current');
       });
       try { history.replaceState(null, '', k ? `#${screens[k].id}` : location.pathname + location.search); } catch {}
     }
     const at = where();
     steps[0].disabled = at.k === 0 && !at.panel;
-    steps[1].disabled = at.k === screens.length - 1 && at.panel;
+    steps[1].disabled = at.k === screens.length - 1 && (at.panel || !hasMore(at.k));
     // the column steps aside once the footer comes up
     const foot = footer.getBoundingClientRect().top;
     rail.classList.toggle('is-away', foot < innerHeight * .7);
@@ -48,7 +51,7 @@
   addEventListener('resize', mark);
 
   const goTo = k => { k = Math.max(0, Math.min(screens.length - 1, k)); aim = { k, panel: false, t: performance.now() }; glide(startOf(k)); };
-  links.forEach((a, i) => a.addEventListener('click', e => { e.preventDefault(); goTo(i); }));
+  links.forEach((a, i) => a.addEventListener('click', e => { e.preventDefault(); goTo(firstOf(i)); }));
 
   /* ---------- the presentation: each step is a screen, then what its line opens ---------- */
 
@@ -70,12 +73,12 @@
   function step(way) {
     const { k, panel } = where();
     if (way > 0) {
-      if (!panel) show(k, true);                         // open what the line talks about
+      if (!panel && hasMore(k)) show(k, true);           // open what the line talks about
       else if (k < screens.length - 1) show(k + 1, false);
     } else if (panel) {
       aim = { k, panel: false, t: performance.now() };
       toggle(screens[k]);                                // fold it back up and return to the screen
-    } else if (k > 0) show(k - 1, true);
+    } else if (k > 0) show(k - 1, hasMore(k - 1));
   }
   steps.forEach(b => b.addEventListener('click', () => step(Number(b.dataset.step))));
 
@@ -252,6 +255,7 @@
     }
   }
   screens.forEach((s, k) => s.querySelector('.rc-lead')?.addEventListener('click', () => {
+    if (!hasMore(k)) { goTo(k + 1); return; }            // a line with nothing under it goes on to the next screen
     aim = { k, panel: !s.classList.contains('is-open'), t: performance.now() };
     toggle(s);
   }));
