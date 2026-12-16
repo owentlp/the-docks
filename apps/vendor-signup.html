@@ -290,12 +290,14 @@ const WD = ['Sun','Mon','Tue','Wed','Thu','Fri','Sat'];
 const dn = s => { const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(String(s)); return m ? Math.round(Date.UTC(+m[1], +m[2]-1, +m[3]) / 864e5) : NaN; };
 const dp = n => { const t = new Date(n * 864e5); return {y:t.getUTCFullYear(), m:t.getUTCMonth(), d:t.getUTCDate(), wd:t.getUTCDay()}; };
 const ds = n => { const p = dp(n); return p.y + '-' + String(p.m+1).padStart(2,'0') + '-' + String(p.d).padStart(2,'0'); };
+/* the planning year is 2026 (Owen, 16 Dec 2026, to match the site's events); dates saved for 2027 read as 2026 */
+const y26 = s => typeof s === 'string' && s.startsWith('2027-') ? '2026' + s.slice(4) : s;
 const fmt = n => { const p = dp(n); return p.d + ' ' + MON[p.m]; };
 const fmtW = n => { const p = dp(n); return WD[p.wd] + ' ' + p.d + ' ' + MON[p.m]; };
 const fmtR = (a, b) => a === b ? fmt(a) : fmt(a) + ' to ' + fmt(b);
-const T0 = dn('2026-12-28'), NW = 53, Y0 = dn('2027-01-01'), Y1 = dn('2027-12-31');
+const T0 = dn('2025-12-29'), NW = 53, Y0 = dn('2026-01-01'), Y1 = dn('2026-12-31');
 const WEEKS = [...Array(NW)].map((_, i) => ({i, s:T0 + 7*i, e:T0 + 7*i + 6}));
-const MONTHS = [...Array(12)].map((_, m) => ({m, s:Math.round(Date.UTC(2027, m, 1)/864e5), e:Math.round(Date.UTC(2027, m+1, 1)/864e5) - 1}));
+const MONTHS = [...Array(12)].map((_, m) => ({m, s:Math.round(Date.UTC(2026, m, 1)/864e5), e:Math.round(Date.UTC(2026, m+1, 1)/864e5) - 1}));
 
 /* seasons and layouts: mirrors the planner's SEASON, LAYOUT, PERIODS, periodAt, weekSeason, BLOCKS, LEASE_BLOCKS */
 const SEASON = {PEAK:{name:'Peak'}, SHOULDER:{name:'Shoulder'}, OFFPEAK:{name:'Off-peak'}, CLOSED:{name:'Closed'}};
@@ -307,14 +309,14 @@ const LAYOUT = {
   CLOSED:{rafts:[], boats:[]}
 };
 const PERIODS = [
-  ['2027-01-01','2027-03-31','OFFPEAK','Sat and Sun','Winter, weekends only'],
-  ['2027-04-01','2027-05-21','SHOULDER','Thu to Sun','Promenade line, spring'],
-  ['2027-05-22','2027-08-31','PEAK','Wed to Sun','Full summer layout; night markets Fri and Sat to 11 pm'],
-  ['2027-09-01','2027-10-17','PEAK','Thu to Sun','Full layout; harvest and student intake'],
-  ['2027-10-18','2027-11-14','SHOULDER','Sat and Sun','Promenade line, autumn'],
-  ['2027-11-15','2027-11-21','CLOSED','Closed','One week closed to switch to winter'],
-  ['2027-11-22','2027-11-30','OFFPEAK','Sat and Sun','Winter'],
-  ['2027-12-01','2027-12-31','OFFPEAK','Thu to Sun','Holiday market, evenings to 9 pm']
+  ['2026-01-01','2026-03-31','OFFPEAK','Sat and Sun','Winter, weekends only'],
+  ['2026-04-01','2026-05-15','SHOULDER','Thu to Sun','Promenade line, spring'],
+  ['2026-05-16','2026-08-31','PEAK','Wed to Sun','Full summer layout; night markets Fri and Sat to 11 pm'],
+  ['2026-09-01','2026-10-18','PEAK','Thu to Sun','Full layout; harvest and student intake'],
+  ['2026-10-19','2026-11-15','SHOULDER','Sat and Sun','Promenade line, autumn'],
+  ['2026-11-16','2026-11-22','CLOSED','Closed','One week closed to switch to winter'],
+  ['2026-11-23','2026-11-30','OFFPEAK','Sat and Sun','Winter'],
+  ['2026-12-01','2026-12-31','OFFPEAK','Thu to Sun','Holiday market, evenings to 9 pm']
 ].map(p => ({s:dn(p[0]), e:dn(p[1]), season:p[2], days:p[3], note:p[4]}));
 const periodAt = d => PERIODS.find(p => d >= p.s && d <= p.e) || (d < PERIODS[0].s ? PERIODS[0] : PERIODS[PERIODS.length-1]);
 const weekSeason = w => periodAt(w.s + 5).season;
@@ -324,17 +326,17 @@ const LEASE_BLOCKS = BLOCKS.filter(b => b.season !== 'CLOSED');
 
 /* the market's own events: mirrors the planner's DEFAULT_EVENTS (the commission can edit them; see derive) */
 const DEFAULT_EVENTS = [
-  ['e1','Winterlicious tie-in','event','2027-01-29','2027-02-11'],
-  ['e2','Fire pit evening on land','event','2027-02-20','2027-02-20'],
-  ['e3','Opening Festival, Victoria Day weekend','festival','2027-05-22','2027-05-24'],
-  ['e4','Pride weekend','festival','2027-06-25','2027-06-27'],
-  ['e5','Canada Day','festival','2027-07-01','2027-07-04'],
-  ['e6','East Quay summer festival','festival','2027-07-16','2027-07-18'],
-  ['e7','Caribbean Carnival weekend','festival','2027-07-31','2027-08-02'],
-  ['e8','Student vendor intake','event','2027-09-08','2027-09-12'],
-  ['e9','Nuit Blanche night','festival','2027-10-02','2027-10-02'],
-  ['e10','Thanksgiving harvest weekend','festival','2027-10-09','2027-10-11'],
-  ['e11','Holiday market lights on the water','event','2027-12-02','2027-12-05']
+  ['e1','Winterlicious tie-in','event','2026-01-30','2026-02-12'],
+  ['e2','Fire pit evening on land','event','2026-02-21','2026-02-21'],
+  ['e3','Opening Festival, Victoria Day weekend','festival','2026-05-16','2026-05-18'],
+  ['e4','Pride weekend','festival','2026-06-26','2026-06-28'],
+  ['e5','Canada Day','festival','2026-07-01','2026-07-05'],
+  ['e6','The Docks summer festival','festival','2026-07-17','2026-07-19'],
+  ['e7','Caribbean Carnival weekend','festival','2026-08-01','2026-08-03'],
+  ['e8','Student vendor intake','event','2026-09-09','2026-09-13'],
+  ['e9','Nuit Blanche night','festival','2026-10-03','2026-10-03'],
+  ['e10','Thanksgiving harvest weekend','festival','2026-10-10','2026-10-12'],
+  ['e11','Holiday market lights on the water','event','2026-12-03','2026-12-06']
 ].map(e => ({id:e[0], name:e[1], kind:e[2], s:e[3], e:e[4]}));
 
 /* slots: four per stall raft, plus the two vendor boat berths; the square and the stage are event spaces.
@@ -499,9 +501,9 @@ function derive() {
   for (const s of ['PEAK','SHOULDER','OFFPEAK']) for (const sid of Object.keys(PLANS[s])) { const r = SLOT[sid].raft; if (isFloat(r) && !inLayout(SLOT[sid], s)) delete PLANS[s][sid]; }
   const ev = {};
   for (const e of DEFAULT_EVENTS) ev[e.id] = e;
-  for (const [id, e] of Object.entries(store.data.events)) { if (!e) continue; if (e.deleted) delete ev[id]; else ev[id] = {id, name:str(e.name, 80), kind:e.kind === 'festival' ? 'festival' : 'event', s:e.s, e:e.e}; }
+  for (const [id, e] of Object.entries(store.data.events)) { if (!e) continue; if (e.deleted) delete ev[id]; else ev[id] = {id, name:str(e.name, 80), kind:e.kind === 'festival' ? 'festival' : 'event', s:y26(e.s), e:y26(e.e)}; }
   EVENTS = Object.values(ev).map(e => ({...e, sd:dn(e.s), ed:dn(e.e)})).filter(e => e.sd <= e.ed).sort((a, b) => a.sd - b.sd);
-  BOOKS = Object.entries(store.data.bookings).map(([id, b]) => b && ({id, slot:OLDSLOT(String(b.slot)), sd:dn(b.s), ed:dn(b.e), s:b.s, e:b.e, lease:str(b.lease, 10), name:str(b.name, 80), kind:b.kind === 'event' ? 'event' : 'vendor', group:GNAME[b.group] ? b.group : 'community', sub:str(b.sub, 40), contact:str(b.contact, 120), status:b.status === 'confirmed' ? 'confirmed' : 'pending', made:+b.made || 0}))
+  BOOKS = Object.entries(store.data.bookings).map(([id, b]) => b && ({id, slot:OLDSLOT(String(b.slot)), sd:dn(y26(b.s)), ed:dn(y26(b.e)), s:y26(b.s), e:y26(b.e), lease:str(b.lease, 10), name:str(b.name, 80), kind:b.kind === 'event' ? 'event' : 'vendor', group:GNAME[b.group] ? b.group : 'community', sub:str(b.sub, 40), contact:str(b.contact, 120), status:b.status === 'confirmed' ? 'confirmed' : 'pending', made:+b.made || 0}))
     .filter(b => b && SLOT[b.slot] && b.sd <= b.ed).sort((a, b) => a.sd - b.sd || a.made - b.made);
   /* compact floats: a stall float with 2 or fewer used slots draws as a half float that holds them */
   for (const s of ['PEAK','SHOULDER','OFFPEAK']) {
@@ -582,7 +584,7 @@ function leaseOptions(lease) {
   }
   if (lease === 'weekend') return WEEKS.filter(w => weekSeason(w) !== 'CLOSED' && w.s + 5 >= Y0 && w.s + 6 <= Y1)
     .map(w => ({v:'w' + w.i, s:w.s + 5, e:w.s + 6, t:fmtW(w.s + 5) + ' and ' + fmtW(w.s + 6), g:MONL[dp(w.s + 5).m]}));
-  if (lease === 'month') return MONTHS.map(m => ({v:'m' + m.m, s:m.s, e:m.e, t:MONL[m.m] + ' 2027'}));
+  if (lease === 'month') return MONTHS.map(m => ({v:'m' + m.m, s:m.s, e:m.e, t:MONL[m.m] + ' 2026'}));
   return LEASE_BLOCKS.map((b, i) => ({v:'s' + i, s:b.s, e:b.e, t:SEASON[b.season].name + ', ' + fmtR(b.s, b.e)}));
 }
 /* the layout a run of days shows: the season of most of its open weeks (as the planner's monthPeriod picks one) */
@@ -732,7 +734,7 @@ function cardBody(sl, P, q) {
   if (sl.space && !sl.table) { const ev = EVENTS.filter(e => e.sd <= q.e && e.ed >= q.s); if (ev.length) h += `<p class="note">Market event then: ${esc(ev.map(e => e.name).join(', '))}</p>`; }
   return h;
 }
-const datesText = (s, e) => s === e ? fmtW(s) + ' 2027' : leaseOf(s, e) === 'weekend' ? fmtW(s) + ' and ' + fmtW(e) + ' 2027' : leaseOf(s, e) === 'month' ? MONL[dp(s).m] + ' 2027' : fmtR(s, e) + ' 2027';
+const datesText = (s, e) => s === e ? fmtW(s) + ' 2026' : leaseOf(s, e) === 'weekend' ? fmtW(s) + ' and ' + fmtW(e) + ' 2026' : leaseOf(s, e) === 'month' ? MONL[dp(s).m] + ' 2026' : fmtR(s, e) + ' 2026';
 function renderResults() {
   const q = ui.q, P = periodFor(q.s, q.e), n = ui.res.length;
   view.setAttribute('aria-label', 'Free spots');
@@ -870,7 +872,7 @@ function renderMine() {
     if (b.gone) return `<li class="req"><div><p>No longer listed</p><p class="note">The commission declined or removed this booking (reference ${esc(b.id)}).</p></div><div class="acts"><button class="link" type="button" data-forget="${esc(b.id)}">Remove</button></div></li>`;
     const sl = SLOT[b.slot], season = periodFor(b.sd, b.ed).season, conf = b.status === 'confirmed', away = bookingAway(b), ask = ui.confirmCancel === b.id;
     return `<li class="req"><div><p>${esc(b.name)}</p>
-      <p>${esc(slotLabel(sl, season))}, ${esc(b.lease === 'custom' || !LEASE[b.lease] ? fmtR(b.sd, b.ed) + ' 2027' : datesText(b.sd, b.ed))}</p>
+      <p>${esc(slotLabel(sl, season))}, ${esc(b.lease === 'custom' || !LEASE[b.lease] ? fmtR(b.sd, b.ed) + ' 2026' : datesText(b.sd, b.ed))}</p>
       <p class="note">${conf ? 'Confirmed' : 'Booked, the commission will confirm'}, reference ${esc(b.id)}</p>
       ${away ? `<p class="note">This spot is not out in the ${esc(away)} layout now. The commission will be in touch.</p>` : ''}</div>
       <div class="acts">${ask ? `<button class="link" type="button" data-cancel-yes="${esc(b.id)}">Yes, cancel it</button><button class="link" type="button" data-cancel-no="${esc(b.id)}">Keep it</button>`
