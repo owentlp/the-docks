@@ -86,6 +86,7 @@ main[data-screen] { min-height: calc(var(--screen, 100svh) - var(--hh, 95px) - 5
   align-items: start;
 }
 .rent-copy { display: flex; flex-direction: column; gap: calc(var(--u) * 36); align-items: flex-start; max-width: calc(var(--u) * 640); }
+.rent-copy .key { font-size: 18px; }   /* as the form buttons (Contact Submit, Book this spot) */
 .planner-frame { display: block; width: 100%; border: 0; height: calc(100dvh - var(--hh, 95px) - 56px); min-height: 560px; background: #fff; }
 
 /* ---------- in the area ---------- */
@@ -112,8 +113,8 @@ main[data-screen] { min-height: calc(var(--screen, 100svh) - var(--hh, 95px) - 5
 .contact-form small { font-size: 12px; color: #666; margin-left: 4px; }
 .contact-form input[type=text], .contact-form input[type=email], .contact-form select, .contact-form textarea {
   box-sizing: border-box; width: 100%; height: 44px; padding: 0 14px;
-  border: 1px solid #000; border-radius: 0; background: #fff; color: #000;
-  font: inherit; font-size: 15px;
+  border: 1px solid #000; border-radius: 9px; background: #fff; color: #000;
+  font: inherit; font-size: 16px;   /* as the vendor application's fields */
 }
 .contact-form textarea { height: 112px; padding: 12px 14px; resize: vertical; }
 .contact-form select:invalid { color: #666; }
@@ -153,7 +154,7 @@ main[data-screen] { min-height: calc(var(--screen, 100svh) - var(--hh, 95px) - 5
 .join-form { display: flex; flex-direction: column; gap: 18px; align-items: flex-start; }
 .join-form .contact-form { width: 100%; }
 .join-form .contact-form .key { font-size: calc(18px * var(--key-size)); }   /* as on the home page */
-.join-bar { box-sizing: border-box; width: 100%; height: 44px; border: 1px solid #000; border-radius: 0; background: #fff; color: #000; font: inherit; font-size: 15px; cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 10px; transition: color 160ms ease, border-color 160ms ease, transform 130ms ease-out; }
+.join-bar { box-sizing: border-box; width: 100%; height: 44px; border: 1px solid #000; border-radius: 9px; background: #fff; color: #000; font: inherit; font-size: 16px; cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 10px; transition: color 160ms ease, border-color 160ms ease, transform 130ms ease-out; }
 .join-bar svg { width: 18px; height: 18px; flex: none; }
 .join-bar:hover { color: #ff562c; border-color: #ff562c; }
 .join-bar:active { transform: scale(.99); }

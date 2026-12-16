@@ -1,0 +1,10 @@
+/* In the Area: a card picture, pressed, grows into the middle of the window (map/zoom.js, 16 Dec) */
+.area-card .ac-frame:has(> img) { cursor: zoom-in; -webkit-tap-highlight-color: transparent; }
+.az-veil { position: fixed; inset: 0; z-index: 100; background: rgb(0 0 0 / .72); cursor: zoom-out; touch-action: none; }
+.az-pic {
+  position: fixed; z-index: 101; margin: 0; display: block; object-fit: cover; transform-origin: 0 0;
+  border-radius: 0; clip-path: inset(0px 0px round 6px); cursor: zoom-out; touch-action: none;
+  -webkit-user-select: none; user-select: none; -webkit-tap-highlight-color: transparent;
+}
+.az-veil[hidden], .az-pic[hidden] { display: none; }
+.az-veil.is-going, .az-pic.is-going { pointer-events: none; }   /* on its way back: presses reach the page */

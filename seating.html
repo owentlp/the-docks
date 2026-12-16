@@ -10,7 +10,7 @@
 *{box-sizing:border-box;min-width:0}
 html,body{height:100%;--side:clamp(20px,3.7vw,64px)}
 body{margin:0;background:#fff;color:#000;font:16px/1.35 "PP Neue Montreal","Helvetica Neue",Arial,sans-serif;display:flex;flex-direction:column;overflow:hidden;height:100dvh}
-button,select,input{font:inherit;color:inherit;background:#fff;border:1px solid var(--edge);border-radius:99em;height:38px;padding:0 16px}select,input{border-radius:9px}
+button,select,input{font:inherit;color:inherit;background:#fff;border:1px solid var(--edge);border-radius:99em;height:38px;padding:0 16px}select,input{border-radius:9px;height:44px;padding:0 14px}
 button{cursor:pointer;white-space:nowrap}button:hover{border-color:#000}button:disabled{opacity:.35;cursor:default;border-color:var(--edge)}
 :focus-visible{outline:2px solid var(--acc);outline-offset:2px}
 [hidden]{display:none!important}
@@ -23,7 +23,7 @@ header{display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:10px var(-
 #sent b,#sent p{grid-column:1/-1;margin:0}#sent b{font-weight:600}
 #notes{position:absolute;z-index:2;right:var(--side);top:58px;width:min(300px,calc(100% - 28px));background:#fff;border:1px solid #000;border-radius:9px;padding:12px 14px 14px}
 #notes label{display:block;font-weight:600}#notes p{margin:2px 0 8px;color:var(--muted);font-size:13px}
-#notes textarea{display:block;width:100%;height:170px;max-height:34vh;resize:vertical;font:inherit;color:inherit;border:1px solid var(--edge);border-radius:9px;padding:8px 10px}
+#notes textarea{display:block;width:100%;height:170px;max-height:34vh;resize:vertical;font:inherit;color:inherit;border:1px solid var(--edge);border-radius:9px;padding:12px 14px}
 #noteB[aria-expanded=true]{border-color:#000}
 #map{flex:1;position:relative;min-height:0}
 #svg{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:none;cursor:grab;user-select:none;-webkit-user-select:none}
