@@ -17,13 +17,13 @@
    LAYOUT (14 Dec, minimal): the map fills the page. Top left the date and season (opens the dotted calendar), bottom left the
    visitor map's legend, on the right margin folder tabs (Details, Requests, Events, Menu) that pull out one side window,
    bottom right the new application notice */
-:root{color-scheme:light;--ink:#000;--g1:#666664;--g2:#d6d6da;--g3:#d6d6da;--edge:#d6d6da;--edge2:#000;--food:#ff4f3a;--goods:#f5a800;--com:#ff69b4;--navy:#3830b2;--green:#1fa84a;--note:#666664;--accent:#ff562c;--tw:58px;--gut:max(20px,calc(min(100vw,1728px) * 96 / 1728));
+:root{color-scheme:light;--title:max(36px,calc(min(100vw,1728px) * 64 / 1728));--body:max(17px,calc(min(100vw,1728px) * 24 / 1728));--ink:#000;--g1:#666664;--g2:#d6d6da;--g3:#d6d6da;--edge:#d6d6da;--edge2:#000;--food:#ff4f3a;--goods:#f5a800;--com:#ff69b4;--navy:#3830b2;--green:#1fa84a;--note:#666664;--accent:#ff562c;--tw:58px;--gut:max(20px,calc(min(100vw,1728px) * 96 / 1728));
  --font:"PP Neue Montreal","Helvetica Neue",Helvetica,Arial,sans-serif}
 *{box-sizing:border-box;min-width:0}
 [hidden]{display:none !important}
 html,body{background:#fff;color:var(--ink)}
 body{margin:0;font:400 16px/1.4 var(--font);-webkit-font-smoothing:antialiased;overflow-x:clip}
-h1,h2,h3{font-weight:600;margin:0;line-height:1.15}
+h1,h2,h3{font-weight:400;margin:0;line-height:1.15}
 h1{font-size:16px}h2{font-size:16px}h3{font-size:16px}
 button,select,input{font:inherit;color:var(--ink)}
 /* buttons as on the visitor map: 36 px pills, 14 px, one ink hairline; 44 px on touch (see the end of the sheet) */
@@ -57,7 +57,7 @@ button.link:active,button.li:active,button.day:active,#btn-when:active,#c-menu b
 .vh{position:absolute !important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;margin:-1px;padding:0;border:0}
 /* one disclosure per extra: a wide target with a chevron */
 .disc{border-top:1px solid var(--g2)}
-.disc>summary{list-style:none;cursor:pointer;display:flex;align-items:center;justify-content:space-between;min-height:42px;font-size:16px;font-weight:600}
+.disc>summary{list-style:none;cursor:pointer;display:flex;align-items:center;justify-content:space-between;min-height:42px;font-size:16px;font-weight:400}
 .disc>summary::-webkit-details-marker{display:none}
 .disc>summary::after{content:"";width:8px;height:8px;border-right:1.5px solid var(--ink);border-bottom:1.5px solid var(--ink);transform:rotate(45deg) translate(-2px,-2px);transition:transform var(--dur) var(--ease)}
 .disc::details-content{height:0;opacity:0;overflow:clip;overflow-clip-margin:4px;transition:height var(--dur) var(--out),opacity var(--dur) ease,content-visibility var(--dur) allow-discrete}
@@ -108,7 +108,7 @@ main{position:relative;flex:1 1 auto;min-height:420px;overflow:hidden}
 #btn-flip:focus-visible{outline:1.5px solid var(--accent);outline-offset:7px}
 #btn-flip:active,#btn-flip.hit{color:var(--accent);box-shadow:0 0 1px rgb(0 0 0 / .14),inset -1px 2px 4px rgb(0 0 0 / .11);transition-duration:0s,30ms,140ms,var(--m-pane)}
 .phead{display:flex;align-items:center;gap:8px;padding:20px 16px 0 24px;min-height:56px;flex:none}
-.phead h2{font-size:max(24px,calc(min(100vw,1728px) * 36 / 1728));line-height:1.1}   /* style guide subheading, as the date */
+.phead h2{font-size:var(--title);font-weight:400;letter-spacing:-.01em;line-height:1.19}   /* style guide subheading, as the date */
 .phead button{border-color:transparent}
 .picked .phead{position:absolute;right:0;top:0;z-index:1}.picked .phead h2{position:absolute;opacity:0;pointer-events:none}   /* what is picked is the title then */
 .phead h2:focus{outline:none}
@@ -116,12 +116,12 @@ main{position:relative;flex:1 1 auto;min-height:420px;overflow:hidden}
 .pbody{padding:10px 16px 12px;display:flex;flex-direction:column;gap:6px;flex:none}
 .pbody .seg{flex-wrap:wrap}
 .sbhead{display:flex;align-items:center;gap:8px;padding:6px 16px;font-size:13px;color:var(--note);flex:none}
-.sbhead b{font-weight:600;color:var(--ink)}
+.sbhead b{font-weight:400;color:var(--ink)}
 .sbhead b span{font-weight:400;font-size:13px;color:var(--note)}
 /* the date and season: plain type on the page's own gutter, it opens the calendar */
 #when{position:absolute;left:calc(var(--gut) - 12px);top:8px;z-index:5}
 #btn-when{display:block;text-align:left;border:0;border-radius:12px;padding:8px 12px;background:none;line-height:1.15}
-#btn-when b{display:flex;align-items:center;gap:10px;font-size:max(24px,calc(min(100vw,1728px) * 36 / 1728));font-weight:600}   /* the site's subheading: 36 on the 1728 frame, 30 at 1440 */
+#btn-when b{display:flex;align-items:center;gap:10px;font-size:var(--title);font-weight:400;letter-spacing:-.01em;line-height:1.19}   /* 16 Dec (Owen): the site's page title, as "Waterfront History": 64 regular on the 1728 frame, 53 at 1440, 36 on phones */   /* the site's subheading: 36 on the 1728 frame, 30 at 1440 */
 #btn-when span{display:block;margin-top:6px;font-size:13px;color:var(--note)}
 #btn-when svg{flex:none;transition:transform var(--dur) var(--ease)}
 #btn-when[aria-expanded="true"] svg{transform:rotate(180deg)}
@@ -133,7 +133,7 @@ main{position:relative;flex:1 1 auto;min-height:420px;overflow:hidden}
 /* the dotted calendar of the home page (events.css), Monday first so a row is a market week */
 #cal{--c:34px;position:absolute;left:0;top:calc(100% + 4px);padding:18px 18px 16px;transform:scale(.96);transform-origin:36px 0}
 .cal-head{display:flex;align-items:center;gap:4px;width:calc(var(--c) * 7);margin-bottom:10px}
-.cal-head p{margin:0 auto 0 0;padding-left:11px;font-size:16px;font-weight:600;line-height:1.2}
+.cal-head p{margin:0 auto 0 0;padding-left:11px;font-size:16px;font-weight:400;line-height:1.2}
 .cal-head button{width:34px;min-height:34px;height:34px;padding:0;display:grid;place-items:center;border-color:transparent}
 .cal-head button:disabled{opacity:.3;border-color:transparent}
 .cal-week,.cal-days{display:grid;grid-template-columns:repeat(7,var(--c))}
@@ -161,7 +161,7 @@ main{position:relative;flex:1 1 auto;min-height:420px;overflow:hidden}
 #note ul{list-style:none;margin:10px 0 0;padding:0}
 #note li button{display:flex;align-items:center;gap:12px;width:100%;min-height:52px;padding:6px 0;border:0;border-radius:0;text-align:left;white-space:normal;line-height:1.25}
 #note li+li{border-top:1px solid var(--g3)}
-#note li b{display:block;font-size:16px;font-weight:600}#note li small{font-size:13px;color:var(--note)}
+#note li b{display:block;font-size:16px;font-weight:400}#note li small{font-size:13px;color:var(--note)}
 :where(.mouse) #note li button:hover{background:none;color:var(--accent)}
 #note .keyb{margin-top:10px}
 /* the site's Key button (buttons/key.css), small form */
@@ -186,7 +186,7 @@ button.primary:disabled,button.primary:disabled:hover{color:#8a8a88;background:#
 .tiles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border:1px solid var(--g2);border-radius:9px;margin-top:10px}
 .tiles>div{padding:8px 10px;border-left:1px solid var(--edge2)}
 .tiles>div:first-child{border-left:0}
-.tiles b{display:block;font-size:max(24px,calc(min(100vw,1728px) * 36 / 1728));font-weight:600;font-variant-numeric:tabular-nums;line-height:1.1}
+.tiles b{display:block;font-size:var(--title);font-weight:400;font-variant-numeric:tabular-nums;line-height:1.1}
 .tiles b small{font-size:16px;font-weight:400}
 .tiles span{font-size:13px;color:var(--note)}
 .mix{position:relative;height:16px;border:1px solid var(--ink);display:flex;margin:14px 0 4px}
@@ -247,10 +247,13 @@ body.dragging.nodrop,body.dragging.nodrop *{cursor:no-drop !important}
 /* reduced motion: fades stay, nothing travels */
 @media (prefers-reduced-motion:reduce){:root{--dur:1ms;--m-press:1 !important}
   .pane,#btn-flip,.go,.disc::details-content{transition-duration:1ms !important}.pop,.modal .box,#toast{transform:none !important}#toast{transform:translate3d(-50%,0,0) !important}}
-#side h3{font-size:16px;font-weight:600;margin:16px 0 4px}
+#side h3,#side .disc>summary,#c-book>h2{font-size:var(--body);font-weight:400;margin:16px 0 4px}
+#side .disc>summary{margin:0}#c-book>h2{margin:0}
+/* 16 Dec (Owen): the side window reads as the site's body text, 24 regular on the 1728 frame (20 at 1440, 17 on phones), no bold */
+#side{font-size:var(--body);line-height:1.4}#side b,#side strong{font-weight:400}#side .list li{font-size:var(--body)}#side button,#side select,#side input{font-size:16px}
 .vhead{display:flex;gap:10px;align-items:flex-start}
-.vhead h2{font-size:20px;line-height:1.25;margin-top:4px}
-#c-slot>.vhead{padding-right:36px}#c-slot>.vhead h2{font-size:max(24px,calc(min(100vw,1728px) * 36 / 1728));line-height:1.1}
+.vhead h2{font-size:var(--body);font-weight:400;line-height:1.3;margin-top:4px}
+#c-slot>.vhead{padding-right:36px}#c-slot>.vhead h2{font-size:var(--title);font-weight:400;letter-spacing:-.01em;line-height:1.19}
 .meta{color:var(--note);font-size:13px;margin:2px 0 0}
 .empty{display:flex;gap:12px;align-items:flex-start}
 .empty h2{margin-top:6px}
@@ -2158,7 +2161,7 @@ async function assign(sid, a, pre) {
   if (a && cur && cur.t === a.t && (a.t === 'v' ? cur.id === a.id : cur.use === a.use)) { toast(whatName(a) + ' is already here.'); return; }
   if (!a && !cur) return;
   const why = [];
-  if (a && cur && cur.t === 'v') why.push(`<p>This replaces <b style="font-weight:600">${esc(whatName(cur))}</b> in the ${sn} plan. They go back to the vendors not placed.</p>`);
+  if (a && cur && cur.t === 'v') why.push(`<p>This replaces <b>${esc(whatName(cur))}</b> in the ${sn} plan. They go back to the vendors not placed.</p>`);
   const bk = a && !cur ? seasonBookings(sid, P.season) : [];
   if (bk.length) why.push(`<p>${bk.length === 1 ? 'This booking' : 'These bookings'} on ${esc(SLOT[sid].label)} would be covered by the ${sn} plan. ${bk.length === 1 ? 'It stays' : 'They stay'} on the bookings list, marked as a clash, until cancelled or moved:</p>${bookingItems(bk)}`);
   if (why.length && !(await confirmBox('Put ' + whatName(a) + ' here?', why.join('') + `<p class="muted">The change applies to every ${sn} week (${seasonDates(P.season)}).</p>`, why[0].startsWith('<p>This replaces') ? 'Replace' : 'Put here anyway'))) return;
@@ -2547,7 +2550,7 @@ const LEASE = {weekend:'Weekend lease', month:'Month lease', season:'Season leas
 function bookingLine(b, actions) {
   const sl = SLOT[b.slot], clash = !sl.space && bookingClash(b), away = bookingAway(b);
   const conf = b.status === 'confirmed';
-  return `<li><div class="vhead" style="gap:8px"><span class="bub${conf ? '' : ' ring'}" style="--c:${bookColour(b)}" aria-hidden="true">${conf ? 'B' : 'P'}</span><div><b style="font-weight:600">${esc(b.name)}</b>, ${b.kind === 'event' ? 'event planner' + (b.sub && b.sub !== 'Event' ? ': ' + esc(b.sub) : '') : esc(GNAME[b.group] + ', ' + b.sub)}` +
+  return `<li><div class="vhead" style="gap:8px"><span class="bub${conf ? '' : ' ring'}" style="--c:${bookColour(b)}" aria-hidden="true">${conf ? 'B' : 'P'}</span><div><b>${esc(b.name)}</b>, ${b.kind === 'event' ? 'event planner' + (b.sub && b.sub !== 'Event' ? ': ' + esc(b.sub) : '') : esc(GNAME[b.group] + ', ' + b.sub)}` +
     `<div class="muted">${conf ? 'Booked' : 'Pending'} · ${esc(sl.label)} · ${LEASE[b.lease] || 'Lease'}, ${fmtR(b.sd, b.ed)}${canSeeContact(b) ? ' · ' + esc(b.contact) : ''}</div></div></div>` +
     (clash ? `<div class="warn"><span class="tri"></span><span>Clash: the ${esc(clash)} plan puts something on this slot.</span></div>` : '') +
     (away ? `<div class="warn"><span class="tri"></span><span>Float removed: this ${sl.space ? 'space' : 'slot'} is not out in the ${esc(away)} layout. Cancel the booking, or put the float back.</span></div>` : '') +
