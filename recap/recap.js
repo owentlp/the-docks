@@ -82,15 +82,133 @@
   // arrow keys, Page Up and Down and the space bar step through the presentation (a clicker sends these);
   // this listens before the site's scroll (scroll.js), which then leaves the key alone; the wheel still just scrolls
   addEventListener('keydown', e => {
+    if (view.open) {                                     // a picture is up: Escape puts it back, the page stays still
+      if (e.key === 'Escape') { e.preventDefault(); view.close(); }
+      else if ([' ', 'ArrowDown', 'ArrowUp', 'ArrowLeft', 'ArrowRight', 'PageDown', 'PageUp', 'Home', 'End'].includes(e.key)) e.preventDefault();
+      return;
+    }
     if (e.defaultPrevented || e.metaKey || e.ctrlKey || e.altKey) return;
     if (e.target.closest?.('input, textarea, select, [contenteditable], [data-scroll-ignore]')) return;
     if (footer.getBoundingClientRect().top < innerHeight * .5) return;   // down at the footer the page scrolls as usual
-    const space = e.key === ' ' && !e.target.closest?.('button, a');
+    const space = e.key === ' ' && !e.target.closest?.('button, a, [data-zoom]');
     const next = ['ArrowDown', 'ArrowRight', 'PageDown'].includes(e.key) || (space && !e.shiftKey);
     const back = ['ArrowUp', 'ArrowLeft', 'PageUp'].includes(e.key) || (space && e.shiftKey);
     if (next || back) { e.preventDefault(); step(next ? 1 : -1); }
     else if (e.key === 'Escape') { const s = screens[current()]; if (s.classList.contains('is-open')) { e.preventDefault(); aim = null; toggle(s); } }
   }, true);
+
+  /* ---------- pictures: each lifts a little under the pointer, and a click brings it up to the viewer with a small caption ---------- */
+
+  const view = (() => {
+    const pageLink = a => a && !/\.(jpe?g|png|webp|gif|svg)$/i.test(a.getAttribute('href') || '');
+    const cap = s => s.charAt(0).toUpperCase() + s.slice(1);
+    const pics = [...document.querySelectorAll('.rc img')].filter(img =>
+      !img.closest('.mo-person') && !pageLink(img.closest('a')));
+
+    // the words under each picture: its alt text, or the label beside it
+    function caption(img) {
+      if (img.alt) return img.alt;
+      const role = img.closest('.rc-role');
+      if (role) {
+        let who = img.previousElementSibling;
+        while (who && !who.classList.contains('rc-role-who')) who = who.previousElementSibling;
+        const stepName = (img.getAttribute('src').match(/_([a-z]+)\.\w+$/) || [])[1] || '';
+        return `${who ? who.textContent : 'Roleplay'}: ${cap(stepName)}`;
+      }
+      const li = img.closest('li');
+      if (li) {
+        const b = li.querySelector('b'), sp = li.querySelector('span');
+        return [b?.textContent, sp?.textContent].filter(Boolean).join(': ');
+      }
+      return '';
+    }
+
+    const box = document.createElement('div');
+    box.className = 'rc-view'; box.hidden = true;
+    box.setAttribute('role', 'dialog'); box.setAttribute('aria-modal', 'true'); box.setAttribute('aria-label', 'Picture');
+    box.innerHTML = '<div class="rc-view-scrim"></div><figure class="rc-view-fig"><img alt=""><figcaption></figcaption></figure>' +
+      '<button class="rc-view-close" type="button" aria-label="Close the picture"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 3l10 10M13 3L3 13"/></svg></button>';
+    document.body.append(box);
+    const scrim = box.querySelector('.rc-view-scrim'), fig = box.querySelector('.rc-view-fig'),
+      big = fig.querySelector('img'), words = fig.querySelector('figcaption'), shut = box.querySelector('.rc-view-close');
+
+    let from = null, anims = [], state = { open: false };
+    const frameOf = img => img.closest('.rc-pic') || img;
+
+    function lay(img) {
+      // the picture at the largest size the window allows, whole, with room for the caption under it
+      const w = img.naturalWidth || 4, h = img.naturalHeight || 3;
+      const maxW = Math.min(innerWidth * .9, 1600), maxH = innerHeight - 150;
+      const s = Math.min(maxW / w, maxH / h);
+      big.style.width = `${Math.round(w * s)}px`; big.style.height = `${Math.round(h * s)}px`;
+      words.style.width = `${Math.round(w * s)}px`;
+    }
+    // where the picture is on the page, in the viewer's own terms: a move, a scale and a crop
+    function start(img) {
+      const r = frameOf(img).getBoundingClientRect(), b = big.getBoundingClientRect();
+      const cover = getComputedStyle(img).objectFit === 'cover';
+      const s = cover ? Math.max(r.width / b.width, r.height / b.height) : Math.min(r.width / b.width, r.height / b.height);
+      const dx = r.left + r.width / 2 - (b.left + b.width / 2), dy = r.top + r.height / 2 - (b.top + b.height / 2);
+      const ix = cover ? Math.max(0, (b.width - r.width / s) / 2) : 0, iy = cover ? Math.max(0, (b.height - r.height / s) / 2) : 0;
+      return { transform: `translate(${dx}px, ${dy}px) scale(${s})`, clipPath: `inset(${iy}px ${ix}px)` };
+    }
+
+    function open(img) {
+      if (state.open) return;
+      state.open = true; from = img;
+      const a = img.closest('a');
+      big.src = a && !pageLink(a) ? a.href : (img.currentSrc || img.src);
+      big.alt = img.alt;
+      words.textContent = caption(img);
+      words.hidden = !words.textContent;
+      box.hidden = false;
+      lay(img);
+      root.classList.add('rc-viewing');
+      frameOf(img).classList.add('is-up');
+      anims.forEach(x => x.cancel());
+      const t = reduced.matches ? { duration: 180, easing: 'ease' } : { duration: 520, easing: 'cubic-bezier(.23, 1, .32, 1)' };
+      anims = [
+        scrim.animate([{ opacity: 0 }, { opacity: 1 }], { ...t, fill: 'both' }),
+        reduced.matches ? big.animate([{ opacity: 0 }, { opacity: 1 }], { ...t, fill: 'both' })
+          : big.animate([{ ...start(img), boxShadow: '0 0 0 rgba(0,0,0,0)' }, { transform: 'none', clipPath: 'inset(-90px -90px)', boxShadow: '0 24px 70px rgba(0,0,0,.28)' }], { ...t, fill: 'both' }),
+        words.animate([{ opacity: 0, transform: 'translateY(8px)' }, { opacity: 1, transform: 'none' }], { ...t, delay: reduced.matches ? 0 : 160, fill: 'both' }),
+        shut.animate([{ opacity: 0 }, { opacity: 1 }], { ...t, fill: 'both' }),
+      ];
+      shut.focus({ preventScroll: true });
+    }
+    function close() {
+      if (!state.open) return;
+      state.open = false;
+      const img = from;
+      // back down to its place on the page, from wherever it is now
+      anims.forEach(x => { x.playbackRate = reduced.matches ? 1 : 1.6; x.reverse(); });
+      Promise.all(anims.map(x => x.finished)).then(() => {
+        if (state.open) return;                           // opened again on the way down
+        box.hidden = true; root.classList.remove('rc-viewing');
+        frameOf(img).classList.remove('is-up');
+        anims.forEach(x => x.cancel()); anims = [];
+        const target = img.closest('a') || img;
+        target.focus?.({ preventScroll: true });
+      }).catch(() => {});
+    }
+
+    pics.forEach(img => {
+      const a = img.closest('a');
+      if (!a) {                                           // a picture on its own: make it a button for the keyboard too
+        img.tabIndex = 0; img.setAttribute('role', 'button');
+        img.setAttribute('aria-label', `Enlarge the picture${img.alt ? `: ${img.alt}` : ''}`);
+        img.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); open(img); } });
+      }
+      (a || img).setAttribute('data-zoom', '');
+      frameOf(img).classList.add('rc-zoom');
+      (a || img).addEventListener('click', e => { if (e.metaKey || e.ctrlKey || e.shiftKey) return; e.preventDefault(); open(img); });
+    });
+    box.addEventListener('click', close);
+    box.addEventListener('wheel', close, { passive: true });
+    box.addEventListener('touchmove', close, { passive: true });
+    addEventListener('resize', () => { if (state.open) { lay(from); } });
+    return { get open() { return state.open; }, close };
+  })();
 
   /* ---------- the line at the foot of a screen opens what it talks about ---------- */
 

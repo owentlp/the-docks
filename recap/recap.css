@@ -159,7 +159,7 @@
 .mo-sketch.is-small img { aspect-ratio: 4 / 3; }
 .mo-sketch.is-wide img { aspect-ratio: 1.54; }
 .mo-sketch-h { font-size: calc(16 * var(--r)); color: var(--grey); }
-.mo-sketch a:hover img { opacity: .85; }
+
 
 /* bars */
 .mo-split { display: grid; grid-template-columns: 1fr 1fr; gap: calc(56 * var(--r)); }
@@ -199,7 +199,7 @@
 .mo-sketch.is-side.is-three img { aspect-ratio: 4 / 3; }
 .mo-sketch.is-small.is-seven { grid-template-columns: repeat(7, 1fr); gap: calc(14 * var(--r)); font-size: calc(15 * var(--r)); }
 .mo-wide img { display: block; width: auto; max-width: 100%; height: calc(170 * var(--r)); object-fit: contain; object-position: left top; transition: opacity 160ms ease; }
-.mo-wide:hover img { opacity: .85; }
+
 .mo-map iframe { display: block; width: 100%; height: 100%; border: 0; background: #fff; }
 .mo-side { flex: none; width: calc(300 * var(--r)); display: flex; flex-direction: column; }
 .mo-qa { display: grid; gap: calc(4 * var(--r)) 0; font-size: calc(17 * var(--r)); margin-bottom: calc(20 * var(--r)); }
@@ -209,7 +209,7 @@
 /* 05: the two storyboards */
 .mo-boards { display: grid; grid-template-columns: 1fr 1fr calc(150 * var(--r)); gap: calc(32 * var(--r)); }
 .mo-boards img { width: 100%; height: auto; max-height: calc(var(--screen, 100svh) - 390 * var(--r)); object-fit: contain; object-position: left top; transition: opacity 160ms ease; }
-.mo-boards a:hover img { opacity: .85; }
+
 .mo-boards figcaption { margin-top: calc(12 * var(--r)); font-size: calc(18 * var(--r)); color: var(--grey); max-width: 30em; }
 .mo-boards figcaption b { display: block; color: var(--ink); font-weight: 600; }
 
@@ -318,11 +318,31 @@
 /* ---------- print to PDF: one 1440 x 810 page per screen, text 30px = 20pt ---------- */
 
 @page { size: 1440px 810px; margin: 0; }
+
+/* ---------- pictures: lift under the pointer, a click brings one up with a small caption (recap.js) ---------- */
+
+.rc-zoom { position: relative; cursor: zoom-in; transition: transform 300ms cubic-bezier(.23, 1, .32, 1), box-shadow 300ms cubic-bezier(.23, 1, .32, 1); }
+@media (hover: hover) and (pointer: fine) {
+  .rc-zoom:hover { z-index: 2; transform: translateY(-4px) scale(1.02); box-shadow: 0 10px 24px rgba(0, 0, 0, .16); }
+}
+.rc-zoom.is-up { visibility: hidden; }
+.rc [data-zoom]:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; }
+.rc-view { position: fixed; inset: 0; z-index: 1000; display: grid; place-items: center; cursor: zoom-out; }
+.rc-view[hidden] { display: none; }
+.rc-view-scrim { position: absolute; inset: 0; background: rgba(255, 255, 255, .88); -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); }
+.rc-view-fig { position: relative; margin: 0; display: flex; flex-direction: column; align-items: center; }
+.rc-view-fig img { display: block; max-width: none; background: #f3f1ea; will-change: transform; }
+.rc-view-fig figcaption { margin-top: 14px; font: 15px/1.4 var(--docks-font-sans); color: #666664; text-align: left; text-wrap: pretty; }
+.rc-view-close { position: absolute; top: 16px; right: 16px; width: 44px; height: 44px; margin: 0; padding: 14px; border: 0; background: none; color: #000; cursor: pointer; }
+.rc-view-close svg { display: block; width: 100%; height: 100%; fill: none; stroke: currentColor; stroke-width: 1.5; }
+.rc-view-close:focus-visible { outline: 2px solid #ff562c; outline-offset: -2px; }
+@media (prefers-reduced-motion: reduce) { .rc-zoom { transition: none; } .rc-zoom:hover { transform: none; } }
+
 @media print {
   html { --screen: 810px !important; --hh: 0px !important; }
   html, body { width: 1440px; background: #fff; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
   .recap { --r: 1px; --col: 400px; --side: 80px; --colw: 976px; }
-  .header, .rc-rail, .footer, .rc-more, .scroll-ticks, .gangway-edge, .rc-go { display: none !important; }
+  .header, .rc-rail, .footer, .rc-more, .rc-view, .scroll-ticks, .gangway-edge, .rc-go { display: none !important; }
   .rc-screen { break-after: page; break-inside: avoid; height: 810px; overflow: hidden; }
   .rc-screen:last-child { break-after: auto; }
   .rc-main, .rc-screen:first-child .rc-main, .rc-screen:last-child .rc-main { height: 810px !important; min-height: 0 !important; display: block !important; padding: 0 !important; }
